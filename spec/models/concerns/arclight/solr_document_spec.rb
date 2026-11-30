@@ -176,6 +176,31 @@ RSpec.describe Arclight::SolrDocument do
       expect(document.collection).to be_an SolrDocument
       expect(document.collection.id).to eq 'abc123'
     end
+
+    context 'when the document is a component with a level of "collection"' do
+      let(:document) do
+        SolrDocument.new(id: 'abc123_def', level_ssm: ['Collection'], component_level_isim: [1],
+                         collection: { docs: [{ id: 'abc123' }] })
+      end
+
+      it "returns its finding aid's top-level document, not the component itself" do
+        expect(document.collection.id).to eq 'abc123'
+      end
+    end
+  end
+
+  describe '#collection?' do
+    it 'is true for the top-level document of a finding aid' do
+      expect(SolrDocument.new(level_ssm: ['collection'], component_level_isim: [0])).to be_collection
+    end
+
+    it 'is true for a top-level document whose level is not "collection"' do
+      expect(SolrDocument.new(level_ssm: ['Record Group'], component_level_isim: [0])).to be_collection
+    end
+
+    it 'is false for a component with a level of "collection"' do
+      expect(SolrDocument.new(level_ssm: ['Collection'], component_level_isim: [1])).not_to be_collection
+    end
   end
 
   describe '#highlights' do

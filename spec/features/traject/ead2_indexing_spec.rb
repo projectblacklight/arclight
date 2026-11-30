@@ -473,14 +473,6 @@ RSpec.describe 'EAD 2 traject indexing' do
             aoa271_aspace_238a0567431f36f49acea49ef576d408
           ]
         end
-
-        it 'parents and levels' do
-          expect(component_with_many_parents['parent_levels_ssm']).to eq %w[
-            collection
-            Series
-            Subseries
-          ]
-        end
       end
     end
   end

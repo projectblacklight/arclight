@@ -11,7 +11,6 @@ module Arclight
       attribute :nest_path, :string, '_nest_path_'
       attribute :parent_ids, :array, 'parent_ids_ssim'
       attribute :parent_labels, :array, 'parent_unittitles_ssm'
-      attribute :parent_levels, :array, 'parent_levels_ssm'
       attribute :unitid, :string, 'unitid_ssm'
       attribute :extent, :array, 'extent_ssm'
       attribute :abstract, :string, 'abstract_html_tesm'
@@ -100,8 +99,12 @@ module Arclight
       first('component_level_isim')
     end
 
+    # Whether this is the top-level document of a finding aid (the EAD's
+    # archdesc), identified by its position in the hierarchy. This is not the
+    # same as having a level of description of "collection": any component can
+    # carry that level.
     def collection?
-      level&.parameterize == 'collection'
+      component_level&.zero? || false
     end
 
     def digital_objects

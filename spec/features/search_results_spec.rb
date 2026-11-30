@@ -170,6 +170,17 @@ RSpec.describe 'Search results' do
       end
       expect(page).to have_css 'h1', text: 'Expansion Plan'
     end
+
+    # https://github.com/projectblacklight/arclight/issues/1533
+    context 'with a component whose level is "collection"' do
+      it "links its finding aid's top-level document" do
+        visit search_catalog_path q: 'Inner Collection Level Component', search_field: 'keyword', group: 'false'
+        within '.document[data-document-id="nested-collection-level_aspace_ncl_inner"] .breadcrumb-links' do
+          expect(page).to have_link 'Nested Collection Level Test Papers, 1950-1960',
+                                    href: solr_document_path('nested-collection-level')
+        end
+      end
+    end
   end
 
   describe 'sorting' do
