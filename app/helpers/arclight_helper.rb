@@ -11,7 +11,7 @@ module ArclightHelper
     search_action_url(
       f: {
         repository: [repository.name],
-        level: ['Collection']
+        collections: ['only']
       }
     )
   end

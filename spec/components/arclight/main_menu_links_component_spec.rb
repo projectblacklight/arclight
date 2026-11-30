@@ -24,7 +24,7 @@ RSpec.describe Arclight::MainMenuLinksComponent, type: :component do
   end
 
   context 'when the collection filter is active' do
-    let(:params) { { 'f' => { 'level' => ['Collection'] } } }
+    let(:params) { { 'f' => { 'collections' => ['only'] } } }
     let(:on_repositories_index) { false }
 
     it 'marks only the Collections link active' do
@@ -36,7 +36,7 @@ RSpec.describe Arclight::MainMenuLinksComponent, type: :component do
 
   context 'with a Blacklight::SearchState' do
     let(:search_state) { Blacklight::SearchState.new(params, CatalogController.blacklight_config) }
-    let(:params) { { 'f' => { 'level' => ['Collection'] } } }
+    let(:params) { { 'f' => { 'collections' => ['only'] } } }
     let(:on_repositories_index) { false }
 
     it 'does not mark the Collections link active' do

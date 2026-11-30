@@ -17,9 +17,10 @@ module Arclight
       end
     end
 
-    # @return [Boolean] whether the search is limited to collection-level records
+    # @return [Boolean] whether the search is limited to finding aids' top-level
+    #   documents (see Arclight::Catalog.add_collections_filter)
     def collection_active?
-      filter('level').values == ['Collection']
+      filter('collections').values == ['only']
     end
 
     # If the search is limited to a single repository, return the Repository object for it
