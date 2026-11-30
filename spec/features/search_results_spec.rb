@@ -36,7 +36,7 @@ RSpec.describe 'Search results' do
     end
 
     it 'renders the online content label when there is online content' do
-      visit search_catalog_path f: { level: ['Collection'] }, search_field: 'keyword'
+      visit search_catalog_path f: { collections: ['only'] }, search_field: 'keyword'
 
       # "Alpha Omega Alpha Archives, 1894-1992"
       within '.document[data-document-id="aoa271"]' do
