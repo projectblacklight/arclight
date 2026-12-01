@@ -66,6 +66,35 @@ Or
 bundle exec rake arclight:seed
 ```
 
+### Customizing styles
+
+ArcLight's stylesheet is plain CSS, so your application doesn't need Sass to use it. The install generator adds it to your application's stylesheet after Bootstrap and Blacklight:
+
+* Without Sass, `app/assets/stylesheets/application.css` loads it from the gem:
+
+  ```css
+  @import url("arclight.css");
+  ```
+
+* With Sass (e.g. `cssbundling-rails`), `app/assets/stylesheets/application.bootstrap.scss` inlines it from the `arclight` npm package, so that it comes after Bootstrap. (Sass moves `@import url(...)` rules to the top of its output.)
+
+  ```scss
+  @import "arclight/app/assets/stylesheets/arclight";
+  ```
+
+To customize it, override its custom properties (or Bootstrap's `--bs-*` properties) in your own stylesheet, for example:
+
+```css
+:root {
+  --al-search-highlight-bg: #fde68a;
+  --al-online-icon-color: #0a7c3e;
+}
+```
+
+The `--al-*` properties are defined at the top of [`arclight.css`](app/assets/stylesheets/arclight.css), including separate values for Blacklight's light and dark themes.
+
+Applications generated with ArcLight 1.x imported ArcLight's Sass sources instead. To upgrade, replace `@import "arclight";` in `app/assets/stylesheets/application.bootstrap.scss` with `@import "arclight/app/assets/stylesheets/arclight";`, delete `app/assets/stylesheets/arclight.scss`, and move any Sass variable overrides (e.g. `$online-icon-color`) to the corresponding custom properties.
+
 ## Resources
 
 * General
@@ -134,10 +163,12 @@ You can also run `bin/console` for an interactive prompt that will allow you to 
 
 #### To release the frontend sources:
 
-When any of the javascript components or SASS sources in the gem are changed, this package should be published to NPM with the following steps:
+When any of the javascript components in the gem are changed, this package should be published to NPM with the following steps:
 1. [Install npm](https://www.npmjs.com/get-npm)
 2. Bump the version number in `package.json`
-3. run `npm run build && npm publish` to push the javascript package to https://npmjs.org/package/arclight
+3. run `npm publish` to push the javascript package to https://npmjs.org/package/arclight
+
+ArcLight's stylesheet (`app/assets/stylesheets/arclight.css`) is plain CSS that applications load from the gem through the asset pipeline, so it doesn't need to be built or published to NPM.
 
 ## Contributing
 

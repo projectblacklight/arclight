@@ -1,0 +1,1016 @@
+/*
+ * ArcLight styles.
+ *
+ * Plain CSS, so host applications don't need Sass to use it. Import it after Bootstrap
+ * and Blacklight, either from the gem through the asset pipeline:
+ *
+ *   @import url("arclight.css");
+ *
+ * or, in a Sass stylesheet, from the arclight npm package (without the extension, so Sass
+ * inlines it in place rather than moving it ahead of Bootstrap):
+ *
+ *   @import "arclight/app/assets/stylesheets/arclight";
+ *
+ * Customize it by overriding the custom properties below (and Bootstrap's --bs-*
+ * properties) in your own stylesheet.
+ */
+
+/* ==========================================================================
+   Design tokens
+   ========================================================================== */
+
+:root {
+  --bs-breadcrumb-divider: "»";
+
+  --al-spacer: 1rem;
+  --al-font-size-sm: 0.875rem;
+  --al-result-item-body-padding: 12px;
+  --al-border: var(--bs-border-width) solid var(--bs-border-color);
+  --al-masthead-title-size: 2rem;
+}
+
+/*
+ * Colors that change with Blacklight's light/dark theme switcher (Bootstrap's
+ * data-bs-theme). Where a Bootstrap property already has the right value in both themes
+ * (e.g. --bs-secondary-bg), the rules below use it directly instead.
+ */
+:root,
+[data-bs-theme="light"] {
+  --al-muted-color: var(--bs-gray-600);
+  --al-search-highlight-bg: #ffffaa;
+  --al-extent-badge-color: var(--bs-gray-700);
+  --al-extent-badge-border-color: var(--bs-gray-400);
+  --al-mastead-active-link-color: var(--bs-gray-700);
+  --al-toggle-icon-color: rgba(var(--bs-emphasis-color-rgb), 0.65);
+  --al-content-icon-color: var(--bs-secondary);
+  --al-online-icon-color: var(--bs-green);
+  --al-actions-box-icon-color: #f5f5f5;
+  --al-actions-box-dropdown-icon-color: var(--bs-secondary);
+  --al-bent-arrow: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='20' height='15'%3e%3cpath fill-rule='evenodd' d='M1.5 1.5A.5.5 0 0 0 1 2v4.8a2.5 2.5 0 0 0 2.5 2.5h9.793l-3.347 3.346a.5.5 0 0 0 .708.708l4.2-4.2a.5.5 0 0 0 0-.708l-4-4a.5.5 0 0 0-.708.708L13.293 8.3H3.5A1.5 1.5 0 0 1 2 6.8V2a.5.5 0 0 0-.5-.5z'%3e%3c/path%3e%3c/svg%3e");
+}
+
+[data-bs-theme="dark"] {
+  --al-muted-color: var(--bs-secondary-color);
+  --al-search-highlight-bg: var(--bs-highlight-bg);
+  --al-extent-badge-color: var(--bs-secondary-color);
+  --al-extent-badge-border-color: var(--bs-border-color);
+  --al-mastead-active-link-color: var(--bs-gray-300);
+  --al-toggle-icon-color: rgba(255, 255, 255, 0.55);
+  --al-content-icon-color: var(--bs-secondary-color);
+  --al-online-icon-color: var(--bs-success-text-emphasis);
+  /* An image can't take on the theme's colors, so this one is filled with --bs-secondary-color */
+  --al-bent-arrow: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='20' height='15'%3e%3cpath fill='rgba%28222, 226, 230, 0.75%29' fill-rule='evenodd' d='M1.5 1.5A.5.5 0 0 0 1 2v4.8a2.5 2.5 0 0 0 2.5 2.5h9.793l-3.347 3.346a.5.5 0 0 0 .708.708l4.2-4.2a.5.5 0 0 0 0-.708l-4-4a.5.5 0 0 0-.708.708L13.293 8.3H3.5A1.5 1.5 0 0 1 2 6.8V2a.5.5 0 0 0-.5-.5z'%3e%3c/path%3e%3c/svg%3e");
+}
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+
+.my-w-25 {
+  width: 25% !important;
+}
+
+.my-w-75 {
+  width: 75% !important;
+}
+
+@media (max-width: 767px) {
+  .w-md-100 {
+    width: 100% !important;
+  }
+}
+
+/* ==========================================================================
+   Collection search
+   ========================================================================== */
+
+.al-collection-count {
+  padding-top: 20px;
+}
+
+/* ==========================================================================
+   Search result highlights
+   ========================================================================== */
+
+.al-document-highlight {
+  padding-top: 10px;
+  padding-left: 10px;
+  font-size: var(--al-font-size-sm);
+  font-style: italic;
+  margin-bottom: var(--al-spacer);
+
+  em {
+    background-color: var(--al-search-highlight-bg);
+    font-weight: bold;
+  }
+}
+
+/* ==========================================================================
+   Hierarchy and online contents
+   ========================================================================== */
+
+/* Collapse +/- indicators */
+.al-toggle-view-children {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: 1.25rem;
+  margin-left: -1.25rem;
+  margin-right: calc(var(--al-spacer) * 0.25);
+  margin-top: calc(var(--al-spacer) * 0.1);
+  width: 1.1rem;
+
+  svg {
+    fill: var(--al-toggle-icon-color);
+  }
+
+  .icon-minus {
+    display: none;
+  }
+
+  &:not(.collapsed) {
+    .icon-plus {
+      display: none;
+    }
+
+    .icon-minus {
+      display: inline;
+    }
+  }
+
+  &.collapsed {
+    .icon-plus {
+      display: inline;
+    }
+
+    .icon-minus {
+      display: none;
+    }
+  }
+}
+
+.al-hierarchy-highlight > .documentHeader {
+  background: var(--bs-highlight-bg);
+}
+
+ul.documents {
+  list-style: none;
+
+  li {
+    list-style: none;
+  }
+}
+
+#collection-context {
+  list-style: none;
+
+  ul {
+    list-style: none;
+    padding-left: 1.5rem;
+
+    ul {
+      padding-left: 1rem;
+    }
+  }
+
+  .documentHeader {
+    display: flex;
+    margin-bottom: calc(var(--al-spacer) * 0.5);
+  }
+
+  .al-document-container {
+    display: none;
+  }
+
+  turbo-frame[busy]::before {
+    animation: placeholder-glow 2s ease-in-out infinite;
+    background-color: currentcolor;
+    content: "Loading...";
+    cursor: wait;
+    display: inline-block;
+    min-height: 1em;
+    opacity: 0.5;
+    vertical-align: middle;
+    margin-left: 1.5rem;
+  }
+}
+
+#contents {
+  .documents {
+    list-style: none;
+    padding-left: 0;
+
+    li {
+      padding: calc(var(--al-spacer) * 0.25) calc(var(--al-spacer) * 0.5);
+      list-style: none;
+    }
+
+    li:nth-of-type(odd) {
+      background-color: rgba(var(--bs-emphasis-color-rgb), 0.05);
+    }
+  }
+
+  .documentHeader {
+    display: flex;
+    gap: 2rem;
+    justify-content: space-between;
+    margin-bottom: calc(var(--al-spacer) * 0.5);
+  }
+
+  .al-document-container {
+    flex-basis: 25%;
+    text-align: right;
+  }
+}
+
+/* Scope content */
+.al-document-abstract-or-scope {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  max-width: 45em;
+  margin-bottom: var(--al-spacer);
+}
+
+.alert {
+  .blacklight-icons svg {
+    height: 1.5rem;
+    width: 1.5rem;
+  }
+}
+
+.title-container {
+  border-bottom: var(--bs-border-width) solid var(--bs-border-color);
+  padding-bottom: calc(var(--al-spacer) * 0.5);
+  margin-bottom: calc(var(--al-spacer) * 0.75);
+  display: grid;
+  gap: 0.5rem;
+  grid-template-areas:
+    "title bookmark-toggle"
+    "request request"
+    "sidebar-toggle sidebar-toggle"
+    "online-contents online-contents";
+  justify-content: space-between; /* pushes the bookmark control to the right when the title is short */
+  align-items: start;
+
+  @media (min-width: 992px) {
+    grid-template-areas:
+      "title request bookmark-toggle"
+      "sidebar-toggle sidebar-toggle sidebar-toggle"
+      "online-contents online-contents online-contents";
+  }
+
+  h1 {
+    grid-area: title;
+    margin-bottom: 0;
+  }
+
+  .al-request {
+    grid-area: request;
+  }
+
+  .bookmark-toggle {
+    grid-area: bookmark-toggle;
+    margin-left: 0 !important;
+  }
+
+  .sidebar-toggle {
+    grid-area: sidebar-toggle;
+    max-width: fit-content;
+  }
+
+  .online-contents {
+    grid-area: online-contents;
+    margin-bottom: 1rem;
+
+    h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+    }
+  }
+}
+
+/* ==========================================================================
+   Icons
+   ========================================================================== */
+
+.toggle-bookmark,
+.breadcrumb-item,
+.document,
+.al-online-content-icon {
+  .blacklight-icons svg {
+    height: 1rem;
+    width: 1rem;
+  }
+}
+
+.al-online-content-icon .blacklight-icons svg {
+  fill: var(--al-online-icon-color);
+}
+
+.btn > .bi:first-child {
+  margin-inline-end: 0.25rem !important;
+}
+
+/* ==========================================================================
+   Layout
+   ========================================================================== */
+
+.al-search-breadcrumb,
+.al-show-breadcrumb {
+  font-size: var(--al-font-size-sm);
+  margin-bottom: var(--al-spacer);
+}
+
+.al-show-breadcrumb {
+  border-bottom: var(--bs-border-width) solid var(--bs-border-color);
+  padding-bottom: var(--al-spacer);
+  margin-bottom: calc(var(--al-spacer) * 0.75);
+  width: 100%;
+
+  .breadcrumb {
+    margin: 0;
+
+    .breadcrumb-item .breadcrumb {
+      padding-left: 0.5rem;
+    }
+
+    .breadcrumb-item-1 > .breadcrumb {
+      padding-left: 1rem;
+    }
+
+    .breadcrumb-item-2 > .breadcrumb {
+      display: block;
+    }
+
+    .breadcrumb-item-3 {
+      display: inline-block;
+    }
+
+    /* the series is a parent of this item */
+    .breadcrumb-item-3:first-of-type::before {
+      content: var(--al-bent-arrow);
+    }
+
+    /* the last item doesn't get its own line */
+    .breadcrumb-item-4 {
+      display: inline-block;
+    }
+  }
+
+  /* on a series (no svg node like on a collection), still show the bent arrow */
+  .breadcrumb-item-4:first-child > .breadcrumb-text:first-child::before {
+    content: var(--al-bent-arrow);
+  }
+
+  .breadcrumb-item-1,
+  .breadcrumb-item-4 {
+    /* breadcrumb-item-3 can have multiple on one line */
+    flex: 1 0 100%;
+    color: var(--al-muted-color);
+  }
+}
+
+/*
+ * Like the icons in search results, the breadcrumb and bookmark icons on collection and
+ * component pages are light on dark in the dark theme (their default fill is black).
+ */
+[data-bs-theme="dark"] {
+  .al-show-breadcrumb .blacklight-icons svg,
+  .title-container .bookmark-toggle .blacklight-icons svg {
+    fill: var(--al-content-icon-color);
+  }
+}
+
+/* offcanvas sidebar is scrollable for smaller screens */
+#sidebar {
+  overflow-y: scroll;
+
+  @media (min-width: 992px) {
+    overflow: hidden;
+  }
+}
+
+.collection-sidebar {
+  padding-right: 1rem;
+  border-right: var(--bs-border-width) solid var(--bs-border-color);
+
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+  }
+}
+
+.sidebar-section {
+  border-bottom: var(--bs-border-width) solid var(--bs-border-color);
+  margin-bottom: var(--al-spacer);
+  padding-bottom: calc(var(--al-spacer) * 1.33);
+  margin-left: var(--al-spacer);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.breadcrumb-home-link {
+  margin-bottom: calc(var(--al-spacer) * 0.25);
+}
+
+.al-show-actions-box {
+  border: var(--al-border);
+  background-color: var(--bs-secondary-bg);
+  font-size: var(--al-font-size-sm);
+  padding: calc(var(--al-spacer) * 0.5) var(--al-spacer) calc(var(--al-spacer) * 0.75);
+
+  @media (max-width: 767px) {
+    margin-top: var(--al-spacer);
+  }
+
+  .al-collection-id {
+    margin-bottom: calc(var(--al-spacer) * 0.75);
+  }
+
+  svg.bi {
+    vertical-align: text-bottom;
+    color: var(--al-actions-box-icon-color);
+  }
+
+  .dropdown-item svg.bi {
+    color: var(--al-actions-box-dropdown-icon-color);
+  }
+}
+
+.al-show-actions-box-options {
+  display: flex;
+  align-items: center;
+}
+
+.al-show-actions-box-info {
+  .dropdown {
+    /* prevent dropdown from being cut off by parent container */
+    position: static;
+  }
+
+  .dropdown-toggle::after {
+    margin-left: 0;
+  }
+
+  table td {
+    text-align: right;
+  }
+}
+
+.bookmark-toggle {
+  display: inline;
+  margin-left: 1em;
+
+  .toggle-bookmark {
+    display: inline;
+    margin-bottom: 0;
+    white-space: nowrap;
+  }
+}
+
+.show-document {
+  .title-container .bookmark-toggle {
+    border: var(--bs-card-border-width) solid var(--bs-card-border-color);
+    background-color: rgba(var(--bs-light-rgb), var(--bs-bg-opacity));
+    padding: 0.5rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .show-document {
+    padding-left: 1.5rem !important;
+  }
+}
+
+.al-hierarchy-side-content {
+  .al-request-form {
+    display: inline;
+    float: right;
+  }
+}
+
+dl dd {
+  overflow-wrap: break-word;
+}
+
+dl.deflist dt {
+  text-align: left;
+}
+
+.chronlist-head,
+.list-head,
+.index-head,
+.table-head {
+  caption-side: top;
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.chronlist th,
+.chronlist-item-date {
+  font-weight: 500;
+}
+
+.chronlist-item-date {
+  width: 15ch;
+}
+
+.chronlist-item-event {
+  div:not(:last-child) {
+    margin-bottom: 0.75rem;
+  }
+}
+
+.text-underline {
+  text-decoration: underline;
+}
+
+#contents {
+  border-bottom: var(--bs-border-width) solid var(--bs-border-color);
+  border-top: var(--bs-border-width) solid var(--bs-border-color);
+  margin: var(--al-spacer) 0;
+  padding: var(--al-spacer) 0;
+}
+
+/* ==========================================================================
+   Mastheads
+   ========================================================================== */
+
+.navbar-search {
+  border-bottom: var(--al-border);
+  border-top: var(--al-border);
+  margin-bottom: calc(var(--al-spacer) * 0.5);
+  z-index: 10;
+
+  .search-query-form {
+    max-width: 100% !important; /* work around blacklight styles */
+    display: flex;
+    gap: 0.5rem;
+
+    /* wrap collection dropdown onto its own line on smaller screens */
+    @media (max-width: 767.98px) {
+      flex-wrap: wrap;
+    }
+
+    .input-group {
+      width: unset;
+      flex: auto;
+    }
+
+    .within-collection-dropdown {
+      flex: none;
+    }
+  }
+}
+
+.al-masthead {
+  --bs-nav-link-font-weight: 700;
+
+  .h1 {
+    font-size: var(--al-masthead-title-size);
+  }
+
+  .navbar-nav .active a {
+    color: var(--al-mastead-active-link-color);
+  }
+}
+
+/* ==========================================================================
+   Repositories
+   ========================================================================== */
+
+.blacklight-repositories-show {
+  .al-repository-show-header {
+    margin-bottom: calc(var(--al-spacer) * 0.5);
+    margin-top: calc(var(--al-spacer) * 2);
+  }
+
+  .al-repository-collections {
+    font-size: var(--al-font-size-sm);
+
+    &::after {
+      content: "\bb";
+    }
+  }
+
+  .al-document-title-bar {
+    border-top: var(--al-border);
+    margin-bottom: var(--al-spacer);
+    padding-top: calc(var(--al-spacer) * 0.5);
+
+    .al-document-abstract-or-scope,
+    .al-collection-id {
+      font-size: var(--al-font-size-sm);
+    }
+  }
+}
+
+.al-repository {
+  border: var(--al-border);
+}
+
+@media (min-width: 576px) {
+  .al-repository-description {
+    border-left: var(--al-border);
+  }
+}
+
+/* ==========================================================================
+   Search results
+   ========================================================================== */
+
+.documents-list {
+  margin-bottom: var(--al-spacer);
+
+  /* Result item header */
+  .al-document-title-bar {
+    background-color: var(--bs-secondary-bg);
+    border: var(--al-border);
+    font-size: var(--al-font-size-sm);
+    margin: 0 calc(-1 * var(--al-result-item-body-padding) - 1px) 0.5rem;
+    padding: 3px var(--al-result-item-body-padding);
+  }
+
+  /* Result item body */
+  article.document {
+    border-bottom: var(--al-border);
+    margin-top: 0;
+    padding: var(--al-spacer) 0;
+
+    &:first-child {
+      padding-top: 0;
+    }
+
+    .document-title-heading {
+      font-size: 1.25rem;
+
+      .al-document-extent {
+        background-color: var(--bs-secondary-bg);
+        border: var(--al-border);
+        border-radius: var(--bs-border-radius-lg);
+        color: var(--bs-body-color);
+        font-size: var(--al-font-size-sm);
+        line-height: 1.2;
+        margin: 0;
+        padding: calc(var(--al-spacer) * 0.25) calc(var(--al-spacer) * 0.5);
+        text-align: left;
+        white-space: normal;
+      }
+    }
+
+    .breadcrumb-links,
+    .al-document-creator,
+    .al-document-extent,
+    .al-document-abstract-or-scope {
+      font-size: var(--al-font-size-sm);
+    }
+
+    .al-document-abstract-or-scope {
+      margin-bottom: calc(var(--al-spacer) * 0.5);
+      max-width: 45em;
+    }
+  }
+}
+
+article.document {
+  .blacklight-icons svg {
+    fill: var(--al-content-icon-color);
+  }
+
+  div.breadcrumb-links,
+  dd.al-document-abstract-or-scope,
+  dd.al-document-creator {
+    margin-top: calc(var(--al-spacer) * 0.5);
+  }
+
+  form.bookmark-toggle.col-auto {
+    padding-right: 0;
+  }
+}
+
+.al-grouped-results {
+  .breadcrumb-links {
+    font-size: var(--al-font-size-sm);
+  }
+
+  .al-document-abstract-or-scope {
+    margin-bottom: 0;
+    margin-top: calc(var(--al-spacer) * 0.75);
+    max-width: 45em;
+  }
+
+  .al-grouped-repository {
+    font-size: var(--al-font-size-sm);
+    margin-bottom: calc(var(--al-spacer) * 0.75);
+  }
+
+  .al-grouped-title-bar {
+    background-color: var(--bs-secondary-bg);
+    padding: var(--al-result-item-body-padding);
+
+    h3 {
+      display: inline;
+      font-size: 1.5rem;
+    }
+  }
+
+  .grouped-documents {
+    margin: var(--al-result-item-body-padding) 0;
+
+    h4 {
+      font-size: 1.25rem;
+    }
+
+    .al-grouped-more {
+      border-bottom: var(--al-border);
+      margin-bottom: var(--al-spacer);
+      padding: calc(var(--al-spacer) * 0.5) 0;
+    }
+
+    .document {
+      border-bottom: var(--al-border);
+      margin-top: 0;
+      padding: var(--al-spacer) 0;
+
+      &:last-child {
+        border-bottom: 0;
+      }
+    }
+  }
+
+  .al-document-extent {
+    background-color: var(--bs-tertiary-bg);
+    border: var(--bs-border-width) solid var(--al-extent-badge-border-color);
+    border-radius: var(--bs-border-radius-lg);
+    color: var(--al-extent-badge-color);
+    font-size: var(--al-font-size-sm);
+    line-height: 1.2;
+    margin: 0;
+    padding: calc(var(--al-spacer) * 0.25) calc(var(--al-spacer) * 0.5);
+    text-align: left;
+    white-space: normal;
+  }
+}
+
+.al-data-range-histogram {
+  margin-bottom: var(--al-spacer);
+}
+
+.blacklight-catalog-index #appliedParams {
+  margin-bottom: calc(var(--al-spacer) * 3) !important;
+}
+
+/* Compact Search Results */
+.documents-compact {
+  margin-bottom: var(--al-spacer);
+
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  .document {
+    border-bottom: var(--al-border);
+    display: flex;
+    padding: var(--al-spacer) 0;
+
+    &:first-child {
+      padding-top: 0;
+    }
+
+    .breadcrumb-links,
+    .al-repository-footer {
+      font-size: var(--al-font-size-sm);
+    }
+  }
+}
+
+.index-document-functions {
+  display: flex;
+  justify-content: flex-end !important;
+}
+
+.al-document-container.text-muted {
+  color: var(--al-muted-color) !important;
+  font-size: 16px;
+  float: right;
+}
+
+.col-no-left-padding {
+  padding-left: 0 !important;
+}
+
+.col-no-right-padding {
+  padding-right: 0 !important;
+}
+
+.breadcrumb-links a {
+  text-decoration-style: dotted;
+  color: var(--bs-body-color);
+
+  &:hover,
+  &:active {
+    text-decoration-style: solid;
+  }
+}
+
+.breadcrumb-links .col {
+  flex-basis: auto;
+}
+
+.btn-outline-secondary svg {
+  fill: var(--al-muted-color);
+}
+
+.btn-outline-secondary:not(:disabled):not(.disabled).active svg,
+.btn-outline-secondary:hover svg {
+  fill: var(--bs-white);
+}
+
+.sort-pagination {
+  flex-wrap: wrap;
+}
+
+.search-widgets {
+  width: 100%;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.result-type-group {
+  order: -1;
+  flex-grow: 1;
+
+  &.btn-group > .btn {
+    flex-grow: 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .result-type-group {
+    margin-bottom: 0.5rem;
+    width: 100%;
+  }
+
+  .search-widgets {
+    justify-content: flex-start;
+  }
+}
+
+.show-document {
+  .al-contents {
+    .breadcrumb-links {
+      display: none;
+    }
+
+    .sort-pagination {
+      margin-bottom: 0;
+    }
+
+    article {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+
+    article:first-child {
+      padding-top: 1rem;
+    }
+
+    article:nth-child(odd) {
+      background-color: var(--bs-tertiary-bg);
+    }
+
+    .index_title {
+      font-size: 1rem;
+    }
+
+    .bookmark-toggle {
+      display: none;
+    }
+  }
+}
+
+/* ==========================================================================
+   Collection pages
+   ========================================================================== */
+
+/* Collection context */
+.al-show-sub-heading {
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+.al-collection-actions-menu {
+  float: right;
+}
+
+/* Access */
+#access-and-use {
+  dl dd {
+    line-height: 1.4;
+    margin-bottom: var(--al-spacer);
+  }
+
+  img {
+    margin-bottom: calc(var(--al-spacer) * 0.5);
+    margin-right: var(--al-spacer);
+    max-height: 150px;
+    max-width: 150px;
+  }
+
+  .al-in-person-repository-name,
+  .al-in-person-repository-location {
+    font-size: var(--al-font-size-sm);
+    line-height: 1.25;
+  }
+
+  .al-repository-contact-city_state_zip_country {
+    margin-bottom: calc(var(--al-spacer) * 0.5);
+  }
+}
+
+.al-digital-object.breadcrumb-item {
+  margin-bottom: calc(var(--al-spacer) * 0.5);
+}
+
+/* ==========================================================================
+   Truncator
+   ========================================================================== */
+
+.truncator {
+  /* content is clamped to 3 lines unless expanded */
+  .content {
+    overflow: hidden;
+    display: -webkit-box;
+    text-overflow: ellipsis;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  &.expanded .content {
+    display: initial;
+  }
+
+  /* safari truncation fix */
+  .content > * {
+    margin: 0;
+  }
+
+  /* expand/collapse toggle is only shown if content is truncated */
+  button {
+    display: none;
+  }
+
+  &.truncated button {
+    display: inline-block;
+  }
+
+  /* "view more"/"view less" text swaps when content is expanded */
+  .view-more {
+    color: var(--bs-link-hover-color);
+    display: inline;
+  }
+
+  .view-less {
+    color: var(--bs-link-hover-color);
+    display: none;
+  }
+
+  &.expanded {
+    .view-more {
+      display: none;
+    }
+
+    .view-less {
+      display: inline;
+    }
+  }
+
+  /* icon rotates when content is expanded */
+  .icon::before {
+    content: "▶";
+  }
+
+  &.expanded .icon::before {
+    content: "▼";
+  }
+}
+
+/* ==========================================================================
+   Search form
+   ========================================================================== */
+
+/*
+ * Original style comes from https://github.com/twbs/bootstrap/blob/v5.3.2/scss/_dropdown.scss#L184
+ * via https://github.com/projectblacklight/blacklight/blob/v8.1.0/app/assets/stylesheets/blacklight/_search_form.scss#L25
+ */
+.input-group > .search-autocomplete-wrapper ul li {
+  white-space: normal;
+}
