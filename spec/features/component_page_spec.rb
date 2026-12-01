@@ -31,6 +31,27 @@ RSpec.describe 'Component Page' do
     end
   end
 
+  describe 'formatted title' do
+    let(:doc_id) { 'umich-bhl-851981_aspace_ffa8f2e89cab96c9fa8c25b55ddb1e16' }
+
+    it 'renders EAD formatting in the title, breadcrumb, and sidebar while keeping the document title plain', :js do
+      [
+        'h1',
+        '.al-show-breadcrumb .breadcrumb-item-4',
+        '#collection-context .al-hierarchy-highlight .document-title-heading'
+      ].each do |selector|
+        within selector do
+          expect(page).to have_css('span', text: '"Geometries: The Song and Dance"')
+          expect(page).to have_css('em', text: 'Example Magazine')
+          expect(page).to have_css('strong', text: 'Bolded Media Files')
+        end
+      end
+
+      expect(page.title).to eq 'Geometries: The Song and Dance in Example Magazine, Bolded Media Files, 1979 & later - Arclight'
+      expect(page.title).not_to include('<')
+    end
+  end
+
   describe 'Indexed Terms names section' do
     it 'includes names dt subheading text' do
       expect(page).to have_css('dt.blacklight-names', text: 'Names:')

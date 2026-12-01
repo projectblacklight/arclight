@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'logger'
+require 'cgi'
 require 'traject'
 require 'traject/nokogiri_reader'
 require 'traject_plus'
@@ -88,6 +89,9 @@ end
 
 to_field 'title_filing_ssi', extract_xpath('/ead/eadheader/filedesc/titlestmt/titleproper[@type="filing"]')
 to_field 'title_ssm', extract_xpath('/ead/archdesc/did/unittitle')
+to_field 'title_html_ssm', extract_xpath('/ead/archdesc/did/unittitle', to_text: false) do |_record, accumulator|
+  accumulator.map!(&:to_html)
+end
 to_field 'title_tesim', extract_xpath('/ead/archdesc/did/unittitle')
 to_field 'ead_ssi', extract_xpath('/ead/eadheader/eadid')
 
@@ -124,6 +128,13 @@ end
 to_field 'normalized_title_ssm' do |_record, accumulator, context|
   title = context.output_hash['title_ssm']&.first
   date = context.output_hash['normalized_date_ssm']&.first
+  accumulator << settings['title_normalizer'].constantize.new(title, date).to_s
+end
+
+to_field 'normalized_title_html_ssm' do |_record, accumulator, context|
+  title = context.output_hash['title_html_ssm']&.first
+  date = context.output_hash['normalized_date_ssm']&.first
+  date = CGI.escapeHTML(date) if date
   accumulator << settings['title_normalizer'].constantize.new(title, date).to_s
 end
 
