@@ -19,7 +19,7 @@ jobs:
         additional_name: [""]
         include:
           - ruby: "3.3"
-            rails_version: 8.0.5
+            rails_version: 8.1.3
     env:
       RAILS_VERSION: ${{ matrix.rails_version }}
       ENGINE_CART_RAILS_OPTIONS: "--skip-git --skip-listen --skip-spring --skip-keeps --skip-kamal --skip-solid --skip-coffee --skip-test --css bootstrap -a propshaft -j importmap ${{ matrix.additional_engine_cart_rails_options }}"
