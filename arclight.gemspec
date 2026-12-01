@@ -27,7 +27,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'benchmark'
   spec.add_dependency 'blacklight', '>= 9.0.0', '< 10'
   spec.add_dependency 'gretel'
-  spec.add_dependency 'rails', '>= 8.0', '< 9'
+  spec.add_dependency 'rails', '>= 8.1', '< 9'
   spec.add_dependency 'traject', '~> 3.0'
   spec.add_dependency 'traject_plus', '~> 2.0'
 
