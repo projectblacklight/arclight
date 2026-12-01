@@ -61,7 +61,7 @@ module Arclight
         facet: false,
         spellcheck: false
       }
-      repository.search(params).total
+      repository.search(params: params).total
     end
   end
 end

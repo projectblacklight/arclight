@@ -41,7 +41,7 @@ RSpec.describe Arclight::HierarchyTarget do
 
       expect(target.index_within(SolrDocument.new(id: 'abc123_def'))).to eq 6
       expect(repository).to have_received(:search).with(
-        hash_including(fq: ['{!term f=_nest_parent_}abc123_def', 'sort_isi:[* TO 42}'], rows: 0)
+        params: hash_including(fq: ['{!term f=_nest_parent_}abc123_def', 'sort_isi:[* TO 42}'], rows: 0)
       )
     end
 
