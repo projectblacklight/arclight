@@ -102,17 +102,17 @@ RSpec.describe Arclight::YearRange do
   describe '#gaps?' do
     it 'single year' do
       range << [1999]
-      expect(range.gaps?).to be_falsey
+      expect(range).not_to be_gaps
     end
 
     it 'simple range' do
       range << [1999, 2000]
-      expect(range.gaps?).to be_falsey
+      expect(range).not_to be_gaps
     end
 
     it 'multiple ranges with gaps' do
       range << [1999, 2000] << [2002, 2003]
-      expect(range.gaps?).to be_truthy
+      expect(range).to be_gaps
     end
   end
 

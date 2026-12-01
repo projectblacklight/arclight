@@ -73,15 +73,6 @@ RSpec/PendingWithoutReason:
     - 'spec/features/document_tools_spec.rb'
     - 'spec/features/google_form_request_spec.rb'
 
-# Offense count: 5
-# This cop supports unsafe autocorrection (--autocorrect-all).
-# Configuration parameters: Strict, EnforcedStyle, AllowedExplicitMatchers.
-# SupportedStyles: inflected, explicit
-RSpec/PredicateMatcher:
-  Exclude:
-    - 'spec/helpers/arclight_helper_spec.rb'
-    - 'spec/lib/arclight/year_range_spec.rb'
-
 # Offense count: 1
 # This cop supports unsafe autocorrection (--autocorrect-all).
 # Configuration parameters: NilOrEmpty, NotPresent, UnlessPresent.
