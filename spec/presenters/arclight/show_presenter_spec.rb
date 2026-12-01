@@ -5,7 +5,7 @@ require 'spec_helper'
 describe Arclight::ShowPresenter, type: :presenter do
   subject { presenter }
 
-  let(:view_context) { ActionView::Base.new(nil, {}, nil) }
+  let(:view_context) { ActionView::Base.new(ActionView::LookupContext.new([]), {}, nil) }
   let(:config) { Blacklight::Configuration.new }
 
   let(:presenter) { described_class.new(document, view_context, config) }
@@ -17,7 +17,30 @@ describe Arclight::ShowPresenter, type: :presenter do
 
   before do
     config.show.title_field = :normalized_title_ssm
+    config.show.html_title_field = :normalized_title_ssm
     allow(view_context).to receive(:action_name).and_return(:show)
+  end
+
+  context 'with a formatted title' do
+    let(:document) do
+      SolrDocument.new(super().to_h.merge('normalized_title_html_ssm' => ['<unittitle>My <emph render="italic">Title</emph></unittitle>, 1900-2000']))
+    end
+
+    it 'formats the heading in HTML views' do
+      view_context.formats = [:html]
+      expect(presenter.heading).to eq 'My <em>Title</em>, 1900-2000'
+    end
+
+    it 'uses plain text for JSON, feeds, and text views' do
+      %i[json atom rss text].each do |format|
+        view_context.formats = [format]
+        expect(presenter.heading).to eq 'My Title, 1900-2000'
+      end
+    end
+
+    it 'uses the plain field for the browser title' do
+      expect(presenter.html_title).to eq 'My Title, 1900-2000'
+    end
   end
 
   describe '#heading' do

@@ -10,7 +10,7 @@ module Arclight
       attribute :root, :string, '_root_'
       attribute :nest_path, :string, '_nest_path_'
       attribute :parent_ids, :array, 'parent_ids_ssim'
-      attribute :parent_labels, :array, 'parent_unittitles_ssm'
+      attribute :plain_parent_labels, :array, 'parent_unittitles_ssm'
       attribute :parent_levels, :array, 'parent_levels_ssm'
       attribute :unitid, :string, 'unitid_ssm'
       attribute :extent, :array, 'extent_ssm'
@@ -24,11 +24,26 @@ module Arclight
       # Terms for component sidebar
       attribute :parent_terms, :string, 'parent_access_terms_tesm'
       attribute :reference, :string, 'ref_ssm'
-      attribute :normalized_title, :string, 'normalized_title_ssm'
+      attribute :plain_normalized_title, :string, 'normalized_title_ssm'
       attribute :normalized_date, :string, 'normalized_date_ssm'
       attribute :total_component_count, :string, 'total_component_count_is'
       attribute :online_item_count, :string, 'online_item_count_is'
       attribute :last_indexed, :date, 'timestamp'
+    end
+
+    # Formatted titles are for HTML display; keep the plain accessor for exports,
+    # facets, form values, and other contexts that cannot contain markup.
+    def normalized_title
+      return ERB::Util.html_escape(plain_normalized_title) if first('normalized_title_html_ssm').blank?
+
+      ApplicationController.helpers.render_html_tags(value: first('normalized_title_html_ssm'))
+    end
+
+    def parent_labels
+      html_labels = self['parent_unittitles_html_ssm']
+      return plain_parent_labels.map { |label| ERB::Util.html_escape(label) } if html_labels.blank?
+
+      html_labels.map { |label| ApplicationController.helpers.render_html_tags(value: label) }
     end
 
     def repository_config
@@ -64,7 +79,7 @@ module Arclight
     end
 
     def collection_name
-      collection&.normalized_title
+      collection&.plain_normalized_title
     end
 
     def collection_unitid

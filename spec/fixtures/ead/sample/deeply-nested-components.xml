@@ -342,7 +342,8 @@
                 </did>
                 <c06 id="aspace_7a47b946a5107eb56d93ef0cd069d568" level="file">
                   <did>
-                    <unittitle>History</unittitle>
+                    <unittitle>Ambassadorship--Correspondence,</unittitle>
+                    <unitdate>1999-2013</unitdate>
                     <container id="aspace_3041649c800dc2e4f9be4811394656c5" label="Box" type="box">16</container>
                   </did>
                   <altformavail id="aspace_9afbfea15746adffb0da0f4f61c1e1be">
@@ -356,7 +357,9 @@
                 </c06>
                 <c06 id="aspace_d1c270314f9ca687b5fd961f6c36c4fa" level="file">
                   <did>
-                    <unittitle>General</unittitle>
+                    <unittitle>
+                      <title render="italic">General Example</title>, issues 1-15
+                    </unittitle>
                   </did>
                   <c07 id="aspace_e4c7c0e0fa8f8c082f12b679e0dbab28" level="file">
                     <did>
@@ -392,7 +395,8 @@
                 </c06>
                 <c06 id="aspace_ffa8f2e89cab96c9fa8c25b55ddb1e16" level="file">
                   <did>
-                    <unittitle>Program materials</unittitle>
+                    <unittitle>
+                      <title render="doublequote">Geometries: The Song and Dance</title> in <title render="italic">Example Magazine</title>, <emph render="bold">Bolded Media Files</emph>, 1979 &amp; later</unittitle>
                   </did>
                   <c07 id="aspace_b383b70a39476272414586a526e6fc2a" level="file">
                     <did>

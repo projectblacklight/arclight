@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'spec_helper'
+require 'arclight/traject/nokogiri_namespaceless_reader'
 
 RSpec.describe 'EAD 2 traject indexing' do
   subject(:result) do
@@ -43,6 +44,38 @@ RSpec.describe 'EAD 2 traject indexing' do
 
   after do # ensure we reset these otherwise other tests will fail
     ENV['REPOSITORY_ID'] = nil
+  end
+
+  describe 'formatted title fields' do
+    let(:fixture_path) { Arclight::Engine.root.join('spec/fixtures/ead/nlm/alphaomegaalpha.xml') }
+
+    it 'retains the supplied component formatting alongside the plain title' do
+      record.at_xpath('/ead/archdesc/dsc/*/did/unittitle').inner_html =
+        'Papers about <title render="italic">Alpha Omega Alpha,</title>'
+      formatted_component = all_components.first
+
+      expect(formatted_component['title_html_ssm'].first).to include '<title render="italic">Alpha Omega Alpha,</title>'
+      expect(formatted_component['normalized_title_html_ssm'].first).to include '<title render="italic">Alpha Omega Alpha</title>'
+      expect(formatted_component['normalized_title_ssm'].first).not_to include '<title', ',,'
+      expect(formatted_component['normalized_title_html_ssm'].first).not_to match(%r{,\s*</unittitle>})
+    end
+
+    it 'escapes dates in the HTML field' do
+      record.at_xpath('/ead/archdesc/did/unitdate').content = '1990 & later'
+      expect(result['normalized_title_html_ssm'].first).to include '1990 &amp; later'
+      expect(result['normalized_title_ssm'].first).to include '1990 & later'
+    end
+
+    it 'indexes collection and ancestor formatting without changing search fields' do
+      record.at_xpath('/ead/archdesc/did/unittitle').inner_html = 'Collection <emph render="italic">papers,</emph>'
+      record.at_xpath('/ead/archdesc/dsc/*/did/unittitle').inner_html = 'Parent <emph render="bold">papers,</emph>'
+      child = all_components.find { |component| component.fetch('parent_ids_ssim', []).length > 1 }
+      expect(result['normalized_title_html_ssm'].first).to include '<emph render="italic">papers</emph></unittitle>,'
+      expect(result['normalized_title_ssm'].first.squish).to start_with 'Collection papers, '
+      expect(child['parent_unittitles_html_ssm'].join).to include '<emph render="italic">', '<emph render="bold">'
+      expect(child['parent_unittitles_ssm'].join).not_to include '<', ',,'
+      expect(child['collection_ssim']).to eq result['normalized_title_ssm']
+    end
   end
 
   describe 'solr fields' do

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'arclight/exceptions'
+require 'nokogiri'
 
 module Arclight
   ##
@@ -10,7 +11,7 @@ module Arclight
     # @param [String] `title` from the `unittitle`
     # @param [String] `date` from the `unitdate`
     def initialize(title, date = nil)
-      @title = title.gsub(/\s*,\s*$/, '').strip if title.present?
+      @title = normalize_title(title) if title.present?
       @date = date.strip if date.present?
     end
 
@@ -22,6 +23,17 @@ module Arclight
     private
 
     attr_reader :title, :date, :default
+
+    # Trim punctuation from the last text node, including inside formatting tags.
+    # Traject separates text nodes with spaces, so remove those before commas in plain titles.
+    def normalize_title(value)
+      return value.gsub(/\s+,/, ',').gsub(/\s*,\s*$/, '').strip unless value.match?(/<[[:alpha:]_][^>]*>/)
+
+      fragment = Nokogiri::XML.fragment(value)
+      last_text = fragment.xpath('.//text()').reverse.find { |node| node.text.present? }
+      last_text.content = last_text.text.gsub(/\s*,\s*$/, '') if last_text
+      fragment.to_html.strip
+    end
 
     def normalize
       result = [title, date].compact.join(', ')

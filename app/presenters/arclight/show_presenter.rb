@@ -8,6 +8,8 @@ module Arclight
     delegate :collection?, to: :document
 
     def heading
+      return document.plain_normalized_title unless view_context.formats.include?(:html)
+
       document.normalized_title
     end
 

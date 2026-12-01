@@ -110,6 +110,45 @@ RSpec.describe Arclight::SolrDocument do
     end
   end
 
+  describe 'formatted titles' do
+    let(:document) do
+      SolrDocument.new(
+        normalized_title_ssm: ['Research & papers, 2000'],
+        normalized_title_html_ssm: ['<unittitle>Research &amp; <title render="italic">papers</title></unittitle>, 2000'],
+        parent_unittitles_ssm: ['Parent papers'],
+        parent_unittitles_html_ssm: ['<unittitle>Parent <emph render="bold">papers</emph></unittitle>']
+      )
+    end
+
+    it 'renders safe formatted HTML while retaining a plain title' do
+      expect(document.normalized_title).to eq 'Research &amp; <em>papers</em>, 2000'
+      expect(document.normalized_title).to be_html_safe
+      expect(document.plain_normalized_title).to eq 'Research & papers, 2000'
+    end
+
+    it 'keeps collection facet values plain' do
+      collection = SolrDocument.new(document.to_h.merge('level_ssm' => ['Collection']))
+      expect(collection.collection_name).to eq 'Research & papers, 2000'
+    end
+
+    it 'formats parent labels' do
+      expect(document.parent_labels).to eq ['Parent <strong>papers</strong>']
+      expect(document.parent_labels.first).to be_html_safe
+    end
+
+    it 'strips unsafe HTML' do
+      unsafe_document = SolrDocument.new(normalized_title_html_ssm: ['<emph render="italic" onclick="bad()">Title</emph><script>bad()</script>'])
+      expect(unsafe_document.normalized_title).to include '<em>Title</em>'
+      expect(unsafe_document.normalized_title).not_to include 'onclick', '<script>'
+    end
+
+    it 'escapes plain titles during a partial reindex' do
+      plain_document = SolrDocument.new(document.to_h.except('normalized_title_html_ssm', 'parent_unittitles_html_ssm'))
+      expect(plain_document.normalized_title).to eq 'Research &amp; papers, 2000'
+      expect(plain_document.parent_labels).to eq ['Parent papers']
+    end
+  end
+
   describe '#parent_restrictions' do
     let(:document) { SolrDocument.new(parent_access_restrict_tesm: 'No access.') }
 
