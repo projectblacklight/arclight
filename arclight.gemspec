@@ -33,7 +33,7 @@ Gem::Specification.new do |spec|
 
   spec.add_development_dependency 'bundler'
   spec.add_development_dependency 'capybara'
-  spec.add_development_dependency 'engine_cart'
+  spec.add_development_dependency 'engine_cart', '~> 2.7'
   spec.add_development_dependency 'i18n-tasks'
   spec.add_development_dependency 'rake', '>= 12.0'
   spec.add_development_dependency 'rspec-rails'
