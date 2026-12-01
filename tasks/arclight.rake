@@ -7,6 +7,14 @@ require 'arclight'
 
 class DependencyNotInstalled < StandardError; end
 
+SOLR_CORE = 'blacklight-core'
+# Set SOLR_PORT to run Solr on a different port, e.g. when another Solr is already using 8983.
+SOLR_PORT = ENV.fetch('SOLR_PORT', '8983')
+SOLR_CORE_STATUS_URL = "http://127.0.0.1:#{SOLR_PORT}/solr/admin/cores?action=STATUS&core=#{SOLR_CORE}&wt=json".freeze
+SOLR_URL = ENV.fetch('SOLR_URL', "http://127.0.0.1:#{SOLR_PORT}/solr/#{SOLR_CORE}")
+# The test app reads SOLR_URL (see config/blacklight.yml), so point the specs at the same Solr.
+ENV['SOLR_URL'] = SOLR_URL
+
 # Build with our opinionated defaults if none are provided.
 rails_options = ENV.fetch('ENGINE_CART_RAILS_OPTIONS', '')
 rails_options = "#{rails_options} -a propshaft" unless rails_options.match?(/-a\s|--asset-pipeline/)
@@ -49,7 +57,7 @@ namespace :arclight do
     with_solr do
       Rake::Task['arclight:seed'].invoke
       within_test_app do
-        system "bin/dev #{args[:rails_server_args]}"
+        system "SOLR_URL=#{SOLR_URL} bin/dev #{args[:rails_server_args]}"
       end
     end
   end
@@ -65,15 +73,12 @@ namespace :arclight do
         system("REPOSITORY_ID=#{File.basename(dir)} " \
                "REPOSITORY_FILE=#{Arclight::Engine.root}/spec/fixtures/config/repositories.yml " \
                "DIR=#{Arclight::Engine.root}/#{dir} " \
-               'SOLR_URL=http://127.0.0.1:8983/solr/blacklight-core ' \
+               "SOLR_URL=#{SOLR_URL} " \
                'rake arclight:index_dir')
       end
     end
   end
 end
-
-SOLR_CORE = 'blacklight-core'
-SOLR_CORE_STATUS_URL = "http://127.0.0.1:8983/solr/admin/cores?action=STATUS&core=#{SOLR_CORE}&wt=json".freeze
 
 # Runs the block with Solr available, choosing how to provide it:
 #   - SOLR_ENV=docker-compose: Solr is already running (e.g. under `docker compose up`), so just yield
@@ -88,7 +93,7 @@ def with_solr(&block)
     with_docker_solr(&block)
   else
     print 'Starting Solr...'
-    SolrWrapper.wrap do |solr|
+    SolrWrapper.wrap(port: SOLR_PORT) do |solr|
       puts 'done.'
       solr.with_collection(&block)
     end
