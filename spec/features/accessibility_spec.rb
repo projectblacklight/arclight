@@ -6,13 +6,34 @@ RSpec.describe 'Accessibility', :js do
   # Wait for lazily loaded content (e.g. the collection hierarchy's turbo-frames)
   # so axe checks the page as a reader would see it.
   def wait_for_page_to_settle
-    assert_no_selector 'turbo-frame[busy]'
+    expect(page).to have_no_css 'turbo-frame[busy]'
   end
 
+  # be_axe_clean, plus a check for text that is the same color as its background. axe
+  # reports a 1:1 contrast ratio as "needs review" rather than as a violation (in case the
+  # text is hidden on purpose), so be_axe_clean alone passes text that can't be seen at all.
+  #
   # The language menu comes from the blacklight-locale_picker gem, whose toggle shows the
   # current language ("English") but is labelled "Language" (label-content-name-mismatch).
-  def be_accessible
-    be_axe_clean.excluding('a[aria-controls="language-dropdown-menu"]')
+  matcher :be_accessible do
+    match do |page|
+      @axe = be_axe_clean.excluding('a[aria-controls="language-dropdown-menu"]')
+      @invisible_text = []
+      next false unless @axe.matches?(page)
+
+      @invisible_text = @axe.audit(page).results.incomplete
+                            .select { |rule| rule.id == :'color-contrast' }
+                            .flat_map(&:nodes)
+                            .select { |node| node.any.any? { |check| check.message.to_s.include?('1:1 contrast ratio') } }
+      @invisible_text.empty?
+    end
+
+    failure_message do
+      next @axe.failure_message if @invisible_text.empty?
+
+      "Found #{@invisible_text.size} elements with text the same color as its background:\n" +
+        @invisible_text.map { |node| "  #{Array(node.target).join(' ')}: #{node.html}" }.join("\n")
+    end
   end
 
   # axe doesn't check the contrast of icons. SVG icons are black unless styled.
@@ -26,7 +47,7 @@ RSpec.describe 'Accessibility', :js do
     it 'are light on collection and component pages' do
       %w[aoa271 aoa271_aspace_6ea193f778e553ca9ea0d00a3e5a1891].each do |id|
         visit solr_document_path(id)
-        assert_selector '.al-show-breadcrumb .blacklight-icons svg'
+        expect(page).to have_css '.al-show-breadcrumb .blacklight-icons svg'
 
         fills = page.evaluate_script(<<~JS)
           [...document.querySelectorAll('main .blacklight-icons svg')]
@@ -56,6 +77,8 @@ RSpec.describe 'Accessibility', :js do
       it 'validates the search results page' do
         visit search_catalog_path(q: 'alpha')
         wait_for_page_to_settle
+        expect(page).to have_css '.al-document-highlight em' # highlighted search terms
+        expect(page).to have_css '.breadcrumb-links a'
 
         expect(page).to be_accessible
       end
@@ -63,6 +86,7 @@ RSpec.describe 'Accessibility', :js do
       it 'validates the grouped search results page' do
         visit search_catalog_path(q: 'alpha', group: 'true')
         wait_for_page_to_settle
+        expect(page).to have_css '.al-document-highlight em' # highlighted search terms
 
         expect(page).to be_accessible
       end
@@ -77,7 +101,7 @@ RSpec.describe 'Accessibility', :js do
       it 'validates a component page' do
         visit solr_document_path('aoa271_aspace_6ea193f778e553ca9ea0d00a3e5a1891')
         within '#collection-context' do
-          assert_selector '.al-hierarchy-highlight'
+          expect(page).to have_css '.al-hierarchy-highlight'
         end
         wait_for_page_to_settle
 
