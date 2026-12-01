@@ -38,7 +38,7 @@ module Arclight
       end
 
       def title
-        presenter.heading
+        document.plain_normalized_title
       end
 
       def request_config
