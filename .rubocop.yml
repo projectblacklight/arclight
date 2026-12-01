@@ -43,6 +43,18 @@ Naming/PredicatePrefix:
 Layout/LineLength:
   Max: 160
 
+RSpec/ExampleLength:
+  Max: 49
+
+RSpec/MultipleExpectations:
+  Max: 22
+
+RSpec/MultipleMemoizedHelpers:
+  Max: 10
+
+RSpec/NestedGroups:
+  Max: 5
+
 Rails:
   Enabled: true
 
