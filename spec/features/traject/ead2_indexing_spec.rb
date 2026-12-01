@@ -281,6 +281,7 @@ RSpec.describe 'EAD 2 traject indexing' do
       expect(result['originalsloc_html_tesm'].first).to start_with('<p>Something incredible is waiting')
       expect(result['arrangement_html_tesm'].first).to eq '<p>Arranged into seven series.</p>'
       expect(result['acqinfo_ssim'].first).to eq 'Donated by Alpha Omega Alpha.'
+      expect(result['acqinfo_tesim']).to equal_array_ignoring_whitespace ['Donated by Alpha Omega Alpha.']
       expect(result['appraisal_html_tesm'].first).to start_with('<p>Corpus callosum something incredible')
       expect(result['custodhist_html_tesm'].first).to match(/Maintained by Alpha Omega Alpha and the family of William Root/)
       expect(result['processinfo_html_tesm'].first).to match(/Processed in 2001\. Descended from astronomers\./)
@@ -613,6 +614,7 @@ RSpec.describe 'EAD 2 traject indexing' do
         first_component = all_components.first
 
         expect(first_component).not_to include 'acqinfo_ssim'
+        expect(first_component).not_to include 'acqinfo_tesim'
       end
     end
 
