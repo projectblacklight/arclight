@@ -1,3 +1,9 @@
+$bent-arrow-path: "M1.5 1.5A.5.5 0 0 0 1 2v4.8a2.5 2.5 0 0 0 2.5 2.5h9.793l-3.347 3.346a.5.5 0 0 0 .708.708l4.2-4.2a.5.5 0 0 0 0-.708l-4-4a.5.5 0 0 0-.708.708L13.293 8.3H3.5A1.5 1.5 0 0 1 2 6.8V2a.5.5 0 0 0-.5-.5z";
+$bent-arrow: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='15'><path fill-rule='evenodd' d='#{$bent-arrow-path}'></path></svg>";
+// An image can't take on the theme's colors, so the dark theme uses one filled with
+// Bootstrap's dark secondary text color (--bs-secondary-color).
+$bent-arrow-dark: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='15'><path fill='rgba(222, 226, 230, 0.75)' fill-rule='evenodd' d='#{$bent-arrow-path}'></path></svg>";
+
 .al-search-breadcrumb,
 .al-show-breadcrumb {
   font-size: $font-size-sm;
@@ -5,12 +11,10 @@
 }
 
 .al-show-breadcrumb {
-  border-bottom: $border-width solid $border-color;
+  border-bottom: $border-width solid var(--bs-border-color);
   padding-bottom: $spacer;
   margin-bottom: $spacer * 0.75;
   width: 100%;
-
-  $bent-arrow: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='15'><path fill-rule='evenodd' d='M1.5 1.5A.5.5 0 0 0 1 2v4.8a2.5 2.5 0 0 0 2.5 2.5h9.793l-3.347 3.346a.5.5 0 0 0 .708.708l4.2-4.2a.5.5 0 0 0 0-.708l-4-4a.5.5 0 0 0-.708.708L13.293 8.3H3.5A1.5 1.5 0 0 1 2 6.8V2a.5.5 0 0 0-.5-.5z'></path></svg>";
 
   .breadcrumb {
     margin: 0;
@@ -57,7 +61,21 @@
   .breadcrumb-item-4 {
     // breadcrumb-item-3 can have multiple on one line
     flex: 1 0 100%;
-    color: $gray-600;
+    color: var(--al-muted-color);
+  }
+}
+
+// Like the icons in search results, the breadcrumb and bookmark icons on collection and
+// component pages are light on dark in the dark theme (their default fill is black).
+[data-bs-theme="dark"] {
+  .al-show-breadcrumb .blacklight-icons svg,
+  .title-container .bookmark-toggle .blacklight-icons svg {
+    fill: var(--al-content-icon-color);
+  }
+
+  .al-show-breadcrumb .breadcrumb .breadcrumb-item-3:first-of-type::before,
+  .al-show-breadcrumb .breadcrumb-item-4:first-child > .breadcrumb-text:first-child::before {
+    content: escape-svg(url($bent-arrow-dark));
   }
 }
 
@@ -72,7 +90,7 @@
 
 .collection-sidebar {
   padding-right: 1rem;
-  border-right: $border-width solid $border-color;
+  border-right: $border-width solid var(--bs-border-color);
 
   h2 {
     font-size: 1.6rem;
@@ -84,7 +102,7 @@
 }
 
 .sidebar-section {
-  border-bottom: $border-width solid $border-color;
+  border-bottom: $border-width solid var(--bs-border-color);
   margin-bottom: $spacer;
   padding-bottom: $spacer * 1.33;
   margin-left: $spacer;
@@ -100,7 +118,7 @@
 
 .al-show-actions-box {
   border: $default-border-styling;
-  background-color: $gray-200;
+  background-color: var(--bs-secondary-bg);
   font-size: $font-size-sm;
   padding: ($spacer * 0.5) $spacer ($spacer * 0.75);
 
@@ -213,8 +231,8 @@ dl.deflist dt {
 }
 
 #contents {
-  border-bottom: $border-width solid $border-color;
-  border-top: $border-width solid $border-color;
+  border-bottom: $border-width solid var(--bs-border-color);
+  border-top: $border-width solid var(--bs-border-color);
   margin: $spacer 0;
   padding: $spacer 0;
 }

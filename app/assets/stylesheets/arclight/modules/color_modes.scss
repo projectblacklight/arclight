@@ -1,0 +1,27 @@
+// Colors that change with Blacklight's light/dark theme switcher (Bootstrap's
+// data-bs-theme). The light values are ArcLight's long-standing colors; the dark
+// values use Bootstrap's dark-mode CSS variables. Where a Bootstrap variable already
+// has the same light value (e.g. --bs-secondary-bg for $gray-200), the modules use it
+// directly instead.
+:root,
+[data-bs-theme="light"] {
+  --al-muted-color: #{$gray-600};
+  --al-search-highlight-bg: #{$background-highlight};
+  --al-extent-badge-color: #{$gray-700};
+  --al-extent-badge-border-color: #{$gray-400};
+  --al-mastead-active-link-color: var(--bs-gray-700);
+  --al-toggle-icon-color: #{$navbar-light-color};
+  --al-content-icon-color: #{$secondary};
+  --al-online-icon-color: #{$online-icon-color};
+}
+
+[data-bs-theme="dark"] {
+  --al-muted-color: var(--bs-secondary-color);
+  --al-search-highlight-bg: var(--bs-highlight-bg);
+  --al-extent-badge-color: var(--bs-secondary-color);
+  --al-extent-badge-border-color: var(--bs-border-color);
+  --al-mastead-active-link-color: var(--bs-gray-300);
+  --al-toggle-icon-color: #{$navbar-dark-color};
+  --al-content-icon-color: var(--bs-secondary-color);
+  --al-online-icon-color: var(--bs-success-text-emphasis);
+}

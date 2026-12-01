@@ -1,7 +1,7 @@
 // Colors
 $online-icon-color: $green !default;
 $background-highlight: #ffffaa !default;
-$default-border-color: $border-color  !default;
+$default-border-color: var(--bs-border-color) !default;
 $light-icon-color: #f5f5f5 !default;
 $dark-icon-color: $secondary !default;
 
@@ -12,10 +12,10 @@ $result-item-body-padding: 12px !default;
 $default-border-styling: 1px solid $default-border-color !default;
 
 @mixin extent-badge {
-  background-color: $gray-200;
+  background-color: var(--bs-secondary-bg);
   border: $default-border-styling;
   border-radius: $border-radius-lg;
-  color: $dark;
+  color: var(--bs-body-color);
   font-size: $font-size-sm;
   line-height: 1.2;
   margin: 0;

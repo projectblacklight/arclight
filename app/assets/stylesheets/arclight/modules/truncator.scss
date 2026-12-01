@@ -28,12 +28,12 @@
 
   // "view more"/"view less" text swaps when content is expanded
   .view-more {
-    color: shade-color($link-color, 20%);
+    color: var(--bs-link-hover-color);
     display: inline;
   }
 
   .view-less {
-    color: shade-color($link-color, 20%);
+    color: var(--bs-link-hover-color);
     display: none;
   }
 

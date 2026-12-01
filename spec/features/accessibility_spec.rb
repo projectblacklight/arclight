@@ -15,7 +15,30 @@ RSpec.describe 'Accessibility', :js do
     be_axe_clean.excluding('a[aria-controls="language-dropdown-menu"]')
   end
 
-  %w[light].each do |theme|
+  # axe doesn't check the contrast of icons. SVG icons are black unless styled.
+  describe 'icons in the dark theme' do
+    before do
+      visit root_path
+      find_by_id('bl-theme-switcher').click
+      find("[data-bs-theme-value='dark']").click
+    end
+
+    it 'are light on collection and component pages' do
+      %w[aoa271 aoa271_aspace_6ea193f778e553ca9ea0d00a3e5a1891].each do |id|
+        visit solr_document_path(id)
+        assert_selector '.al-show-breadcrumb .blacklight-icons svg'
+
+        fills = page.evaluate_script(<<~JS)
+          [...document.querySelectorAll('main .blacklight-icons svg')]
+            .filter((svg) => svg.getBoundingClientRect().width > 0)
+            .map((svg) => getComputedStyle(svg).fill)
+        JS
+        expect(fills).not_to include('rgb(0, 0, 0)')
+      end
+    end
+  end
+
+  %w[light dark].each do |theme|
     context "with the #{theme} theme" do
       before do
         visit root_path

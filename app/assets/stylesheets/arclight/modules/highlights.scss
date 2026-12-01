@@ -5,7 +5,7 @@
   font-style: italic;
   margin-bottom: $spacer;
   em {
-    background-color: $background-highlight;
+    background-color: var(--al-search-highlight-bg);
     font-weight: bold;
   }
 }
