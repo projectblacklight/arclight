@@ -137,12 +137,14 @@ RSpec.describe 'Component Page' do
     # The hierarchy loads in nested turbo-frames, and each frame that loads pushes the
     # nodes below it further down the page. Wait for it to finish loading so a click
     # doesn't land on whatever has moved into the spot where the target used to be.
-    before do
+    def wait_for_hierarchy_to_load
       within '#collection-context' do
-        assert_selector '.al-hierarchy-highlight'
-        assert_no_selector 'turbo-frame[busy]'
+        expect(page).to have_css '.al-hierarchy-highlight'
+        expect(page).to have_no_css 'turbo-frame[busy]'
       end
     end
+
+    before { wait_for_hierarchy_to_load }
 
     it 'has ancestor component with badge having children count' do
       within '#collection-context' do
