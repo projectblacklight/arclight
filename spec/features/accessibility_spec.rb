@@ -6,7 +6,7 @@ RSpec.describe 'Accessibility', :js do
   # Wait for lazily loaded content (e.g. the collection hierarchy's turbo-frames)
   # so axe checks the page as a reader would see it.
   def wait_for_page_to_settle
-    assert_no_selector 'turbo-frame[busy]'
+    expect(page).to have_no_css 'turbo-frame[busy]'
   end
 
   # be_axe_clean, plus a check for text that is the same color as its background. axe
@@ -47,7 +47,7 @@ RSpec.describe 'Accessibility', :js do
     it 'are light on collection and component pages' do
       %w[aoa271 aoa271_aspace_6ea193f778e553ca9ea0d00a3e5a1891].each do |id|
         visit solr_document_path(id)
-        assert_selector '.al-show-breadcrumb .blacklight-icons svg'
+        expect(page).to have_css '.al-show-breadcrumb .blacklight-icons svg'
 
         fills = page.evaluate_script(<<~JS)
           [...document.querySelectorAll('main .blacklight-icons svg')]
@@ -77,8 +77,8 @@ RSpec.describe 'Accessibility', :js do
       it 'validates the search results page' do
         visit search_catalog_path(q: 'alpha')
         wait_for_page_to_settle
-        assert_selector '.al-document-highlight em' # highlighted search terms
-        assert_selector '.breadcrumb-links a'
+        expect(page).to have_css '.al-document-highlight em' # highlighted search terms
+        expect(page).to have_css '.breadcrumb-links a'
 
         expect(page).to be_accessible
       end
@@ -86,7 +86,7 @@ RSpec.describe 'Accessibility', :js do
       it 'validates the grouped search results page' do
         visit search_catalog_path(q: 'alpha', group: 'true')
         wait_for_page_to_settle
-        assert_selector '.al-document-highlight em' # highlighted search terms
+        expect(page).to have_css '.al-document-highlight em' # highlighted search terms
 
         expect(page).to be_accessible
       end
@@ -101,7 +101,7 @@ RSpec.describe 'Accessibility', :js do
       it 'validates a component page' do
         visit solr_document_path('aoa271_aspace_6ea193f778e553ca9ea0d00a3e5a1891')
         within '#collection-context' do
-          assert_selector '.al-hierarchy-highlight'
+          expect(page).to have_css '.al-hierarchy-highlight'
         end
         wait_for_page_to_settle
 
