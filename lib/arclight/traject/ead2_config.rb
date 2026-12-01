@@ -25,6 +25,7 @@ NAME_ELEMENTS = %w[corpname famname name persname].freeze
 SEARCHABLE_NOTES_FIELDS = %w[
   accessrestrict
   accruals
+  acqinfo
   altformavail
   appraisal
   arrangement
