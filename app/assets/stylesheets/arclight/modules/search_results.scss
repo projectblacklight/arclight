@@ -1,13 +1,9 @@
-:root {
-  --al-content-icon-color: #{$secondary};
-}
-
 .documents-list {
   margin-bottom: $spacer;
 
   // Result item header
   .al-document-title-bar {
-    background-color: $gray-200;
+    background-color: var(--bs-secondary-bg);
     border: $default-border-styling;
     font-size: $font-size-sm;
     margin: 0 (-$result-item-body-padding - 1px) 0.5rem;
@@ -75,7 +71,7 @@ article.document {
     margin-bottom: $spacer * 0.75;
   }
   .al-grouped-title-bar {
-    background-color: $gray-200;
+    background-color: var(--bs-secondary-bg);
     padding: $result-item-body-padding;
 
     h3 {
@@ -108,9 +104,9 @@ article.document {
 
   .al-document-extent {
     @include extent-badge;
-    background-color: $gray-100;
-    border-color: $gray-400;
-    color: $gray-700;
+    background-color: var(--bs-tertiary-bg);
+    border-color: var(--al-extent-badge-border-color);
+    color: var(--al-extent-badge-color);
   }
 }
 
@@ -151,7 +147,7 @@ article.document {
 }
 
 .al-document-container.text-muted {
-  color: $gray-600 !important;
+  color: var(--al-muted-color) !important;
   font-size: 16px;
   float: right;
 }
@@ -166,7 +162,7 @@ article.document {
 
 .breadcrumb-links a {
   text-decoration-style: dotted;
-  color: $body-color;
+  color: var(--bs-body-color);
 
   &:hover,
   &:active {
@@ -179,7 +175,7 @@ article.document {
 }
 
 .btn-outline-secondary svg {
-  fill: $gray-600;
+  fill: var(--al-muted-color);
 }
 
 .btn-outline-secondary:not(:disabled):not(.disabled).active svg,
@@ -236,7 +232,7 @@ article.document {
     }
 
     article:nth-child(odd) {
-      background-color: $gray-100;
+      background-color: var(--bs-tertiary-bg);
     }
 
     .index_title {

@@ -15,7 +15,7 @@ RSpec.describe 'Accessibility', :js do
     be_axe_clean.excluding('a[aria-controls="language-dropdown-menu"]')
   end
 
-  %w[light].each do |theme|
+  %w[light dark].each do |theme|
     context "with the #{theme} theme" do
       before do
         visit root_path

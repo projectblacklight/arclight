@@ -5,7 +5,7 @@
 }
 
 .al-show-breadcrumb {
-  border-bottom: $border-width solid $border-color;
+  border-bottom: $border-width solid var(--bs-border-color);
   padding-bottom: $spacer;
   margin-bottom: $spacer * 0.75;
   width: 100%;
@@ -57,7 +57,7 @@
   .breadcrumb-item-4 {
     // breadcrumb-item-3 can have multiple on one line
     flex: 1 0 100%;
-    color: $gray-600;
+    color: var(--al-muted-color);
   }
 }
 
@@ -72,7 +72,7 @@
 
 .collection-sidebar {
   padding-right: 1rem;
-  border-right: $border-width solid $border-color;
+  border-right: $border-width solid var(--bs-border-color);
 
   h2 {
     font-size: 1.6rem;
@@ -84,7 +84,7 @@
 }
 
 .sidebar-section {
-  border-bottom: $border-width solid $border-color;
+  border-bottom: $border-width solid var(--bs-border-color);
   margin-bottom: $spacer;
   padding-bottom: $spacer * 1.33;
   margin-left: $spacer;
@@ -100,7 +100,7 @@
 
 .al-show-actions-box {
   border: $default-border-styling;
-  background-color: $gray-200;
+  background-color: var(--bs-secondary-bg);
   font-size: $font-size-sm;
   padding: ($spacer * 0.5) $spacer ($spacer * 0.75);
 
@@ -213,8 +213,8 @@ dl.deflist dt {
 }
 
 #contents {
-  border-bottom: $border-width solid $border-color;
-  border-top: $border-width solid $border-color;
+  border-bottom: $border-width solid var(--bs-border-color);
+  border-top: $border-width solid var(--bs-border-color);
   margin: $spacer 0;
   padding: $spacer 0;
 }
