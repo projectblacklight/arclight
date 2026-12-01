@@ -34,11 +34,24 @@ module Arclight
 
     def hierarchy
       @response = search_service.search_results
+      @hierarchy_target = hierarchy_target
     end
 
     # Overrides blacklight search state so we can exclude some parameters from being passed into the SearchState
     def search_state
-      @search_state ||= search_state_class.new(params.except('hierarchy', 'nest_path'), blacklight_config, self)
+      @search_state ||= search_state_class.new(params.except('hierarchy', 'target_id'), blacklight_config, self)
+    end
+
+    private
+
+    # @return [Arclight::HierarchyTarget, nil] the document the hierarchy is being rendered for
+    def hierarchy_target
+      return if params[:target_id].blank?
+
+      document = search_service.fetch(params[:target_id])
+      Arclight::HierarchyTarget.new(document: document, repository: blacklight_config.repository)
+    rescue Blacklight::Exceptions::RecordNotFound
+      nil
     end
   end
 end

@@ -4,10 +4,11 @@ module Arclight
   # Display a single document in the collection hierarchy
   class DocumentCollectionHierarchyComponent < Arclight::SearchResultComponent
     # @param [Blacklight::DocumentPresenter] document
-    # @param [String] nest_path determines which element to highlight
-    def initialize(document: nil, nest_path: nil, blacklight_config: nil, **)
+    # @param [Arclight::HierarchyTarget] target determines which element to highlight
+    #   and which elements to expand
+    def initialize(document: nil, target: nil, blacklight_config: nil, **)
       super(document: document, **)
-      @nest_path = nest_path
+      @target = target
       @blacklight_config = blacklight_config
     end
 
@@ -23,30 +24,23 @@ module Arclight
       within_original_tree?
     end
 
-    # Solr nest paths are constructed using the path name and an index, e.g.
-    # `/components#5/components#3`.
-    #
-    # @return [String] the targeted index for this level of the hierarchy
+    # @return [Integer] the targeted index for this level of the hierarchy
     def target_index
       return -1 unless within_original_tree?
 
-      remaining_path = nest_path.sub("#{@document.nest_path}/", '')
-      current_component, _rest = remaining_path.split('/', 2)
-      _name, index = current_component.split('#', 2)
-
-      index&.to_i
+      target.index_within(@document)
     end
 
     private
 
-    # We're in the targeted document's original tree if the target nest path
-    # includes this document's path.
+    # We're in the targeted document's original tree if this document is
+    # one of the target's ancestors.
     def within_original_tree?
-      nest_path&.start_with? "#{@document.nest_path}/"
+      target&.ancestor?(@document) || false
     end
 
     def current_target?
-      nest_path == @document.nest_path
+      target&.target?(@document) || false
     end
 
     def online_status
@@ -57,6 +51,6 @@ module Arclight
       blacklight_config.show.online_status_component || Arclight::OnlineStatusIndicatorComponent
     end
 
-    attr_reader :nest_path
+    attr_reader :target
   end
 end

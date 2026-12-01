@@ -13,7 +13,7 @@ A Rails engine supporting discovery of archival materials, based on [Blacklight]
 
 * [Ruby](https://www.ruby-lang.org/en/) 3.3 or later
 * [Rails](http://rubyonrails.org) 8.1 or later
-* Solr 8.1 or later
+* Solr 9 or later (including Solr 10), with the `analysis-extras` module enabled (e.g. `SOLR_MODULES=analysis-extras`)
 
 ## Installation
 
