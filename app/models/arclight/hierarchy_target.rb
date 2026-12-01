@@ -31,8 +31,8 @@ module Arclight
     end
 
     # Components are indexed with a pre-order counter (`sort_isi`), so the children of `node`
-    # with a smaller `sort_isi` than the targeted document are the child that contains the
-    # targeted document plus every child before it.
+    # whose `sort_isi` is at most the targeted document's are the child that contains (or is)
+    # the targeted document plus every child before it.
     #
     # @param [SolrDocument] node a document in the hierarchy
     # @return [Integer] the position (among the node's children) of the child that
@@ -40,7 +40,7 @@ module Arclight
     def index_within(node)
       return -1 unless ancestor?(node) && sort_position
 
-      @indexes[node.id] ||= count_children_sorted_before_target(node) - 1
+      @indexes[node.id] ||= count_children_up_to_target(node) - 1
     end
 
     private
@@ -51,11 +51,11 @@ module Arclight
       document.first('sort_isi')
     end
 
-    def count_children_sorted_before_target(node)
+    def count_children_up_to_target(node)
       params = {
         q: '*:*',
         defType: 'lucene',
-        fq: ["{!term f=_nest_parent_}#{node.id}", "sort_isi:[* TO #{sort_position.to_i}}"],
+        fq: ["{!term f=_nest_parent_}#{node.id}", "sort_isi:[* TO #{sort_position.to_i}]"],
         fl: 'id',
         rows: 0,
         facet: false,

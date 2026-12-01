@@ -35,13 +35,13 @@ RSpec.describe Arclight::HierarchyTarget do
   describe '#index_within' do
     let(:response) { instance_double(Blacklight::Solr::Response, total: 7) }
 
-    # 7 children sort before the target: the child containing it, and the 6 children before that one
+    # 7 children sort at or before the target: the child containing (or being) it, and the 6 before that one
     it 'is the position of the child that contains the targeted document' do
       allow(repository).to receive(:search).and_return(response)
 
       expect(target.index_within(SolrDocument.new(id: 'abc123_def'))).to eq 6
       expect(repository).to have_received(:search).with(
-        params: hash_including(fq: ['{!term f=_nest_parent_}abc123_def', 'sort_isi:[* TO 42}'], rows: 0)
+        params: hash_including(fq: ['{!term f=_nest_parent_}abc123_def', 'sort_isi:[* TO 42]'], rows: 0)
       )
     end
 
