@@ -164,7 +164,7 @@ RSpec.describe 'Collection Page' do
       end
     end
 
-    context 'sections that do not have metadata' do
+    context 'with sections that do not have metadata' do
       let(:doc_id) { 'm0198-xml' }
 
       it 'are not displayed' do
@@ -183,7 +183,7 @@ RSpec.describe 'Collection Page' do
       end
     end
 
-    context 'for sections that do not have metadata' do
+    context 'with sections that do not have metadata' do
       let(:doc_id) { 'm0198-xml' }
 
       it 'does not include links to those sections' do
@@ -264,7 +264,7 @@ RSpec.describe 'Collection Page' do
     end
   end
 
-  context 'content with file downloads', :js do
+  context 'with content that has file downloads', :js do
     let(:doc_id) { 'a0011-xml_aspace_ref6_lx4' }
 
     it 'renders links to the files for download' do

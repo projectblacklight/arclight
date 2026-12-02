@@ -180,7 +180,7 @@ RSpec.describe 'Search results' do
       end
     end
 
-    context 'by relevance without a query' do
+    context 'when sorting by relevance without a query' do
       let(:collection) { 'Alpha Omega Alpha Archives, 1894-1992' }
 
       it 'lists a collection and its components in the order they appear in the finding aid' do
