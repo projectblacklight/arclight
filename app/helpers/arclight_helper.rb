@@ -77,9 +77,9 @@ module ArclightHelper
     Arclight::Repository.find_by(name: repos.first)
   end
 
-  # determine which icon to show in search results header
-  # these icon names will need to be updated when the icons are determined
-  def document_or_parent_icon(document)
+  # Determine which icon to show for a document in the search results header,
+  # based on the document's level
+  def document_level_icon(document)
     case document.level&.downcase
     when 'collection'
       'collection'
@@ -91,6 +91,8 @@ module ArclightHelper
       'container'
     end
   end
+  alias document_or_parent_icon document_level_icon
+  Arclight.deprecation.deprecate_methods(self, document_or_parent_icon: 'Use `document_level_icon` instead')
 
   ##
   # Override of BL core https://github.com/projectblacklight/blacklight/blob/v8.1.0/app/helpers/blacklight/document_helper_behavior.rb#L55
