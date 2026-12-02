@@ -5,11 +5,8 @@ require 'spec_helper'
 RSpec.describe 'Item breadcrumb' do
   it 'results page shows navigable breadcrumbs' do
     visit search_catalog_path q: 'expansion', search_field: 'all_fields'
-    document = page.all('article').find do |doc|
-      doc.all('h3 a', text: 'Phase II: Expansion').present?
-    end
-
-    within document do
+    # "Phase II: Expansion"
+    within '.document[data-document-id="aoa271_aspace_791e5985d38f40cef215124fd2e240ad"]' do
       within '.breadcrumb-links' do
         expect(page).to have_link 'National Library of Medicine. History of Medicine Division'
         expect(page).to have_link 'Alpha Omega Alpha Archives'
