@@ -17,6 +17,7 @@ module ArclightHelper
   end
 
   # Returns the i18n-ed string to be used as the h1 in search results
+  # @deprecated Use Arclight::SearchResultsHeaderComponent#header_text instead
   def search_results_header_text
     if (repo = search_state.repository_faceted_on).present?
       t('arclight.search.repository_header', repository: repo.name)
@@ -26,6 +27,7 @@ module ArclightHelper
       t('blacklight.search.header')
     end
   end
+  Arclight.deprecation.deprecate_methods(self, search_results_header_text: 'Use Arclight::SearchResultsHeaderComponent#header_text instead')
 
   ##
   # Classes used for customized show page in arclight
