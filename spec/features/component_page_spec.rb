@@ -283,6 +283,22 @@ RSpec.describe 'Component Page' do
         expect(page).to have_link count: 4
       end
     end
+
+    context 'with a deeply nested component' do
+      let(:doc_id) { 'aoa271_aspace_e8755922a9336970292ca817983e7139' }
+
+      it 'links home, collection, and every parent' do
+        within '.al-show-breadcrumb' do
+          expect(page).to have_link 'Home'
+          expect(page).to have_link 'National Library of Medicine. History of Medicine Division'
+          expect(page).to have_link 'Alpha Omega Alpha Archives, 1894-1992'
+          expect(page).to have_link 'Series I: Administrative Records, 1902-1976, bulk 1975-1976'
+          expect(page).to have_link 'Reports'
+          expect(page).to have_link 'New Building'
+          expect(page).to have_link count: 6
+        end
+      end
+    end
   end
 
   context 'content with file downloads', :js do

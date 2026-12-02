@@ -145,6 +145,22 @@ RSpec.describe 'Search results' do
     end
   end
 
+  describe 'breadcrumbs' do
+    it 'links each ancestor of a component' do
+      visit search_catalog_path q: 'expansion', search_field: 'all_fields'
+      # "Phase II: Expansion"
+      within '.document[data-document-id="aoa271_aspace_791e5985d38f40cef215124fd2e240ad"] .breadcrumb-links' do
+        expect(page).to have_link 'National Library of Medicine. History of Medicine Division'
+        expect(page).to have_link 'Alpha Omega Alpha Archives'
+        expect(page).to have_link 'Series I: Administrative Records'
+        expect(page).to have_link 'Reports'
+        expect(page).to have_link 'Expansion Plan'
+        click_on 'Expansion Plan'
+      end
+      expect(page).to have_css 'h1', text: 'Expansion Plan'
+    end
+  end
+
   describe 'sorting' do
     it 'provides a dropdown with all the options' do
       visit search_catalog_path q: '', search_field: 'all_fields'
