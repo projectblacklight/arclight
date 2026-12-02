@@ -18,10 +18,11 @@ module Arclight
     def add_hierarchy_behavior(solr_parameters)
       return unless search_state.controller&.action_name == 'hierarchy'
 
+      params = search_state.params
       solr_parameters[:fq] ||= []
-      solr_parameters[:fq] << "_nest_parent_:#{blacklight_params[:id]}"
-      solr_parameters[:rows] = blacklight_params[:per_page]&.to_i || blacklight_params[:limit]&.to_i || 999_999_999
-      solr_parameters[:start] = blacklight_params[:offset] if blacklight_params[:offset]
+      solr_parameters[:fq] << "_nest_parent_:#{params[:id]}"
+      solr_parameters[:rows] = params[:per_page]&.to_i || params[:limit]&.to_i || 999_999_999
+      solr_parameters[:start] = params[:offset] if params[:offset]
       solr_parameters[:sort] = 'sort_isi asc'
       solr_parameters[:facet] = false
       # The default fl includes `collection:[subquery]`, which runs a separate
@@ -44,7 +45,7 @@ module Arclight
     ##
     # Adds grouping parameters for Solr if enabled
     def add_grouping(solr_params)
-      solr_params.merge!(Arclight::Engine.config.catalog_controller_group_query_params) if blacklight_params[:group] == 'true'
+      solr_params.merge!(Arclight::Engine.config.catalog_controller_group_query_params) if search_state.params[:group] == 'true'
 
       solr_params
     end
