@@ -65,4 +65,46 @@ describe Arclight::SearchBehavior do
       end
     end
   end
+
+  describe '#add_group_sort' do
+    let(:solr_params) { { group: true, sort: 'score desc, sort_isi asc, title_sort asc' } }
+
+    context 'when grouped results sorted by relevance have no query' do
+      it 'sorts each group in component order, with the collection last' do
+        expect(search_builder_instance.add_group_sort(solr_params)).to include('group.sort' => 'map(sort_isi,0,0,2147483647) asc')
+      end
+    end
+
+    context 'when there is a query' do
+      let(:user_params) { { q: 'alpha' } }
+
+      it 'keeps the relevance order within each group' do
+        expect(search_builder_instance.add_group_sort(solr_params)).not_to include('group.sort')
+      end
+    end
+
+    context 'when there is an advanced search query' do
+      let(:user_params) { { clause: { '0' => { field: 'all_fields', query: 'alpha' } } } }
+
+      it 'keeps the relevance order within each group' do
+        expect(search_builder_instance.add_group_sort(solr_params)).not_to include('group.sort')
+      end
+    end
+
+    context 'when sorted by something other than relevance' do
+      let(:solr_params) { { group: true, sort: 'title_sort asc' } }
+
+      it 'leaves the sort alone' do
+        expect(search_builder_instance.add_group_sort(solr_params)).not_to include('group.sort')
+      end
+    end
+
+    context 'when results are not grouped' do
+      let(:solr_params) { { sort: 'score desc, sort_isi asc, title_sort asc' } }
+
+      it 'does nothing' do
+        expect(search_builder_instance.add_group_sort(solr_params)).not_to include('group.sort')
+      end
+    end
+  end
 end

@@ -4,8 +4,7 @@ require 'spec_helper'
 
 RSpec.describe 'Compact Search Results' do
   it 'As a user I should be able to view results in a compact display' do
-    visit root_path
-    click_on 'Search'
+    visit search_catalog_path(f: { collection: ['Alpha Omega Alpha Archives, 1894-1992'] })
 
     expect(page).to have_css('.documents-list')
     expect(page).to have_css('h3.index_title', text: 'Alpha Omega Alpha Archives, 1894-1992')

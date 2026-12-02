@@ -17,7 +17,8 @@ RSpec.describe 'Search results' do
     it 'renders the expected metadata for a collection' do
       visit search_catalog_path q: '', search_field: 'all_fields'
 
-      within('.document.document-position-5') do
+      # Without a query, collections come first, in title order
+      within('.document.document-position-1') do
         expect(page).to have_css('h3 a', text: 'Alpha Omega Alpha Archives, 1894-1992')
         expect(page).to have_css('.blacklight-icons svg')
         expect(page).to have_css('.al-document-creator', text: 'Alpha Omega Alpha')
@@ -63,7 +64,7 @@ RSpec.describe 'Search results' do
     end
 
     it 'does not double escape entities in the heading' do
-      visit search_catalog_path q: '', search_field: 'all_fields'
+      visit search_catalog_path q: 'brief account', search_field: 'all_fields'
       expect(page).to have_css(
         'h3.index_title',
         text: '"A brief account of the origin of the Alpha Omega Alpha Honorary Fraternity" - William W. Root, n.d.'
@@ -161,6 +162,33 @@ RSpec.describe 'Search results' do
       visit search_catalog_path q: '', search_field: 'all_fields'
       within '.sort-dropdown' do
         expect(page).to have_css '.dropdown-item', count: 7
+      end
+    end
+
+    context 'by relevance without a query' do
+      let(:collection) { 'Alpha Omega Alpha Archives, 1894-1992' }
+
+      it 'lists a collection and its components in the order they appear in the finding aid' do
+        visit search_catalog_path(f: { collection: [collection] })
+
+        titles = all('#documents article .document-title-heading a').map(&:text)
+        expect(titles.first(4)).to eq [
+          'Alpha Omega Alpha Archives, 1894-1992',
+          'Series I: Administrative Records, 1902-1976, bulk 1975-1976',
+          '"A brief account of the origin of the Alpha Omega Alpha Honorary Fraternity" - William W. Root, n.d., ca. 1967',
+          'Statements of purpose, c.1902'
+        ]
+      end
+
+      it 'lists each collection\'s components in finding aid order when grouped' do
+        visit search_catalog_path(f: { collection: [collection] }, group: 'true')
+
+        titles = all('.grouped-documents article .document-title-heading a').map(&:text)
+        expect(titles).to eq [
+          'Series I: Administrative Records, 1902-1976, bulk 1975-1976',
+          '"A brief account of the origin of the Alpha Omega Alpha Honorary Fraternity" - William W. Root, n.d., ca. 1967',
+          'Statements of purpose, c.1902'
+        ]
       end
     end
   end

@@ -10,6 +10,7 @@ module Arclight
       self.default_processor_chain += %i[
         add_highlighting
         add_grouping
+        add_group_sort
         add_hierarchy_behavior
       ]
     end
@@ -48,6 +49,28 @@ module Arclight
       solr_params.merge!(Arclight::Engine.config.catalog_controller_group_query_params) if search_state.params[:group] == 'true'
 
       solr_params
+    end
+
+    # Puts a collection's components in the order they appear in its finding aid (sort_isi),
+    # with the collection itself (sort_isi 0) last, since grouped results show it separately.
+    COMPONENT_ORDER_GROUP_SORT = 'map(sort_isi,0,0,2147483647) asc'
+
+    ##
+    # When grouped results are sorted by relevance but there's no query to score them by,
+    # list each collection's matching components in component order rather than by title.
+    def add_group_sort(solr_params)
+      return solr_params unless solr_params[:group] && relevance_sort_without_query?(solr_params)
+
+      solr_params['group.sort'] = COMPONENT_ORDER_GROUP_SORT
+      solr_params
+    end
+
+    private
+
+    def relevance_sort_without_query?(solr_params)
+      solr_params[:sort].to_s.start_with?('score') &&
+        search_state.query_param.blank? &&
+        search_state.clause_params.blank?
     end
   end
 end
