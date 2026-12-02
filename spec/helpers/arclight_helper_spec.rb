@@ -45,7 +45,7 @@ RSpec.describe ArclightHelper do
       end
 
       it do
-        expect(helper.grouped?).to be_truthy
+        expect(helper).to be_grouped
       end
     end
 
@@ -59,7 +59,7 @@ RSpec.describe ArclightHelper do
       end
 
       it do
-        expect(helper.grouped?).to be_falsey
+        expect(helper).not_to be_grouped
       end
     end
   end
