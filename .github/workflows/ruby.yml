@@ -9,7 +9,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    name: test (ruby ${{ matrix.ruby }} / rails ${{ matrix.rails_version }} ${{ matrix.additional_name }})
+    name: test (ruby ${{ matrix.ruby }} / rails ${{ matrix.rails_version }} / solr ${{ matrix.solr_version }} ${{ matrix.additional_name }})
     strategy:
       matrix:
         rails_version: [8.1.4.1]
@@ -19,10 +19,18 @@ jobs:
         include:
           - ruby: "3.3"
             rails_version: 8.1.4.1
+            solr_version: 9.11.0
+          # These only add solr_version to the existing jobs for these Ruby versions
+          - ruby: "3.4"
+            solr_version: 9.11.0
+          - ruby: "4.0"
+            solr_version: 10.1.0
     env:
       RAILS_VERSION: ${{ matrix.rails_version }}
       ENGINE_CART_RAILS_OPTIONS: "--skip-git --skip-listen --skip-spring --skip-keeps --skip-kamal --skip-solid --skip-coffee --skip-test --css bootstrap -a propshaft -j importmap ${{ matrix.additional_engine_cart_rails_options }}"
       BLACKLIGHT_VERSION: ${{ matrix.blacklight_version }}
+      # Read by docker-compose.yml
+      SOLR_VERSION: ${{ matrix.solr_version }}
     steps:
       - uses: actions/checkout@v4
       - name: Set up Ruby ${{ matrix.ruby }}

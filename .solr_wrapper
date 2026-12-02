@@ -5,4 +5,4 @@ env:
 collection:
   dir: solr/conf
   name: blacklight-core
-version: 9.10.1
+version: 9.11.0

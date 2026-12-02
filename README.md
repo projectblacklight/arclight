@@ -100,7 +100,7 @@ To use `solr_wrapper` even when Docker is available, set `SOLR_WRAPPER=true`:
 $ SOLR_WRAPPER=true bundle exec rake arclight:server
 ```
 
-To run a different Solr version in Docker, set `SOLR_VERSION` (for example `SOLR_VERSION=9.10.0`).
+To run a different Solr version in Docker, set `SOLR_VERSION` (for example `SOLR_VERSION=10.1.0`).
 
 Solr runs on port 8983 by default. If something else is already using that port, set `SOLR_PORT` (for example `SOLR_PORT=8985 bundle exec rake`). The rake tasks will run Solr on that port and point the test app at it.
 
