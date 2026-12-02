@@ -14,6 +14,11 @@ RSpec.describe 'Search results' do
       expect(page).to have_css 'input#q[value="papers"]'
     end
 
+    it 'retains the selected search field in the search box' do
+      visit search_catalog_path q: 'root', search_field: 'name'
+      expect(page).to have_select 'search_field', selected: 'Name'
+    end
+
     it 'renders the expected metadata for a collection' do
       visit search_catalog_path q: '', search_field: 'all_fields'
 
