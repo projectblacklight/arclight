@@ -8,6 +8,30 @@ module Arclight
   # This intentionally does not use Solr's `_nest_path_`, because Solr 9.11 and later
   # no longer store child positions (e.g. `/components#5/components#3`) in it.
   class HierarchyTarget
+    # The only fields the hierarchy needs from the targeted document
+    FIELDS = 'id,parent_ids_ssim,sort_isi'
+
+    # Looks up the targeted document with only the fields the hierarchy needs. This
+    # searches rather than using `search_service.fetch`, because the document request
+    # always includes the default `fl` with its slow `collection:[subquery]`.
+    #
+    # @param [String] id the id of the targeted document
+    # @param [Blacklight::AbstractRepository] repository
+    # @return [Arclight::HierarchyTarget, nil] nil if no document has that id
+    def self.find(id, repository:)
+      params = {
+        q: '*:*',
+        defType: 'lucene',
+        fq: ["{!term f=id}#{id}"],
+        fl: FIELDS,
+        rows: 1,
+        facet: false,
+        spellcheck: false
+      }
+      document = repository.search(params: params).documents.first
+      new(document: document, repository: repository) if document
+    end
+
     # @param [SolrDocument] document the targeted document
     # @param [Blacklight::AbstractRepository] repository used to find the target's position
     def initialize(document:, repository:)

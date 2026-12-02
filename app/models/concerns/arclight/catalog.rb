@@ -48,10 +48,7 @@ module Arclight
     def hierarchy_target
       return if params[:target_id].blank?
 
-      document = search_service.fetch(params[:target_id])
-      Arclight::HierarchyTarget.new(document: document, repository: blacklight_config.repository)
-    rescue Blacklight::Exceptions::RecordNotFound
-      nil
+      Arclight::HierarchyTarget.find(params[:target_id], repository: blacklight_config.repository)
     end
   end
 end

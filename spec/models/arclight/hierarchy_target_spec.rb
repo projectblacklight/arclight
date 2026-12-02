@@ -10,6 +10,29 @@ RSpec.describe Arclight::HierarchyTarget do
   end
   let(:repository) { instance_double(Blacklight::Solr::Repository) }
 
+  describe '.find' do
+    before { allow(repository).to receive(:search).and_return(response) }
+
+    context 'when a document has the id' do
+      let(:response) { instance_double(Blacklight::Solr::Response, documents: [document]) }
+
+      it 'wraps the document, requesting only the fields the hierarchy needs' do
+        expect(described_class.find('abc123_ghi', repository: repository).document).to eq document
+        expect(repository).to have_received(:search).with(
+          params: hash_including(fq: ['{!term f=id}abc123_ghi'], fl: 'id,parent_ids_ssim,sort_isi')
+        )
+      end
+    end
+
+    context 'when no document has the id' do
+      let(:response) { instance_double(Blacklight::Solr::Response, documents: []) }
+
+      it 'is nil' do
+        expect(described_class.find('missing', repository: repository)).to be_nil
+      end
+    end
+  end
+
   describe '#target?' do
     it 'is true for the targeted document' do
       expect(target.target?(SolrDocument.new(id: 'abc123_ghi'))).to be true
