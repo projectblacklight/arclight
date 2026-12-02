@@ -26,6 +26,8 @@ ArcLight also welcomes code and documentation contributions. We follow the [pull
 4. Push to the branch (`git push origin my-new-feature`)
 5. Create new Pull Request
 
+Please follow the testing and coding conventions in [AGENTS.md](AGENTS.md).
+
 #### Merging Changes
 
 Here are some general rules to follow for merging pull requests.
