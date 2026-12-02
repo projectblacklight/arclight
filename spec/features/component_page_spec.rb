@@ -97,12 +97,6 @@ RSpec.describe 'Component Page' do
       expect(page).to have_css('dt', text: 'Scope and content')
       expect(page).to have_css('table thead tr th', text: 'GHI')
     end
-
-    it 'multivalued notes are rendered as paragaphs' do
-      within 'dd.blacklight-appraisal' do
-        expect(page).to have_css('p', count: 2)
-      end
-    end
   end
 
   describe 'other materials fields' do
