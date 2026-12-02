@@ -42,10 +42,6 @@ module ArclightHelper
     search_state.filter('level').values == ['Collection']
   end
 
-  def collection_active_class
-    'active' if collection_active?
-  end
-
   def grouped?
     respond_to?(:search_state) && search_state&.params_for_search&.dig('group') == 'true'
   end
@@ -60,11 +56,6 @@ module ArclightHelper
 
   def on_repositories_index?
     controller_name == 'repositories' && action_name == 'index'
-  end
-
-  # the Repositories menu item is only active on the Repositories index page
-  def repositories_active_class
-    'active' if on_repositories_index?
   end
 
   # If we have a facet on the repository, then return the Repository object for it
