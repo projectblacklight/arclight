@@ -48,25 +48,6 @@ RSpec/DescribedClass:
   Exclude:
     - 'spec/presenters/arclight/show_presenter_spec.rb'
 
-# Offense count: 60
-# Configuration parameters: CountAsOne.
-RSpec/ExampleLength:
-  Max: 49
-
-# Offense count: 112
-RSpec/MultipleExpectations:
-  Max: 22
-
-# Offense count: 37
-# Configuration parameters: AllowSubject.
-RSpec/MultipleMemoizedHelpers:
-  Max: 10
-
-# Offense count: 22
-# Configuration parameters: AllowedGroups.
-RSpec/NestedGroups:
-  Max: 5
-
 # Offense count: 2
 RSpec/PendingWithoutReason:
   Exclude:
