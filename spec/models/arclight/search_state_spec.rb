@@ -6,16 +6,14 @@ RSpec.describe Arclight::SearchState do
   subject(:search_state) { described_class.new(params, CatalogController.blacklight_config) }
 
   describe '#grouped?' do
-    context 'when group is active' do
-      let(:params) { { 'group' => 'true' } }
+    let(:params) { {} }
 
-      it { is_expected.to be_grouped }
+    before do
+      allow(Arclight::GroupedResults).to receive(:grouped?).with(search_state).and_return(true)
     end
 
-    context 'when not grouped' do
-      let(:params) { { 'hello' => 'true' } }
-
-      it { is_expected.not_to be_grouped }
+    it 'delegates to Arclight::GroupedResults' do
+      expect(search_state).to be_grouped
     end
   end
 

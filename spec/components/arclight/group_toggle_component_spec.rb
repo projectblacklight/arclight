@@ -29,10 +29,10 @@ RSpec.describe Arclight::GroupToggleComponent, type: :component do
   context 'when grouped' do
     let(:params) { { 'q' => 'hello', 'group' => 'true', 'page' => '2' } }
 
-    it 'marks "Grouped by collection" active and links to the ungrouped search without the page' do
+    it 'marks "Grouped by collection" active and links to the explicitly ungrouped search without the page' do
       within '.result-type-group' do
         expect(page).to have_css 'a.active', text: 'Grouped by collection'
-        expect(page).to have_link 'All results', href: '/catalog?q=hello'
+        expect(page).to have_link 'All results', href: '/catalog?group=false&q=hello'
       end
     end
   end

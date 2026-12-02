@@ -3,6 +3,33 @@
 require 'spec_helper'
 
 RSpec.describe 'Grouped search results' do
+  it 'groups results by collection by default' do
+    visit search_catalog_path q: 'alpha omega'
+    within '.al-grouped-results' do
+      expect(page).to have_css '.al-grouped-title-bar h3 a', text: /Alpha Omega Alpha Archives/
+    end
+    within '.result-type-group' do
+      expect(page).to have_css 'a.active', text: 'Grouped by collection'
+    end
+  end
+
+  it 'shows all results when searching within a collection' do
+    visit search_catalog_path q: 'alpha omega', f: { collection: ['Alpha Omega Alpha Archives, 1894-1992'] }
+    within '.result-type-group' do
+      expect(page).to have_css 'a.active', text: 'All results'
+    end
+    expect(page).to have_no_css '.al-grouped-results'
+  end
+
+  it 'shows all results when the user chooses them' do
+    visit search_catalog_path q: 'alpha omega'
+    click_on 'All results'
+    expect(page).to have_no_css '.al-grouped-results'
+    within '.result-type-group' do
+      expect(page).to have_css 'a.active', text: 'All results'
+    end
+  end
+
   it 'displays collection group information' do
     visit search_catalog_path q: 'student life', group: 'true'
     within '.al-grouped-title-bar' do
@@ -49,7 +76,7 @@ RSpec.describe 'Grouped search results' do
     visit search_catalog_path q: 'large sample', group: 'true', f: { level: ['File'] }
     expect(page).to have_css '.al-grouped-more', text: /Top 3 results/
     expect(page).to have_css(
-      '.al-grouped-more a[href*="/catalog?f%5Bcollection%5D%5B%5D=Large+collection+sample%2C+1843-1872&f%5Blevel%5D%5B%5D=File&q=large+sample"]',
+      '.al-grouped-more a[href*="/catalog?f%5Bcollection%5D%5B%5D=Large+collection+sample%2C+1843-1872&f%5Blevel%5D%5B%5D=File&group=false&q=large+sample"]',
       text: 'view all 202'
     )
   end

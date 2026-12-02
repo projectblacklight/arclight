@@ -45,7 +45,7 @@ module Arclight
     ##
     # Adds grouping parameters for Solr if enabled
     def add_grouping(solr_params)
-      solr_params.merge!(Arclight::Engine.config.catalog_controller_group_query_params) if search_state.params[:group] == 'true'
+      solr_params.merge!(Arclight::Engine.config.catalog_controller_group_query_params) if Arclight::GroupedResults.grouped?(search_state)
 
       solr_params
     end

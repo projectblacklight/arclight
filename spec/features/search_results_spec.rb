@@ -20,7 +20,7 @@ RSpec.describe 'Search results' do
     end
 
     it 'renders the expected metadata for a collection' do
-      visit search_catalog_path q: '', search_field: 'all_fields'
+      visit search_catalog_path q: '', search_field: 'all_fields', group: 'false'
 
       # Without a query, collections come first, in title order
       within('.document.document-position-1') do
@@ -57,7 +57,7 @@ RSpec.describe 'Search results' do
     end
 
     it 'renders the bookmark option for all documents' do
-      visit search_catalog_path q: '', search_field: 'all_fields'
+      visit search_catalog_path q: '', search_field: 'all_fields', group: 'false'
 
       expect(page).to have_css('article form.bookmark-toggle', count: 10)
     end
@@ -158,7 +158,7 @@ RSpec.describe 'Search results' do
 
   describe 'breadcrumbs' do
     it 'links each ancestor of a component' do
-      visit search_catalog_path q: 'expansion', search_field: 'all_fields'
+      visit search_catalog_path q: 'expansion', search_field: 'all_fields', group: 'false'
       # "Phase II: Expansion"
       within '.document[data-document-id="aoa271_aspace_791e5985d38f40cef215124fd2e240ad"] .breadcrumb-links' do
         expect(page).to have_link 'National Library of Medicine. History of Medicine Division'
@@ -222,7 +222,7 @@ RSpec.describe 'Search results' do
 
     context 'with an empty query' do
       it 'does not highlight the snippets' do
-        visit search_catalog_path q: '', search_field: 'all_fields'
+        visit search_catalog_path q: '', search_field: 'all_fields', group: 'false'
         within '.document-position-1' do
           expect(page).to have_no_css '.al-document-highlight'
         end

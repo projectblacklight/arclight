@@ -17,7 +17,9 @@ module Arclight
     end
 
     def search_within_collection_url
-      search_catalog_path(helpers.search_state.params_for_search.except('group', 'page').deep_merge(f: { collection: [document.collection_name] }))
+      # Explicitly turn off grouping, since results may be grouped by default
+      params = helpers.search_state.params_for_search.merge('group' => 'false').except('page')
+      search_catalog_path(params.deep_merge(f: { collection: [document.collection_name] }))
     end
   end
 end

@@ -14,8 +14,9 @@ module Arclight
       search_state.params_for_search.merge('group' => 'true').except('page')
     end
 
+    # Explicitly turn off grouping, since results may be grouped by default
     def search_without_group
-      search_state.params_for_search.except('group', 'page')
+      search_state.params_for_search.merge('group' => 'false').except('page')
     end
   end
 end

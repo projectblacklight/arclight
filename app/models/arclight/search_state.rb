@@ -4,8 +4,9 @@ module Arclight
   # Arclight's additions to the Blacklight search state
   class SearchState < Blacklight::SearchState
     # @return [Boolean] whether the search results are grouped by collection
+    # @see Arclight::GroupedResults.grouped?
     def grouped?
-      params_for_search['group'] == 'true'
+      Arclight::GroupedResults.grouped?(self)
     end
 
     # @return [Boolean] whether the search is limited to collection-level records

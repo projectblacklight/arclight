@@ -16,6 +16,10 @@ module Arclight
   class Engine < ::Rails::Engine
     config.oembed_resource_exclude_patterns = [/\.pdf$/, /\.ppt$/]
 
+    # Group search results by collection unless the user chooses otherwise or
+    # the search is limited to a collection. Set to false to show ungrouped results by default.
+    config.default_grouped_results = true
+
     Arclight::Engine.config.catalog_controller_group_query_params = {
       group: true,
       'group.field': '_root_',
