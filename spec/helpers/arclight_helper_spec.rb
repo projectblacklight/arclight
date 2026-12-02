@@ -5,33 +5,11 @@ require 'spec_helper'
 RSpec.describe ArclightHelper do
   let(:params) { {} }
   let(:search_state) do
-    Blacklight::SearchState.new(params, CatalogController.blacklight_config)
+    Arclight::SearchState.new(params, CatalogController.blacklight_config)
   end
 
   before do
     allow(helper).to receive(:search_state).and_return(search_state)
-  end
-
-  describe '#collection_active?' do
-    context 'with active collection search' do
-      let(:params) do
-        { 'f' => { 'level' => ['Collection'] } }
-      end
-
-      it do
-        expect(helper.collection_active?).to be true
-      end
-    end
-
-    context 'without active collection search' do
-      before do
-        allow(helper).to receive(:search_state).and_return(search_state)
-      end
-
-      it do
-        expect(helper.collection_active?).to be false
-      end
-    end
   end
 
   describe '#on_repositories_index?' do
@@ -56,7 +34,7 @@ RSpec.describe ArclightHelper do
     subject(:text) { helper.search_results_header_text }
 
     let(:blacklight_config) { CatalogController.blacklight_config }
-    let(:search_state) { Blacklight::SearchState.new(params, blacklight_config) }
+    let(:search_state) { Arclight::SearchState.new(params, blacklight_config) }
     let(:params) { {} }
 
     before do

@@ -20,7 +20,7 @@ module ArclightHelper
   def search_results_header_text
     if (repo = repository_faceted_on).present?
       t('arclight.search.repository_header', repository: repo.name)
-    elsif collection_active?
+    elsif search_state.collection_active?
       t('arclight.search.collections_header')
     else
       t('blacklight.search.header')
@@ -35,10 +35,6 @@ module ArclightHelper
 
   def show_sidebar_classes
     'col-lg-4 order-1 collection-sidebar'
-  end
-
-  def collection_active?
-    search_state.filter('level').values == ['Collection']
   end
 
   def on_repositories_index?

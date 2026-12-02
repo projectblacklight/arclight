@@ -7,5 +7,10 @@ module Arclight
     def grouped?
       params_for_search['group'] == 'true'
     end
+
+    # @return [Boolean] whether the search is limited to collection-level records
+    def collection_active?
+      filter('level').values == ['Collection']
+    end
   end
 end

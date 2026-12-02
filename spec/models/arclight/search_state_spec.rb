@@ -18,4 +18,18 @@ RSpec.describe Arclight::SearchState do
       it { is_expected.not_to be_grouped }
     end
   end
+
+  describe '#collection_active?' do
+    context 'with active collection search' do
+      let(:params) { { 'f' => { 'level' => ['Collection'] } } }
+
+      it { is_expected.to be_collection_active }
+    end
+
+    context 'without active collection search' do
+      let(:params) { {} }
+
+      it { is_expected.not_to be_collection_active }
+    end
+  end
 end
