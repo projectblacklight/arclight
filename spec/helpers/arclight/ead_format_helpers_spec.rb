@@ -4,7 +4,7 @@ require 'spec_helper'
 
 RSpec.describe Arclight::EadFormatHelpers do
   describe '#render_html_tags' do
-    describe 'sanitizes markup' do
+    context 'with unsafe or non-HTML markup' do
       it 'strips out scripts' do
         content = helper.render_html_tags(value: ['<p onclick="do_bad_things();">Hello</p>'])
         expect(content).to eq_ignoring_whitespace '<p>Hello</p>'
@@ -16,7 +16,7 @@ RSpec.describe Arclight::EadFormatHelpers do
       end
     end
 
-    describe 'multi-value field separation' do
+    context 'with multiple values' do
       it 'wraps multi-value fields in <p> if unwrapped' do
         content = helper.render_html_tags(value: %w[Hello world])
         expect(content).to eq_ignoring_whitespace '<p>Hello</p><p>world</p>'
@@ -33,7 +33,7 @@ RSpec.describe Arclight::EadFormatHelpers do
       end
     end
 
-    describe 'converts conflicting tags' do
+    context 'with tags that conflict with HTML' do
       # this is needed because browsers apply display:none to <title> tags by default
       it 'converts <title> tags to <span> tags' do
         content = helper.render_html_tags(value: %w[<title>Title</title>])
@@ -46,7 +46,7 @@ RSpec.describe Arclight::EadFormatHelpers do
       end
     end
 
-    describe 'nodes with @render attributes' do
+    context 'with @render attributes' do
       it 'altrender custom -> html class' do
         content = helper.render_html_tags(value: ['<emph render="altrender" altrender="my-custom-class">special text</emph>'])
         expect(content).to eq '<span class="my-custom-class">special text</span>'
@@ -130,8 +130,8 @@ RSpec.describe Arclight::EadFormatHelpers do
       end
     end
 
-    describe 'links' do
-      describe 'external links' do
+    context 'with links' do
+      context 'with external links' do
         it 'converts <extref> to <a>' do
           content = helper.render_html_tags(value:
               ['<extref actuate="onRequest" href="http://example.edu" show="new"
@@ -156,7 +156,7 @@ RSpec.describe Arclight::EadFormatHelpers do
         end
       end
 
-      describe 'internal links' do
+      context 'with internal links' do
         it 'converts <ref> to <a>' do
           content = helper.render_html_tags(value:
               ['<ref actuate="onRequest" href="http://example.edu" show="new"
@@ -182,8 +182,8 @@ RSpec.describe Arclight::EadFormatHelpers do
       end
     end
 
-    describe 'lists' do
-      describe 'basic unordered lists' do
+    context 'with lists' do
+      context 'with a basic unordered list' do
         it 'untyped list -> ul' do
           content = helper.render_html_tags(value: ['<list><item>One</item><item>Two</item></list>'])
           expect(content).to eq_ignoring_whitespace '<ul><li>One</li><li>Two</li></ul>'
@@ -205,14 +205,14 @@ RSpec.describe Arclight::EadFormatHelpers do
         end
       end
 
-      describe 'ordered lists' do
+      context 'with an ordered list' do
         it 'ordered list -> ol' do
           content = helper.render_html_tags(value: ['<list type="ordered"><item>One</item><item>Two</item></list>'])
           expect(content).to eq_ignoring_whitespace '<ol><li>One</li><li>Two</li></ol>'
         end
       end
 
-      describe 'lists with render attributes inside' do
+      context 'with render attributes inside a list' do
         it 'transforms nested markup' do
           content = helper.render_html_tags(value: ['<list type="ordered">
             <item>Item <emph render="bold">One</emph></item><item>Item <title render="italic">Two</title></item></list>'])
@@ -220,7 +220,7 @@ RSpec.describe Arclight::EadFormatHelpers do
         end
       end
 
-      describe 'nested lists' do
+      context 'with nested lists' do
         it 'transforms hierarchical nested lists' do
           content = helper.render_html_tags(value: [%(
             <list type="ordered">
@@ -264,8 +264,8 @@ RSpec.describe Arclight::EadFormatHelpers do
       end
     end
 
-    describe 'definition lists' do
-      describe 'basic deflists without column headers' do
+    context 'with definition lists' do
+      context 'without column headers' do
         it 'deflist -> dl' do
           content = helper.render_html_tags(value: [%(
             <list type="deflist">
@@ -296,7 +296,7 @@ RSpec.describe Arclight::EadFormatHelpers do
         end
       end
 
-      describe 'deflists with column headers' do
+      context 'with column headers' do
         it 'deflist -> table' do
           content = helper.render_html_tags(value: [%(
             <list type="deflist">
@@ -338,8 +338,8 @@ RSpec.describe Arclight::EadFormatHelpers do
       end
     end
 
-    describe 'chronlists' do
-      describe 'basic chronlist without custom headers or eventgrps' do
+    context 'with chronlists' do
+      context 'without custom headers or eventgrps' do
         it 'chronlist -> table w/default headers' do
           content = helper.render_html_tags(value: [%(
             <chronlist>
@@ -378,7 +378,7 @@ RSpec.describe Arclight::EadFormatHelpers do
         end
       end
 
-      describe 'chronlist with custom headers & multi events in eventgrps' do
+      context 'with custom headers & multiple events in eventgrps' do
         it 'chronlist -> table w/custom headers' do
           content = helper.render_html_tags(value: [%(
             <chronlist>
@@ -433,8 +433,8 @@ RSpec.describe Arclight::EadFormatHelpers do
       end
     end
 
-    describe 'indexes' do
-      describe 'basic index with name/ref pairs' do
+    context 'with indexes' do
+      context 'with name/ref pairs' do
         it 'index -> table' do
           content = helper.render_html_tags(value: [%(
             <index>
@@ -478,8 +478,8 @@ RSpec.describe Arclight::EadFormatHelpers do
       end
     end
 
-    describe 'tables' do
-      describe 'table with headers' do
+    context 'with tables' do
+      context 'with headers' do
         it 'EAD table -> HTML table' do
           content = helper.render_html_tags(value: [%(
             <table frame="none">
