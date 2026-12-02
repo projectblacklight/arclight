@@ -33,10 +33,12 @@ RSpec.describe 'Search results' do
     it 'renders the online content label when there is online content' do
       visit search_catalog_path f: { level: ['Collection'] }, search_field: 'all_fields'
 
+      # "Alpha Omega Alpha Archives, 1894-1992"
       within '.document[data-document-id="aoa271"]' do
         expect(page).to have_css('.al-online-content-icon')
       end
 
+      # "The Italian or the confessional of the black penitents : typescript, 1930"
       within '.document[data-document-id="m0198-xml"]' do
         expect(page).to have_no_css('.al-online-content-icon')
       end
