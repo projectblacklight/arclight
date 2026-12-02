@@ -41,10 +41,6 @@ module ArclightHelper
     search_state.filter('level').values == ['Collection']
   end
 
-  def grouped?
-    respond_to?(:search_state) && search_state&.params_for_search&.dig('group') == 'true'
-  end
-
   def on_repositories_index?
     controller_name == 'repositories' && action_name == 'index'
   end

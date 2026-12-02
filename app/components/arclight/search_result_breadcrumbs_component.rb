@@ -11,7 +11,7 @@ module Arclight
     end
 
     def breadcrumbs
-      offset = grouped? ? 2 : 0
+      offset = helpers.search_state.grouped? ? 2 : 0
 
       Arclight::BreadcrumbComponent.new(document: document, count: breadcrumb_count, offset: offset)
     end
@@ -27,8 +27,6 @@ module Arclight
     def breadcrumb_count
       @field.field_config.compact&.dig(:count) if compact?
     end
-
-    delegate :grouped?, to: :helpers
 
     def compact?
       helpers.document_index_view_type == :compact

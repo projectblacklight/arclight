@@ -34,36 +34,6 @@ RSpec.describe ArclightHelper do
     end
   end
 
-  describe '#grouped?' do
-    context 'when group is active' do
-      let(:params) do
-        { 'group' => 'true' }
-      end
-
-      before do
-        allow(helper).to receive(:search_state).and_return(search_state)
-      end
-
-      it do
-        expect(helper).to be_grouped
-      end
-    end
-
-    context 'when not grouped' do
-      let(:params) do
-        { 'hello' => 'true' }
-      end
-
-      before do
-        allow(helper).to receive(:search_state).and_return(search_state)
-      end
-
-      it do
-        expect(helper).not_to be_grouped
-      end
-    end
-  end
-
   describe '#on_repositories_index?' do
     before { allow(helper).to receive(:action_name).and_return('index') }
 
