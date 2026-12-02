@@ -5,12 +5,52 @@ require 'spec_helper'
 RSpec.describe Arclight::SolrDocument do
   let(:document) { SolrDocument.new(id: '123') }
 
-  describe 'custom accessors' do
-    it { expect(document).to respond_to(:parent_ids) }
-    it { expect(document).to respond_to(:parent_labels) }
-    it { expect(document).to respond_to(:eadid) }
-    it { expect(document).to respond_to(:root) }
-    it { expect(document).to respond_to(:nest_path) }
+  describe '#parent_ids' do
+    let(:document) { SolrDocument.new(parent_ids_ssim: %w[abc123 abc123_c01]) }
+
+    it 'reads the parent ids from the index' do
+      expect(document.parent_ids).to eq %w[abc123 abc123_c01]
+    end
+  end
+
+  describe '#parent_labels' do
+    let(:document) { SolrDocument.new(parent_unittitles_ssm: ['My Collection', 'Series I']) }
+
+    it 'reads the parent titles from the index' do
+      expect(document.parent_labels).to eq ['My Collection', 'Series I']
+    end
+  end
+
+  describe '#eadid' do
+    let(:document) { SolrDocument.new(ead_ssi: ' abc123 ') }
+
+    it 'reads the EAD ID from the index, stripping whitespace' do
+      expect(document.eadid).to eq 'abc123'
+    end
+
+    context 'when the document does not have its own EAD ID' do
+      let(:document) { SolrDocument.new(id: 'abc123_c01', collection: { docs: [{ id: 'abc123', ead_ssi: 'abc123' }] }) }
+
+      it "falls back to the collection's EAD ID" do
+        expect(document.eadid).to eq 'abc123'
+      end
+    end
+  end
+
+  describe '#root' do
+    let(:document) { SolrDocument.new(_root_: 'abc123') }
+
+    it 'reads the root document id from the index' do
+      expect(document.root).to eq 'abc123'
+    end
+  end
+
+  describe '#nest_path' do
+    let(:document) { SolrDocument.new(_nest_path_: '/components#0') }
+
+    it 'reads the nest path from the index' do
+      expect(document.nest_path).to eq '/components#0'
+    end
   end
 
   describe '#repository_config' do
@@ -43,32 +83,28 @@ RSpec.describe Arclight::SolrDocument do
     end
   end
 
-  describe 'digital objects' do
-    let(:document) do
-      SolrDocument.new(
-        digital_objects_ssm: [
-          { href: 'http://example.com', label: 'Label 1' }.to_json,
-          { href: 'http://another-example.com', label: 'Label 2' }.to_json
-        ]
-      )
-    end
-
-    describe '#digital_objects' do
-      context 'when the document has a digital object' do
-        it 'is array of DigitalObjects' do
-          expect(document.digital_objects.length).to eq 2
-          document.digital_objects.all? do |object|
-            expect(object).to be_a Arclight::DigitalObject
-          end
-        end
+  describe '#digital_objects' do
+    context 'when the document has a digital object' do
+      let(:document) do
+        SolrDocument.new(
+          digital_objects_ssm: [
+            { href: 'http://example.com', label: 'Label 1' }.to_json,
+            { href: 'http://another-example.com', label: 'Label 2' }.to_json
+          ]
+        )
       end
 
-      context 'when the document does not have a digital object' do
-        let(:document) { SolrDocument.new }
+      it 'is array of DigitalObjects' do
+        expect(document.digital_objects.length).to eq 2
+        expect(document.digital_objects).to all(be_a(Arclight::DigitalObject))
+      end
+    end
 
-        it 'is a blank array' do
-          expect(document.digital_objects).to be_blank
-        end
+    context 'when the document does not have a digital object' do
+      let(:document) { SolrDocument.new }
+
+      it 'is a blank array' do
+        expect(document.digital_objects).to be_blank
       end
     end
   end
@@ -81,7 +117,7 @@ RSpec.describe Arclight::SolrDocument do
     end
   end
 
-  describe '#normalize_date' do
+  describe '#normalized_date' do
     let(:document) { SolrDocument.new(normalized_date_ssm: '1990-2000') }
 
     it 'uses the normalized date from index-time' do
