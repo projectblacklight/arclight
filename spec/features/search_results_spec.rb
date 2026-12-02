@@ -51,6 +51,12 @@ RSpec.describe 'Search results' do
       expect(page).to have_no_css('.document-counter')
     end
 
+    it 'renders the bookmark option for all documents' do
+      visit search_catalog_path q: '', search_field: 'all_fields'
+
+      expect(page).to have_css('article form.bookmark-toggle', count: 10)
+    end
+
     it 'does not double escape entities in the heading' do
       visit search_catalog_path q: 'brief account', search_field: 'all_fields'
       expect(page).to have_css(

@@ -246,6 +246,14 @@ RSpec.describe 'Collection Page' do
     end
   end
 
+  describe 'bookmark' do
+    it 'renders the bookmark option' do
+      within '.title-container' do
+        expect(page).to have_css('form.bookmark-toggle')
+      end
+    end
+  end
+
   describe 'breadcrumb' do
     it 'links repository and shows collection header 1 text' do
       within '.al-show-breadcrumb' do
