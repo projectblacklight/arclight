@@ -180,4 +180,36 @@ RSpec.describe 'Search results' do
       end
     end
   end
+
+  describe 'highlighting' do
+    context 'with an all fields query' do
+      it 'highlights the snippets' do
+        visit search_catalog_path q: 'student life', search_field: 'all_fields'
+        within '.document-position-1 .al-document-highlight' do
+          expect(page).to have_css 'em', text: /^student$/, count: 2
+          expect(page).to have_css 'em', text: 'students', count: 1
+          expect(page).to have_css 'em', text: 'life', count: 1
+        end
+      end
+    end
+
+    context 'with an empty query' do
+      it 'does not highlight the snippets' do
+        visit search_catalog_path q: '', search_field: 'all_fields'
+        within '.document-position-1' do
+          expect(page).to have_no_css '.al-document-highlight'
+        end
+      end
+    end
+
+    context 'with a name query' do
+      it 'highlights the snippets' do
+        visit search_catalog_path q: 'william root', search_field: 'name'
+        within '.document-position-1 .al-document-highlight' do
+          expect(page).to have_css 'em', text: 'William', count: 1
+          expect(page).to have_css 'em', text: 'Root', count: 2
+        end
+      end
+    end
+  end
 end
