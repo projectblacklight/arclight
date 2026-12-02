@@ -2,8 +2,8 @@
 
 module Arclight
   ##
-  # Object for parsing and formalizing Solr_Ead "Parents"
-  # https://github.com/awead/solr_ead/blob/8cf7ffaa66e0e4c9c0b12f5646d6c2e20984cd99/lib/solr_ead/behaviors.rb#L54-L57
+  # The ancestors of a document, built from the parent ids, labels and levels
+  # indexed with it, from the collection down to the immediate parent
   class Parents
     attr_reader :ids, :labels, :levels
 
