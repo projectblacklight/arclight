@@ -31,10 +31,14 @@ module ArclightHelper
 
   ##
   # Classes used for customized show page in arclight
+  # Overrides Blacklight::LayoutHelperBehavior#show_content_classes
+  # @return [String]
   def show_content_classes
     'col-12 col-lg-8 show-document order-2'
   end
 
+  # Overrides Blacklight::LayoutHelperBehavior#show_sidebar_classes
+  # @return [String]
   def show_sidebar_classes
     'col-lg-4 order-1 collection-sidebar'
   end
