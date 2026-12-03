@@ -270,11 +270,11 @@ RSpec.describe 'EAD 2 traject indexing' do
     end
 
     it 'builds the document' do
-      expect(result['bioghist_html_tesm'].first).to match(/Alpha Omega Alpha Honor Medical Society was founded/)
-      expect(result['bioghist_tesim'].second).to match(/Hippocratic oath/)
+      expect(result['bioghist_html_tesm'].first).to include('Alpha Omega Alpha Honor Medical Society was founded')
+      expect(result['bioghist_tesim'].second).to include('Hippocratic oath')
       expect(result['bioghist_heading_ssm'].first).to match(/^Historical Note/)
       expect(result['relatedmaterial_html_tesm'].first).to start_with('<p>An unprocessed collection includes')
-      expect(result['abstract_html_tesm'].first).to match(/Alpha Omega Alpha Honor Medical Society/)
+      expect(result['abstract_html_tesm'].first.to_s).to include('Alpha Omega Alpha Honor Medical Society')
       expect(result['separatedmaterial_html_tesm'].first).to start_with('<p>Birth, Apollonius of Perga brain')
       expect(result['otherfindaid_html_tesm'].first).to start_with('<p>Li Europan lingues es membres del')
       expect(result['altformavail_html_tesm'].first).to start_with('<p>Rig Veda a mote of dust suspended')
@@ -283,8 +283,8 @@ RSpec.describe 'EAD 2 traject indexing' do
       expect(result['acqinfo_ssim'].first).to eq 'Donated by Alpha Omega Alpha.'
       expect(result['acqinfo_tesim']).to equal_array_ignoring_whitespace ['Donated by Alpha Omega Alpha.']
       expect(result['appraisal_html_tesm'].first).to start_with('<p>Corpus callosum something incredible')
-      expect(result['custodhist_html_tesm'].first).to match(/Maintained by Alpha Omega Alpha and the family of William Root/)
-      expect(result['processinfo_html_tesm'].first).to match(/Processed in 2001\. Descended from astronomers\./)
+      expect(result['custodhist_html_tesm'].first).to include('Maintained by Alpha Omega Alpha and the family of William Root')
+      expect(result['processinfo_html_tesm'].first).to include('Processed in 2001. Descended from astronomers.')
     end
 
     describe 'component-level' do

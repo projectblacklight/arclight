@@ -15,9 +15,8 @@ require 'arclight/year_range'
 require 'arclight/missing_id_strategy'
 require 'arclight/traject/nokogiri_namespaceless_reader'
 
-# rubocop:disable Style/MixinUsage
+# rubocop:disable-next Style/MixinUsage
 extend TrajectPlus::Macros
-# rubocop:enable Style/MixinUsage
 
 settings do
   # provide 'root' # the root EAD collection indexing context

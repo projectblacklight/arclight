@@ -23,7 +23,7 @@ module Arclight
             .scrub!(:strip).to_html
     end
 
-    # rubocop:disable Metrics/AbcSize
+    # rubocop:disable-next Metrics/AbcSize
     def ead_to_html_scrubber
       Loofah::Scrubber.new do |node|
         format_render_attributes(node) if node.attr('render').present?
@@ -36,13 +36,13 @@ module Arclight
         node
       end
     end
-    # rubocop:enable Metrics/AbcSize
 
     # Tags that should be converted to <span> tags because of formatting conflicts between XML and HTML
     CONVERT_TO_SPAN_TAGS = ['title'].freeze
 
     # Tags that should be converted to HTML <br/> tags
     CONVERT_TO_BR_TAG = ['lb'].freeze
+    private_constant :CONVERT_TO_SPAN_TAGS, :CONVERT_TO_BR_TAG
 
     def convert_to_span(node)
       node.name = 'span'
@@ -283,7 +283,7 @@ module Arclight
     # Format EAD <table> elements, converting <tgroup> to HTML <table>.
     # Ignoring <colspec>, @colname, @colwidth complex rendering
     # logic for now.
-    # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
+    # rubocop:disable-next Metrics/AbcSize, Metrics/MethodLength
     def format_tables(node)
       node.remove_attribute('frame')
       node.name = 'div' if node.css('tgroup').present?
@@ -298,7 +298,6 @@ module Arclight
         t.css('tbody entry').map { |e| e.name = 'td' }
       end
     end
-    # rubocop:enable Metrics/AbcSize, Metrics/MethodLength
 
     def format_table_head(node)
       table_head = node.at_css('head')

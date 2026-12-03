@@ -9,6 +9,7 @@ module Arclight
   # These data are loaded from config/repositories.yml
   class Repository
     include ActiveModel::Model
+
     DEFAULTS = {
       request_types: {},
       contact_html: '',

@@ -29,6 +29,7 @@ module Arclight
       recordgrp: 'Record Group',
       subgrp: 'Subgroup'
     }.freeze
+    private_constant :CUSTOM_LEVEL_LABELS
 
     def human_readable_level
       if level == 'otherlevel'

@@ -15,7 +15,7 @@ module Arclight
       ]
     end
 
-    # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity
+    # rubocop:disable-next Metrics/AbcSize, Metrics/CyclomaticComplexity
     def add_hierarchy_behavior(solr_parameters)
       return unless search_state.controller&.action_name == 'hierarchy'
 
@@ -32,7 +32,6 @@ module Arclight
       # subquery, so drop it here and return stored fields.
       solr_parameters[:fl] = '*'
     end
-    # rubocop:enable Metrics/AbcSize, Metrics/CyclomaticComplexity
 
     ##
     # Add highlighting
