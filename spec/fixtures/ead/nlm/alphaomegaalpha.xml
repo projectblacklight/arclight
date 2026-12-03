@@ -12,6 +12,7 @@
             calendar="gregorian">1894-1992</date>
           <num>MS C 271</num></titleproper>
         <author>History of Medicine Division</author>
+        <sponsor>Funding for processing provided by the Alpha Omega Alpha Society</sponsor>
       </titlestmt>
       <publicationstmt>
         <publisher>1118 Badger Vine Special Collections</publisher>
@@ -19,7 +20,11 @@
           <addressline>1118 Badger Vine Ln</addressline>
           <addressline>Portola Valley, CA</addressline>
         </address>
+        <date>2017</date>
       </publicationstmt>
+      <seriesstmt>
+        <titleproper>National Library of Medicine Finding Aids</titleproper>
+      </seriesstmt>
     </filedesc>
     <profiledesc>
       <creation>This finding aid was produced using ArchivesSpace on <date>2017-04-13 14:08:18

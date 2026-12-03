@@ -22,6 +22,7 @@ RSpec.describe Arclight::CollectionSidebarComponent, type: :component do
     expect(page).to have_link 'Background'
     expect(page).to have_link 'Related'
     expect(page).to have_link 'Indexed terms'
+    expect(page).to have_link 'Administrative information'
     expect(page).to have_link 'Access and use'
   end
 end

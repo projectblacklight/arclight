@@ -38,6 +38,15 @@ en:
         names_coll: Names
         places: Places
 
+        author: Author
+        sponsor: Sponsor
+        publication_date: Publication date
+        creation: Creation
+        edition: Edition
+        seriesstmt: Series
+        notestmt: Finding aid note
+        revisiondesc: Revision history
+
         containers: Containers
         names: Names
 

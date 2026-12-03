@@ -248,6 +248,34 @@ RSpec.describe 'EAD 2 traject indexing' do
     end
   end
 
+  describe 'eadheader' do
+    context 'with an editionstmt' do
+      let(:fixture_path) do
+        Arclight::Engine.root.join('spec', 'fixtures', 'ead', 'nlm', 'ncaids544-id-test.xml')
+      end
+
+      it 'indexes the edition' do
+        expect(result['edition_ssm']).to eq ['1.0']
+      end
+    end
+
+    context 'with a notestmt' do
+      it 'indexes the note as html' do
+        expect(result['notestmt_html_tesm'].first).to include('<p>This encoded finding aid is compliant with Stanford')
+      end
+    end
+
+    context 'with a revisiondesc' do
+      let(:fixture_path) do
+        Arclight::Engine.root.join('spec', 'fixtures', 'ead', 'sample', 'deeply-nested-components.xml')
+      end
+
+      it 'indexes each change with its date' do
+        expect(result['revisiondesc_ssm']).to start_with('2016-06-01: Added digitized audio cassettes.', '2015-09-08: Corrected collection dates.')
+      end
+    end
+  end
+
   describe 'nested numbered c components' do
     let(:fixture_path) do
       Arclight::Engine.root.join('spec', 'fixtures', 'ead', 'nlm', 'ncaids544-id-test.xml')
@@ -330,6 +358,16 @@ RSpec.describe 'EAD 2 traject indexing' do
 
       it 'dimensions' do
         expect(result['dimensions_tesim']).to equal_array_ignoring_whitespace ['7.5 x 5.5 in.']
+      end
+    end
+
+    describe 'eadheader' do
+      it 'indexes information about the finding aid' do
+        expect(result['author_ssm']).to eq ['History of Medicine Division']
+        expect(result['sponsor_ssm']).to eq ['Funding for processing provided by the Alpha Omega Alpha Society']
+        expect(result['publication_date_ssm']).to eq ['2017']
+        expect(result['seriesstmt_ssm']).to eq ['National Library of Medicine Finding Aids']
+        expect(result['creation_ssm']).to eq ['This finding aid was produced using ArchivesSpace on 2017-04-13 14:08:18 -0700.']
       end
     end
 
