@@ -1,12 +1,12 @@
 <%= content_tag :li,
   id: "#{@document.id}-hierarchy-item",
   data: {
-    'document-id': @document.id.to_s.parameterize,
+    'document-id': parameterized_id,
     'document-counter': @counter,
   },
   itemscope: true,
   itemtype: @document.itemtype,
-  class: (classes.flatten + ['al-collection-context', ('al-hierarchy-highlight' if current_target?)].compact).join(' ') do %>
+  class: html_class do %>
   <div class="documentHeader" data-document-id="<%= document.id %>">
     <%= render(Arclight::HierarchyToggleComponent.new(document: document, expanded: show_expanded?)) %>
     <div class="index_title document-title-heading" data-turbo="false">
@@ -21,11 +21,11 @@
       <%= online_status %>
     </div>
     <%= content_tag('div', class: 'al-document-container text-muted') do %>
-      <%= document.containers.join(', ') %>
-    <% end if document.containers.present? %>
+      <%= containers %>
+    <% end if containers? %>
   </div>
   
-  <%= render Arclight::IndexMetadataFieldComponent.with_collection(@presenter&.field_presenters.select { |field| field.field_config.collection_context }, classes: ['col pl-0 my-0']) %>
+  <%= render Arclight::IndexMetadataFieldComponent.with_collection(collection_context_field_presenters, classes: ['col pl-0 my-0']) %>
   <% if document.number_of_children > 0 %>
     <%= content_tag(:div, id: "collapsible-hierarchy-#{document.id}",
       class: "collapse al-collection-context-collapsible al-hierarchy-level-#{document.component_level} #{'show' if show_expanded?}"

@@ -1,6 +1,6 @@
 <%= render(Blacklight::SearchBarComponent.new(
       **@kwargs,
-      params: @params.merge(f: (@params[:f] || {}).except(:collection)),
+      params: params_without_collection,
                             q: @q,
                             search_field: @search_field)) do |c| %>
 

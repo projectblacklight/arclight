@@ -1,17 +1,17 @@
 <div class='al-grouped-title-bar'>
   <div class='row'>
     <div class='col-md-12'>
-      <% if document.repository_config.present? %>
+      <% if repository_config.present? %>
         <div class='al-grouped-repository breadcrumb-links'>
-          <%= link_to(document.repository_config.name, helpers.arclight_engine.repository_path(document.repository_config.slug)) %>
+          <%= repository_link %>
         </div>
       <% end %>
       <h3><%= helpers.link_to_document document %></h3>
-      <% document.extent.each do |extent| %>
+      <% extent.each do |extent| %>
         <%= tag.span extent, class: 'al-document-extent badge' unless compact? %>
       <% end %>
       <dl>
-        <%= render Arclight::IndexMetadataFieldComponent.with_collection(presenter.field_presenters.select { |field| !compact? || field.field_config.compact }) %>
+        <%= render Arclight::IndexMetadataFieldComponent.with_collection(field_presenters) %>
       </dl>
     </div>
   </div>
@@ -30,5 +30,5 @@
     <% end %>
   </div>
 
-  <%= helpers.render_document_index @group.docs %>
+  <%= grouped_documents %>
 </div>

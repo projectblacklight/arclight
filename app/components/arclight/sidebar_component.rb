@@ -15,5 +15,12 @@ module Arclight
                                                       collection_presenter: document_presenter(document.collection),
                                                       partials: blacklight_config.show.metadata_partials)
     end
+
+    private
+
+    # Overrides Blacklight's version to fall back to the default show tools
+    def show_tools_component_class
+      blacklight_config.show.show_tools_component || Blacklight::Document::ShowToolsComponent
+    end
   end
 end

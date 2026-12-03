@@ -25,8 +25,25 @@ module Arclight
       @metadata_attr = metadata_attr
     end
 
+    delegate :field_presenters, to: :@presenter
+
     def render?
       @presenter.fields_to_render.any?
+    end
+
+    # @return [String] the id for the section, used as an anchor by the collection sidebar
+    def section_id
+      t("arclight.views.show.sections.#{@section}").parameterize
+    end
+
+    def section_heading
+      t("arclight.views.show.sections.#{@section}", level: @presenter.document.level)
+    end
+
+    # @param [Blacklight::FieldPresenter] field_presenter
+    # @return [ViewComponent::Base] the component that renders the field
+    def field_component(field_presenter)
+      (field_presenter.component || Blacklight::MetadataFieldComponent).new(field: field_presenter, show: true, **@metadata_attr)
     end
   end
 end

@@ -3,7 +3,7 @@
     <%= blacklight_icon(:repository, classes: 'al-repository-content-icon') %>
   </span>
   <% if repository_path %>
-    <%= link_to(@document.repository, helpers.arclight_engine.repository_path(repository_path)) %>
+    <%= repository_link %>
   <% else %>
     <%= @document.repository %>
   <% end %>
