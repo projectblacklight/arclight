@@ -237,6 +237,30 @@ RSpec.describe 'Component Page' do
     context 'when on a deeply nested component' do
       let(:doc_id) { 'aoa271_aspace_6ea193f778e553ca9ea0d00a3e5a1891' }
 
+      # The document's branch is the 22nd (index 21) of its series' 25 children, so the
+      # window of 10 siblings starts 5 before it.
+      # Lazy frames only load once scrolled into view, so the frames along the document's
+      # branch must load eagerly for the branch to be expanded down to the document.
+      it 'eagerly loads the children of each of the document\'s ancestors' do
+        within '#collection-context' do
+          %w[
+            al-hierarchy-aoa271_aspace_563a320bb37d24a9e1e6f7bf95b52671-window
+            al-hierarchy-aoa271_aspace_238a0567431f36f49acea49ef576d408-sidebar
+            al-hierarchy-aoa271_aspace_f934f1add34289f28bd0feb478e68275-sidebar
+          ].each do |frame_id|
+            expect(page).to have_css "turbo-frame##{frame_id}:not([loading='lazy'])"
+          end
+        end
+      end
+
+      it 'centers the window of siblings on the branch containing the document' do
+        within '#collection-context' do
+          expect(page).to have_css(
+            'turbo-frame#al-hierarchy-aoa271_aspace_563a320bb37d24a9e1e6f7bf95b52671-window[src*="offset=16"]'
+          )
+        end
+      end
+
       it 'enables expanding nodes outside of own ancestor tree' do
         within '#collection-context' do
           find('#aoa271_aspace_01daa89087641f7fc9dbd7a10d3f2da9-hierarchy-item .al-toggle-view-children').click

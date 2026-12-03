@@ -22,7 +22,7 @@ module Arclight
     end
 
     def hierarchy_path(**)
-      helpers.hierarchy_solr_document_path(id: @document.id, hierarchy: true, nest_path: params[:nest_path], **)
+      helpers.hierarchy_solr_document_path(id: @document.id, hierarchy: true, target_id: params[:target_id], **)
     end
 
     def expand_hierarchy_component
