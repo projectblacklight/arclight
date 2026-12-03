@@ -58,6 +58,7 @@ module Arclight
     def repository_and_unitid
       [repository, unitid].compact.join(': ')
     end
+    Arclight.deprecation.deprecate_methods(self, repository_and_unitid: 'This method is unused and will be removed')
 
     # @return [SolrDocument] a SolrDocument representing the EAD collection
     #   that this document belongs to

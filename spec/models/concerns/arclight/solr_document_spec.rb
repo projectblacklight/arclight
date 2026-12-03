@@ -70,6 +70,13 @@ RSpec.describe Arclight::SolrDocument do
       SolrDocument.new(repository_ssm: 'Repository Name', unitid_ssm: 'MS 123')
     end
 
+    before { allow(Arclight.deprecation).to receive(:deprecation_warning) }
+
+    it 'is deprecated' do
+      document.repository_and_unitid
+      expect(Arclight.deprecation).to have_received(:deprecation_warning).with(:repository_and_unitid, anything)
+    end
+
     it 'joins the repository and unitid with a colon' do
       expect(document.repository_and_unitid).to eq 'Repository Name: MS 123'
     end

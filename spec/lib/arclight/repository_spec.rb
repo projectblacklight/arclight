@@ -97,8 +97,15 @@ RSpec.describe Arclight::Repository do
   end
 
   describe '#request_config_present?' do
+    before { allow(Arclight.deprecation).to receive(:deprecation_warning) }
+
     it 'is true when request types are configured' do
       expect(repo.request_config_present?).to be true
+    end
+
+    it 'is deprecated' do
+      repo.request_config_present?
+      expect(Arclight.deprecation).to have_received(:deprecation_warning).with(:request_config_present?, anything)
     end
   end
 

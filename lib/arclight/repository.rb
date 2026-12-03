@@ -3,6 +3,7 @@
 require 'active_model'
 require 'active_support'
 require 'active_support/core_ext/hash/indifferent_access'
+require 'arclight/deprecation'
 
 module Arclight
   # Static information about a given repository identified by a unique `slug`.
@@ -49,6 +50,7 @@ module Arclight
       request_configs.dig(0, 'request_url').present? &&
         request_configs.dig(0, 'request_mappings').present?
     end
+    Arclight.deprecation.deprecate_methods(self, request_config_present?: 'Use `request_config_present_for_type?` instead')
 
     def request_config_present_for_type?(type)
       config = request_config_for_type(type)
