@@ -74,10 +74,6 @@ def condense_whitespace(str)
   str.squish.strip.gsub(/>[\n\s]+</, '><')
 end
 
-def equal_modulo_whitespace(string1, string2) # rubocop:disable Naming/PredicateMethod
-  condense_whitespace(string1) == condense_whitespace(string2)
-end
-
 RSpec::Matchers.define :eq_ignoring_whitespace do |expected|
   match do |actual|
     condense_whitespace(expected) == condense_whitespace(actual)
