@@ -40,6 +40,13 @@ task :eslint do
   exit 1 unless system './node_modules/.bin/eslint app/assets/javascripts'
 end
 
+desc 'Run Herb linter on ERB templates'
+task :herb do
+  raise DependencyNotInstalled, 'Herb not found.  Please run yarn install.' unless File.exist?('./node_modules/.bin/herb-lint')
+
+  exit 1 unless system './node_modules/.bin/herb-lint'
+end
+
 namespace :arclight do
   desc 'Generate a test application'
   task generate: %w[engine_cart:generate]

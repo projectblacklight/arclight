@@ -57,4 +57,4 @@ jobs:
       - name: Install dependencies with yarn
         run: yarn install
       - name: Lint Ruby files
-        run: bundle exec rake rubocop eslint
+        run: bundle exec rake rubocop eslint herb

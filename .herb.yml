@@ -1,0 +1,48 @@
+# Configuration for Herb (https://herb-tools.dev/configuration)
+version: 0.11.3
+
+framework: actionview
+
+linter:
+  enabled: true
+
+  # Don't print info/hint diagnostics (still shown in editors)
+  logLevel: warning
+
+  # These rules have existing offenses. Fix them and re-enable each rule.
+  rules:
+    erb-closing-tag-indent:
+      enabled: false
+    erb-comment-syntax:
+      enabled: false
+    erb-no-instance-variables-in-partials:
+      enabled: false
+    erb-no-interpolated-class-names:
+      enabled: false
+    erb-no-output-in-attribute-name:
+      enabled: false
+    erb-no-output-in-attribute-position:
+      enabled: false
+    erb-no-trailing-comment:
+      enabled: false
+    erb-no-trailing-whitespace:
+      enabled: false
+    erb-no-unsafe-raw:
+      enabled: false
+    erb-no-unused-block-argument:
+      enabled: false
+    erb-no-unused-expressions:
+      enabled: false
+    erb-require-trailing-newline:
+      enabled: false
+    erb-require-whitespace-inside-tags:
+      enabled: false
+    html-aria-label-is-well-formatted:
+      enabled: false
+    html-attribute-double-quotes:
+      enabled: false
+    html-no-space-in-tag:
+      enabled: false
+
+formatter:
+  enabled: false
