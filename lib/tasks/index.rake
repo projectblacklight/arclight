@@ -48,12 +48,11 @@ namespace :arclight do
     tmp = Tempfile.new(["#{Time.now.to_i}-", '.xml'], encoding: 'utf-8')
     begin
       tmp.write ead
-      tmp.flush
+      tmp.close
       puts "Downloaded EAD to #{tmp.path}"
       ENV['FILE'] = tmp.path
       Rake::Task['arclight:index'].invoke
       Rake::Task['arclight:index'].reenable
-      tmp.close
     ensure
       tmp.delete
     end
