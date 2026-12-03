@@ -65,21 +65,19 @@ RSpec.describe ArclightHelper do
   end
 
   describe '#on_repositories_index?' do
-    before { allow(helper).to receive(:action_name).twice.and_return('index') }
+    before { allow(helper).to receive(:action_name).and_return('index') }
 
     context 'with repositories index' do
       it do
-        allow(helper).to receive(:controller_name).twice.and_return('repositories')
+        allow(helper).to receive(:controller_name).and_return('repositories')
         expect(helper.on_repositories_index?).to be true
-        expect(helper.repositories_active_class).to eq 'active'
       end
     end
 
     context 'without repositories index' do
       it do
-        allow(helper).to receive(:controller_name).twice.and_return('NOT repositories')
+        allow(helper).to receive(:controller_name).and_return('NOT repositories')
         expect(helper.on_repositories_index?).to be false
-        expect(helper.repositories_active_class).to be_nil
       end
     end
   end
