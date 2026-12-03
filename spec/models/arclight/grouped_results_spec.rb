@@ -59,6 +59,12 @@ RSpec.describe Arclight::GroupedResults do
       it { is_expected.to be false }
     end
 
+    context 'when the page lists bookmarks' do
+      let(:controller) { BookmarksController.new }
+
+      it { is_expected.to be false }
+    end
+
     context 'when the request accepts any format' do
       let(:request) { ActionDispatch::TestRequest.create('HTTP_ACCEPT' => '*/*') }
 
