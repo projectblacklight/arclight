@@ -40,7 +40,7 @@
   --al-search-highlight-bg: #ffffaa;
   --al-extent-badge-color: var(--bs-gray-700);
   --al-extent-badge-border-color: var(--bs-gray-400);
-  --al-mastead-active-link-color: var(--bs-gray-700);
+  --al-masthead-active-link-color: var(--bs-gray-700);
   --al-toggle-icon-color: rgba(var(--bs-emphasis-color-rgb), 0.65);
   --al-content-icon-color: var(--bs-secondary);
   --al-online-icon-color: var(--bs-green);
@@ -54,7 +54,7 @@
   --al-search-highlight-bg: var(--bs-highlight-bg);
   --al-extent-badge-color: var(--bs-secondary-color);
   --al-extent-badge-border-color: var(--bs-border-color);
-  --al-mastead-active-link-color: var(--bs-gray-300);
+  --al-masthead-active-link-color: var(--bs-gray-300);
   --al-toggle-icon-color: rgba(255, 255, 255, 0.55);
   --al-content-icon-color: var(--bs-secondary-color);
   --al-online-icon-color: var(--bs-success-text-emphasis);
@@ -560,7 +560,7 @@ dl.deflist dt {
   }
 
   .navbar-nav .active a {
-    color: var(--al-mastead-active-link-color);
+    color: var(--al-masthead-active-link-color);
   }
 }
 
