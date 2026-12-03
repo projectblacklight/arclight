@@ -8,6 +8,7 @@ module Arclight
     end
 
     delegate :search_state, to: :helpers
+    delegate :grouped?, to: :search_state
 
     def search_with_group
       search_state.params_for_search.merge('group' => 'true').except('page')
