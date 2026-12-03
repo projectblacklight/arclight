@@ -30,6 +30,8 @@ module Arclight
       @params.merge(f: (@params[:f] || {}).except(:collection))
     end
 
+    # TODO: Stop using helpers.current_context_document once
+    # https://github.com/projectblacklight/blacklight/pull/3990 is released.
     def collection_name
       @collection_name ||= Array(@params.dig(:f, :collection)).reject(&:empty?).first ||
                            helpers.current_context_document&.collection_name

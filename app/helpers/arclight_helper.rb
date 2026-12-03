@@ -64,6 +64,8 @@ module ArclightHelper
   end
   Arclight.deprecation.deprecate_methods(self, document_or_parent_icon: 'Use Arclight::SearchResultComponent#icon_name instead')
 
+  # TODO: This becomes obsolete once https://github.com/projectblacklight/blacklight/pull/3990
+  # is released.
   def current_context_document
     @document
   end
