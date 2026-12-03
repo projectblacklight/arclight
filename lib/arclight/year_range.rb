@@ -76,7 +76,7 @@ module Arclight
     # Deals with making a human-readable range for years with 1 or more gaps.
     # It involves detection of streaks between the gaps.
     # @return [String] 1999-2000, 2002 for 1999, 2000, 2002
-    # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
+    # rubocop:disable-next Metrics/AbcSize, Metrics/MethodLength
     def to_s_with_gaps
       raise ArgumentError if years.blank? || years.length < 2
 
@@ -100,12 +100,11 @@ module Arclight
       results << to_s_for_streak(streak)
       results.join(', ')
     end
-    # rubocop:enable Metrics/AbcSize, Metrics/MethodLength
 
     def to_s_for_streak(streak)
       return streak.min.to_s if streak.min == streak.max
 
-      streak.minmax.map(&:to_s).join('-')
+      streak.minmax.join('-')
     end
   end
 end

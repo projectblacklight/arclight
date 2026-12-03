@@ -34,7 +34,11 @@ module Arclight
     def repository_config
       return unless repository
 
-      @repository_config ||= Arclight::Repository.find_by(name: repository)
+      if defined?(@repository_config)
+        @repository_config
+      else
+        @repository_config = Arclight::Repository.find_by(name: repository)
+      end
     end
 
     def parents

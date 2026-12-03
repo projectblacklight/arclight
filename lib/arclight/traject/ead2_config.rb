@@ -16,9 +16,8 @@ require 'arclight/year_range'
 require 'arclight/repository'
 require 'arclight/traject/nokogiri_namespaceless_reader'
 
-# rubocop:disable Style/MixinUsage
+# rubocop:disable-next Style/MixinUsage
 extend TrajectPlus::Macros
-# rubocop:enable Style/MixinUsage
 
 NAME_ELEMENTS = %w[corpname famname name persname].freeze
 

@@ -9,7 +9,7 @@ module Arclight
     end
 
     def show
-      @repository = Arclight::Repository.find_by!(slug: params[:id])
+      @repository = Arclight::Repository.find_by!(slug: params.expect(:id))
       search_service = Blacklight.repository_class.new(blacklight_config)
       @response = search_service.search(
         q: "level_ssim:Collection repository_ssim:\"#{@repository.name}\"",

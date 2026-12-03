@@ -4,7 +4,7 @@ module Arclight
   # Display a document's constituent components with appropriate lazy-loading
   # to keep the page load time reasonable.
   class DocumentComponentsHierarchyComponent < ViewComponent::Base
-    # rubocop:disable Metrics/ParameterLists
+    # rubocop:disable-next Metrics/ParameterLists
     def initialize(document: nil, target_index: -1, minimum_pagination_size: 20, left_outer_window: 3, maximum_left_gap: 10, window: 10)
       super()
 
@@ -15,7 +15,6 @@ module Arclight
       @maximum_left_gap = maximum_left_gap
       @window = window
     end
-    # rubocop:enable Metrics/ParameterLists
 
     def paginate?
       @document.number_of_children > @minimum_pagination_size

@@ -61,7 +61,7 @@ namespace :arclight do
   task :index_url_batch do
     raise 'Please specify your URLs file, ex. BATCH=<path/to/urls.txt>' unless ENV['BATCH']
 
-    File.open(ENV.fetch('BATCH', nil)).each_line do |l|
+    File.open(ENV.fetch('BATCH', nil)).each_line do |l| # rubocop:disable Style/FileOpen
       ENV['URL'] = l.chomp
       next if ENV['URL'].empty?
 
