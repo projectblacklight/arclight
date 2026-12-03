@@ -48,10 +48,9 @@ RSpec/DescribedClass:
   Exclude:
     - 'spec/presenters/arclight/show_presenter_spec.rb'
 
-# Offense count: 2
+# Offense count: 1
 RSpec/PendingWithoutReason:
   Exclude:
-    - 'spec/features/document_tools_spec.rb'
     - 'spec/features/google_form_request_spec.rb'
 
 # Offense count: 1
