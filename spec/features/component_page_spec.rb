@@ -29,6 +29,14 @@ RSpec.describe 'Component Page' do
       expect(page).to have_css('h1', text: /"A brief account of the origin of/)
       expect(page).to have_no_css('h1', text: /^&quot;A brief account of the origin of/)
     end
+
+    context 'when the eadid has a period' do
+      let(:doc_id) { 'm0198-xml_aspace_ref11_d0s' }
+
+      it 'is visitable with the period replaced by a hyphen' do
+        expect(page).to have_css 'h1', text: 'Pages 1-78'
+      end
+    end
   end
 
   describe 'Indexed Terms names section' do
