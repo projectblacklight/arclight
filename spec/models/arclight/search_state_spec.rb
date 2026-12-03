@@ -32,4 +32,26 @@ RSpec.describe Arclight::SearchState do
       it { is_expected.not_to be_collection_active }
     end
   end
+
+  describe '#repository_faceted_on' do
+    context 'with a single repository facet' do
+      let(:params) { { 'f' => { 'repository' => ['My Repository'] } } }
+
+      it 'returns the repository' do
+        expect(search_state.repository_faceted_on).to have_attributes(class: Arclight::Repository, name: 'My Repository')
+      end
+    end
+
+    context 'with more than one repository facet' do
+      let(:params) { { 'f' => { 'repository' => ['My Repository', 'Repository with no request types'] } } }
+
+      it { expect(search_state.repository_faceted_on).to be_nil }
+    end
+
+    context 'without a repository facet' do
+      let(:params) { {} }
+
+      it { expect(search_state.repository_faceted_on).to be_nil }
+    end
+  end
 end
