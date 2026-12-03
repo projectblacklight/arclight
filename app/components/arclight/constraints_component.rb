@@ -11,7 +11,7 @@ module Arclight
     end
 
     def repository
-      @repository ||= helpers.repository_faceted_on
+      @repository ||= @search_state.repository_faceted_on
     end
   end
 end

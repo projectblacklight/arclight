@@ -18,9 +18,9 @@ module ArclightHelper
 
   # Returns the i18n-ed string to be used as the h1 in search results
   def search_results_header_text
-    if (repo = repository_faceted_on).present?
+    if (repo = search_state.repository_faceted_on).present?
       t('arclight.search.repository_header', repository: repo.name)
-    elsif collection_active?
+    elsif search_state.collection_active?
       t('arclight.search.collections_header')
     else
       t('blacklight.search.header')
@@ -37,26 +37,8 @@ module ArclightHelper
     'col-lg-4 order-1 collection-sidebar'
   end
 
-  def collection_active?
-    search_state.filter('level').values == ['Collection']
-  end
-
-  def grouped?
-    respond_to?(:search_state) && search_state&.params_for_search&.dig('group') == 'true'
-  end
-
   def on_repositories_index?
     controller_name == 'repositories' && action_name == 'index'
-  end
-
-  # If we have a facet on the repository, then return the Repository object for it
-  #
-  # @return [Repository]
-  def repository_faceted_on
-    repos = search_state.filter('repository').values
-    return unless repos.one?
-
-    Arclight::Repository.find_by(name: repos.first)
   end
 
   # Determine which icon to show for a document in the search results header,

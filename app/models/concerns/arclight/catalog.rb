@@ -7,6 +7,8 @@ module Arclight
     extend ActiveSupport::Concern
 
     included do
+      self.search_state_class = Arclight::SearchState
+
       before_action only: :index do
         if (params.dig(:f, :collection) || []).any?(&:blank?)
           params[:f][:collection].compact_blank!

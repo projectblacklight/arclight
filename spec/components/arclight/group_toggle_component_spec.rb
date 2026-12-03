@@ -4,7 +4,7 @@ require 'spec_helper'
 
 RSpec.describe Arclight::GroupToggleComponent, type: :component do
   let(:search_state) do
-    Blacklight::SearchState.new(params, CatalogController.blacklight_config)
+    Arclight::SearchState.new(params, CatalogController.blacklight_config)
   end
 
   before do

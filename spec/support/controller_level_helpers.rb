@@ -2,7 +2,7 @@
 
 module ControllerLevelHelpers
   def search_state
-    @search_state ||= Blacklight::SearchState.new(params, blacklight_config, controller)
+    @search_state ||= Arclight::SearchState.new(params, blacklight_config, controller)
   end
 
   def blacklight_configuration_context
