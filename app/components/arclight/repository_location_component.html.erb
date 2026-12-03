@@ -3,7 +3,7 @@
     <%= label %>
   <% end %>
   <% component.with_value(index: 0) do %>
-    <div class='al-in-person-repository-name'>
+    <div class="al-in-person-repository-name">
       <% if repository.thumbnail_url %>
         <%= image_tag repository.thumbnail_url, alt: '', class: 'img-fluid float-left' %>
       <% end %>
@@ -11,7 +11,7 @@
         <%= repository_link %>
       </div>
     </div>
-    <div class='al-in-person-repository-location'>
+    <div class="al-in-person-repository-location">
       <address>
         <%= repository.location %>
       </address>
