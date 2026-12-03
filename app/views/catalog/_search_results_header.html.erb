@@ -1,3 +1,1 @@
-<%= render 'shared/breadcrumbs' %>
-
-<h1 class="sr-only visually-hidden top-content-title"><%= search_results_header_text %></h1>
+<%= render Arclight::SearchResultsHeaderComponent.new(search_state: search_state) %>

@@ -31,30 +31,11 @@ RSpec.describe ArclightHelper do
   end
 
   describe '#search_results_header_text' do
-    subject(:text) { helper.search_results_header_text }
+    before { allow(Arclight.deprecation).to receive(:deprecation_warning) }
 
-    let(:blacklight_config) { CatalogController.blacklight_config }
-    let(:search_state) { Arclight::SearchState.new(params, blacklight_config) }
-    let(:params) { {} }
-
-    before do
-      allow(helper).to receive(:search_state).and_return(search_state)
-    end
-
-    context 'when searching within a repository' do
-      let(:params) { { 'f' => { 'repository' => ['My Repository'] } } }
-
-      it { is_expected.to eq 'Collections : [My Repository]' }
-    end
-
-    context 'when searching all collections' do
-      let(:params) { { 'f' => { 'level' => ['Collection'] } } }
-
-      it { is_expected.to eq 'Collections' }
-    end
-
-    context 'with any other search behavior' do
-      it { is_expected.to eq 'Search' }
+    it 'is deprecated' do
+      expect(helper.search_results_header_text).to eq 'Search'
+      expect(Arclight.deprecation).to have_received(:deprecation_warning).with(:search_results_header_text, anything)
     end
   end
 
