@@ -242,12 +242,14 @@ to_field 'parent_access_terms_tesm' do |record, accumulator|
     .map(&:text))
 end
 
-to_field 'digital_objects_ssm', extract_xpath('./dao|./did/dao', to_text: false) do |_record, accumulator|
-  accumulator.map! do |dao|
-    label = dao.attributes['title']&.value ||
-            dao.xpath('daodesc/p')&.text
-    href = (dao.attributes['href'] || dao.attributes['xlink:href'])&.value
-    Arclight::DigitalObject.new(label: label, href: href).to_json
+to_field 'digital_objects_ssm', extract_xpath('./dao|./did/dao|./daogrp/daoloc|./did/daogrp/daoloc', to_text: false) do |_record, accumulator|
+  accumulator.map! do |element|
+    label = element.attributes['title']&.value.presence ||
+            element.xpath('parent::daogrp/@title')&.text.presence ||
+            element.xpath('daodesc/p|parent::daogrp/daodesc/p')&.text
+    href = element.attributes['href']&.value
+    role = element.attributes['role']&.value
+    Arclight::DigitalObject.new(label: label, href: href, role: role).to_json
   end
 end
 

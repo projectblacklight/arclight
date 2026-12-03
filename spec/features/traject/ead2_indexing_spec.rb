@@ -177,7 +177,8 @@ RSpec.describe 'EAD 2 traject indexing' do
           [
             JSON.generate(
               label: 'Photograph Album',
-              href: 'http://purl.stanford.edu/kc844kt2526'
+              href: 'http://purl.stanford.edu/kc844kt2526',
+              role: nil
             )
           ]
         )
@@ -258,7 +259,8 @@ RSpec.describe 'EAD 2 traject indexing' do
         [
           JSON.generate(
             label: '1st Street Arcade San Francisco',
-            href: 'https://purl.stanford.edu/yy901zw2656'
+            href: 'https://purl.stanford.edu/yy901zw2656',
+            role: nil
           )
         ]
       )
@@ -727,7 +729,8 @@ RSpec.describe 'EAD 2 traject indexing' do
           [
             JSON.generate(
               label: 'Example diary',
-              href: 'https://idn.duke.edu/ark:/87924/r3d39z'
+              href: 'https://idn.duke.edu/ark:/87924/r3d39z',
+              role: 'image-service'
             )
           ]
         )
@@ -742,11 +745,13 @@ RSpec.describe 'EAD 2 traject indexing' do
           [
             JSON.generate(
               label: 'Folder of digitized stuff',
-              href: 'https://collections.nlm.nih.gov/bookviewer?PID=nlm:nlmuid-100957835-bk'
+              href: 'https://collections.nlm.nih.gov/bookviewer?PID=nlm:nlmuid-100957835-bk',
+              role: nil
             ),
             JSON.generate(
               label: 'Letter from Christian B. Anfinsen (to the owner of the reel of yellow nylon rope [behind the bar])',
-              href: 'https://profiles.nlm.nih.gov/ps/access/KKBBFL.pdf'
+              href: 'https://profiles.nlm.nih.gov/ps/access/KKBBFL.pdf',
+              role: nil
             )
           ]
         )
