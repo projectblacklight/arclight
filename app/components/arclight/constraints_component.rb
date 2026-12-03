@@ -10,8 +10,12 @@ module Arclight
       @kwargs = kwargs
     end
 
+    # @return [Arclight::Repository, nil] the repository, when exactly one is applied as a filter
     def repository
-      @repository ||= helpers.repository_faceted_on
+      return @repository if defined?(@repository)
+
+      repos = @search_state.filter('repository').values
+      @repository = (Arclight::Repository.find_by(name: repos.first) if repos.one?)
     end
   end
 end
