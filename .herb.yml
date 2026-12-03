@@ -35,11 +35,7 @@ linter:
       enabled: false
     erb-require-trailing-newline:
       enabled: false
-    erb-require-whitespace-inside-tags:
-      enabled: false
     html-aria-label-is-well-formatted:
-      enabled: false
-    html-attribute-double-quotes:
       enabled: false
     html-no-space-in-tag:
       enabled: false
