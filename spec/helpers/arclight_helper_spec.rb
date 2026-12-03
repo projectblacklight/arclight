@@ -58,28 +58,12 @@ RSpec.describe ArclightHelper do
     end
   end
 
-  describe '#document_level_icon' do
-    let(:document) { SolrDocument.new(level_ssm: ['collection']) }
-
-    it 'properly assigns the icon' do
-      expect(helper.document_level_icon(document)).to eq 'collection'
-    end
-
-    context 'when there is no level_ssm' do
-      let(:document) { SolrDocument.new }
-
-      it 'gives the default icon' do
-        expect(helper.document_level_icon(document)).to eq 'container'
-      end
-    end
-  end
-
   describe '#document_or_parent_icon' do
     let(:document) { SolrDocument.new(level_ssm: ['collection']) }
 
     before { allow(Arclight.deprecation).to receive(:deprecation_warning) }
 
-    it 'is a deprecated alias for document_level_icon' do
+    it 'is deprecated' do
       expect(helper.document_or_parent_icon(document)).to eq 'collection'
       expect(Arclight.deprecation).to have_received(:deprecation_warning).with(:document_or_parent_icon, anything)
     end

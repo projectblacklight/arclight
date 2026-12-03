@@ -12,7 +12,21 @@ module Arclight
     end
 
     def icon
-      helpers.blacklight_icon helpers.document_level_icon(@document)
+      helpers.blacklight_icon icon_name
+    end
+
+    # Determine which icon to show based on the document's level
+    def icon_name
+      case @document.level&.downcase
+      when 'collection'
+        'collection'
+      when 'file'
+        'file'
+      when 'series', 'subseries'
+        'folder'
+      else
+        'container'
+      end
     end
   end
 end

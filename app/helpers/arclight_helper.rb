@@ -43,7 +43,8 @@ module ArclightHelper
 
   # Determine which icon to show for a document in the search results header,
   # based on the document's level
-  def document_level_icon(document)
+  # @deprecated Use Arclight::SearchResultComponent#icon_name instead
+  def document_or_parent_icon(document)
     case document.level&.downcase
     when 'collection'
       'collection'
@@ -55,8 +56,7 @@ module ArclightHelper
       'container'
     end
   end
-  alias document_or_parent_icon document_level_icon
-  Arclight.deprecation.deprecate_methods(self, document_or_parent_icon: 'Use `document_level_icon` instead')
+  Arclight.deprecation.deprecate_methods(self, document_or_parent_icon: 'Use Arclight::SearchResultComponent#icon_name instead')
 
   def current_context_document
     @document
