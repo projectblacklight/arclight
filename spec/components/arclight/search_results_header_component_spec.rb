@@ -4,13 +4,9 @@ require 'spec_helper'
 
 RSpec.describe Arclight::SearchResultsHeaderComponent, type: :component do
   let(:view_context) { vc_test_controller.view_context }
-  let(:rendered) { Capybara::Node::Simple.new(described_class.new.render_in(view_context)) }
-  let(:search_state) { Blacklight::SearchState.new(params, CatalogController.blacklight_config) }
+  let(:rendered) { Capybara::Node::Simple.new(described_class.new(search_state: search_state).render_in(view_context)) }
+  let(:search_state) { Arclight::SearchState.new(params, CatalogController.blacklight_config) }
   let(:params) { {} }
-
-  before do
-    allow(view_context).to receive(:search_state).and_return(search_state)
-  end
 
   it 'renders the breadcrumbs' do
     expect(rendered).to have_css('nav.al-search-breadcrumb')
