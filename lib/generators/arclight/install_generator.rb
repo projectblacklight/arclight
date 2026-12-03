@@ -8,6 +8,9 @@ module Arclight
   class Install < Rails::Generators::Base # rubocop:disable Metrics/ClassLength
     source_root File.expand_path('templates', __dir__)
 
+    SASS_STYLESHEET = 'app/assets/stylesheets/application.bootstrap.scss'
+    private_constant :SASS_STYLESHEET
+
     class_option :test, type: :boolean, default: false, aliases: '-t', desc: 'Indicates that app will be installed in a test environment'
 
     def create_blacklight_catalog
@@ -124,8 +127,6 @@ module Arclight
     end
 
     private
-
-    SASS_STYLESHEET = 'app/assets/stylesheets/application.bootstrap.scss'
 
     def sass_stylesheet?
       File.exist?(SASS_STYLESHEET)
