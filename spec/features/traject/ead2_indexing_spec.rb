@@ -757,6 +757,61 @@ RSpec.describe 'EAD 2 traject indexing' do
         )
       end
     end
+
+    context 'when <daogrp> is child of the <did> in a <c0x> component' do
+      let(:component) { all_components.find { |c| c['id'] == ['aoa271_aspace_4e7f6dfada4b6e243f6f29f92d765073'] } }
+
+      it 'gets the digital objects' do
+        expect(component['digital_objects_ssm']).to eq(
+          [
+            JSON.generate(
+              label: 'This is a caption',
+              href: 'example.com',
+              role: 'image-master'
+            ),
+            JSON.generate(
+              label: 'File Version EAD Export Test',
+              href: 'example.com/2',
+              role: nil
+            ),
+            JSON.generate(
+              label: 'Untitled file version group',
+              href: 'https://example.com/3',
+              role: nil
+            ),
+            JSON.generate(
+              label: 'Single file after daogrp',
+              href: 'https://example.com/single',
+              role: nil
+            )
+          ]
+        )
+      end
+    end
+
+    context 'when <dao> and <daogrp> are children of <archdesc>' do
+      it 'gets the digital objects' do
+        expect(result['digital_objects_ssm']).to eq(
+          [
+            JSON.generate(
+              label: 'History slideshow',
+              href: 'http://alphaomegaalpha.org/pdfs/AOAHistorySlideshow.ppt',
+              role: 'application'
+            ),
+            JSON.generate(
+              label: 'Collection file versions',
+              href: 'https://example.com/collection/manifest.json',
+              role: 'iiif-manifest'
+            ),
+            JSON.generate(
+              label: 'Collection file versions',
+              href: 'https://example.com/collection',
+              role: nil
+            )
+          ]
+        )
+      end
+    end
   end
 
   describe 'EAD without component IDs' do
