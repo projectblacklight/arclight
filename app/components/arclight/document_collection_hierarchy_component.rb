@@ -15,7 +15,7 @@ module Arclight
     attr_reader :blacklight_config
 
     def classes
-      super - ['row']
+      super - ['row'] + ['al-collection-context', ('al-hierarchy-highlight' if current_target?)].compact
     end
 
     # we want to eager-load this document's children if we're in the

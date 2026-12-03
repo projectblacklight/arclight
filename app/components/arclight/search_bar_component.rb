@@ -24,6 +24,12 @@ module Arclight
       )
     end
 
+    # The collection filter is rendered by the within collection dropdown,
+    # so leave it out of the hidden search parameters
+    def params_without_collection
+      @params.merge(f: (@params[:f] || {}).except(:collection))
+    end
+
     def collection_name
       @collection_name ||= Array(@params.dig(:f, :collection)).reject(&:empty?).first ||
                            helpers.current_context_document&.collection_name

@@ -14,6 +14,11 @@ module Arclight
     delegate :total_component_count, :online_item_count, :last_indexed, :collection_unitid, to: :collection
     delegate :blacklight_icon, to: :helpers
 
+    # @return [String] the date the collection was last indexed, as YYYY-MM-DD
+    def last_indexed_date
+      last_indexed.strftime('%F')
+    end
+
     def info_icon
       icon = <<~SVG
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-info-circle-fill" viewBox="0 0 16 16">

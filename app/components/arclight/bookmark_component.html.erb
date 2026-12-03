@@ -3,21 +3,16 @@
               authenticity_token: false,
               method:  bookmarked? ? :delete : :put,
               class: "bookmark-toggle ms-2",
-              data: {
-                'doc-id' => document.id,
-                present: "#{blacklight_icon(:bookmark).html_safe}<span class=\"sr-only visually-hidden\">#{t('blacklight.search.bookmarks.present')}</span>",
-                absent: "#{blacklight_icon(:bookmark).html_safe}<span class=\"sr-only visually-hidden\">#{t('blacklight.search.bookmarks.absent')}</span>",
-                inprogress: t('blacklight.search.bookmarks.inprogress')
-              }) do %>
+              data: form_data) do %>
     <div class="checkbox toggle-bookmark">
       <label class="toggle-bookmark" data-checkboxsubmit-target="label">
         <input type="checkbox" class="toggle-bookmark" data-checkboxsubmit-target="checkbox" <%= 'checked="checked"' if bookmarked? %>>
-        <span data-checkboxsubmit-target="span"><%= bookmarked? ? "#{blacklight_icon(:bookmark).html_safe}<span class=\"sr-only visually-hidden\">#{t('blacklight.search.bookmarks.present')}</span>".html_safe : "#{blacklight_icon(:bookmark).html_safe}<span class=\"sr-only visually-hidden\">#{t('blacklight.search.bookmarks.absent')}</span>".html_safe %></span>
+        <span data-checkboxsubmit-target="span"><%= checkbox_label %></span>
       </label>
     </div>
 
     <%= submit_tag(t(bookmarked? ? 'remove.button' : 'add.button', scope: 'blacklight.bookmarks'),
-                  id: "bookmark_toggle_#{document.id.to_s.parameterize}",
+                  id: toggle_id,
                   class: "bookmark-#{bookmarked? ? 'remove' : 'add'} btn btn-outline-secondary") %>
   <% end %>
 <% else %>

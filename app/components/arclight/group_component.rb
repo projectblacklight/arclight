@@ -16,6 +16,17 @@ module Arclight
       @presenter ||= Arclight::ShowPresenter.new(document, helpers).with_field_group('group_header_field')
     end
 
+    delegate :extent, :repository_config, to: :document
+
+    def repository_link
+      link_to(repository_config.name, helpers.arclight_engine.repository_path(repository_config.slug))
+    end
+
+    # @return [Array<Blacklight::FieldPresenter>] the fields to display, limited to the compact ones in the compact view
+    def field_presenters
+      presenter.field_presenters.select { |field| !compact? || field.field_config.compact }
+    end
+
     def search_within_collection_url
       search_catalog_path(helpers.search_state.params_for_search.except('group', 'page').deep_merge(f: { collection: [document.collection_name] }))
     end

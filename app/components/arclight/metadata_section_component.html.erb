@@ -1,13 +1,13 @@
-<%= tag.div id: t("arclight.views.show.sections.#{@section}").parameterize do %>
+<%= tag.div id: section_id do %>
   <% if @heading %>
     <h3 class='al-show-sub-heading'>
-      <%= t("arclight.views.show.sections.#{@section}", level: @presenter.document.level) %>
+      <%= section_heading %>
     </h3>
   <% end %>
 
   <%= tag.dl class: @classes do %>
-    <% @presenter.field_presenters.each do |field_presenter| %>
-      <%= render (field_presenter.component || Blacklight::MetadataFieldComponent).new(field: field_presenter, show: true, **@metadata_attr) %>
+    <% field_presenters.each do |field_presenter| %>
+      <%= render field_component(field_presenter) %>
     <% end %>
   <% end %>
 <% end %>

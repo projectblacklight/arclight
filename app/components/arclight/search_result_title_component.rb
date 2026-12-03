@@ -11,5 +11,17 @@ module Arclight
     def compact?
       @compact
     end
+
+    delegate :document, to: :presenter
+    delegate :extent, to: :document
+
+    # @return [String] the document's containers, separated by commas
+    def containers
+      document.containers.join(', ')
+    end
+
+    def containers?
+      document.containers.present?
+    end
   end
 end

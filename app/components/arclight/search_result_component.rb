@@ -28,5 +28,29 @@ module Arclight
         'container'
       end
     end
+
+    # @return [String] the document id, safe to use in an HTML attribute
+    def parameterized_id
+      document.id.to_s.parameterize
+    end
+
+    # @return [String] the classes for the root element
+    def html_class
+      classes.flatten.join(' ')
+    end
+
+    # @return [String] the document's containers, separated by commas
+    def containers
+      document.containers.join(', ')
+    end
+
+    def containers?
+      document.containers.present?
+    end
+
+    # @return [Array<Blacklight::FieldPresenter>] the fields configured to display in the collection context
+    def collection_context_field_presenters
+      presenter.field_presenters.select { |field| field.field_config.collection_context }
+    end
   end
 end

@@ -21,5 +21,10 @@ module Arclight
     end
 
     delegate :collection_access_items, :component_access_items, to: :show_config
+
+    # @return [String] the id for the section, used as an anchor by the collection sidebar
+    def section_id
+      t('arclight.views.show.sections.access_field').parameterize
+    end
   end
 end

@@ -13,5 +13,9 @@ module Arclight
     def repository_path
       @document.repository_config&.slug
     end
+
+    def repository_link
+      link_to(@document.repository, helpers.arclight_engine.repository_path(repository_path))
+    end
   end
 end

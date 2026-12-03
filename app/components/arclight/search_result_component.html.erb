@@ -1,12 +1,12 @@
 <%= content_tag @component,
   id: @id,
   data: {
-    'document-id': presenter.document.id.to_s.parameterize,
+    'document-id': parameterized_id,
     'document-counter': @counter,
   },
   itemscope: true,
-  itemtype: presenter.document.itemtype,
-  class: classes.flatten.join(' ') do %>
+  itemtype: document.itemtype,
+  class: html_class do %>
     <div class="px-2 document-type-icon">
       <%= icon %>
     </div>
