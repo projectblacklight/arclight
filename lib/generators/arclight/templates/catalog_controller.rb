@@ -179,9 +179,7 @@ class CatalogController < ApplicationController
     # or can be specified manually to be different.
 
     # This one uses all the defaults set by the Solr /select request handler.
-    config.add_search_field 'all_fields', label: 'All Fields' do |field|
-      field.include_in_simple_select = true
-    end
+    config.add_search_field 'keyword', label: 'Keyword'
 
     config.add_search_field 'within_collection' do |field|
       field.include_in_simple_select = false
@@ -192,7 +190,6 @@ class CatalogController < ApplicationController
 
     # Field-based searches. These use the qf/pf parameters defined in the
     # Solr configuration's /select request handler.
-    config.add_search_field 'keyword', label: 'Keyword'
     config.add_search_field 'name', label: 'Name' do |field|
       field.solr_parameters = {
         qf:  '${qf_name}',

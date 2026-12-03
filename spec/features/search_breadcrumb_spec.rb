@@ -5,7 +5,7 @@ require 'spec_helper'
 RSpec.describe 'Search Breadcrumb' do
   context 'when on regular search results' do
     it do
-      visit search_catalog_path q: 'a brief', search_field: 'all_fields'
+      visit search_catalog_path q: 'a brief', search_field: 'keyword'
       within '.al-search-breadcrumb' do
         expect(page).to have_link 'Home'
         expect(page).to have_text 'Search results'
@@ -13,7 +13,7 @@ RSpec.describe 'Search Breadcrumb' do
     end
 
     it do
-      visit search_catalog_path f: { level: ['Collection'] }, search_field: 'all_fields'
+      visit search_catalog_path f: { level: ['Collection'] }, search_field: 'keyword'
       within '.al-search-breadcrumb' do
         expect(page).to have_link 'Home'
         expect(page).to have_text 'Collections'

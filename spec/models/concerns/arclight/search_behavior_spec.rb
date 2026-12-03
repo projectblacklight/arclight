@@ -84,7 +84,7 @@ describe Arclight::SearchBehavior do
     end
 
     context 'when there is an advanced search query' do
-      let(:user_params) { { clause: { '0' => { field: 'all_fields', query: 'alpha' } } } }
+      let(:user_params) { { clause: { '0' => { field: 'keyword', query: 'alpha' } } } }
 
       it 'keeps the relevance order within each group' do
         expect(search_builder_instance.add_group_sort(solr_params)).not_to include('group.sort')

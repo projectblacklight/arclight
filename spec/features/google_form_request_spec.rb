@@ -43,7 +43,7 @@ xdescribe 'Google Form Request', :js do
 
   context 'when in search results' do
     it 'shows up when item is requestable' do
-      visit search_catalog_path q: 'alpha', search_field: 'all_fields'
+      visit search_catalog_path q: 'alpha', search_field: 'keyword'
       expect(page).to have_css 'form[action*="https://docs.google.com"]', count: 4
     end
   end
