@@ -25,7 +25,7 @@ module Arclight
     end
 
     def collection_name
-      @collection_name ||= Array(@params.dig(:f, :collection)).reject(&:empty?).first ||
+      @collection_name ||= helpers.search_state.filter('collection').values.compact_blank.first ||
                            helpers.current_context_document&.collection_name
     end
   end

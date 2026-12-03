@@ -14,6 +14,11 @@ RSpec.describe Arclight::SearchBarComponent, type: :component do
 
   let(:params) { {} }
   let(:component) { described_class.new(url: '/', params: params, advanced_search_url: '/advanced') }
+  let(:search_state) { Blacklight::SearchState.new(params, CatalogController.blacklight_config) }
+
+  before do
+    allow(view_context).to receive(:search_state).and_return(search_state)
+  end
 
   describe 'within collection dropdown' do
     context 'when in a collection context on the search results page' do
