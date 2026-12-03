@@ -2,8 +2,6 @@
 
 require 'arclight/version'
 require 'arclight/engine'
-require 'arclight/repository'
-require 'arclight/year_range'
 
 # :nodoc:
 module Arclight
@@ -13,3 +11,6 @@ module Arclight
     @deprecation ||= ActiveSupport::Deprecation.new('3.0', 'Arclight')
   end
 end
+
+require 'arclight/repository'
+require 'arclight/year_range'
