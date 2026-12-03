@@ -23,5 +23,5 @@
 
   <% c.with_search_button do %>
     <%= search_button %>
-  <% end if respond_to?(:search_button?) && search_button? # only BL8 has this option %>
+  <% end if search_button? %>
 <% end %>
