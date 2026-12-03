@@ -6,6 +6,9 @@ framework: actionview
 linter:
   enabled: true
 
+  # Don't print info/hint diagnostics (still shown in editors)
+  logLevel: warning
+
   # These rules have existing offenses. Fix them and re-enable each rule.
   rules:
     erb-closing-tag-indent:
