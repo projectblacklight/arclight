@@ -132,7 +132,7 @@ RSpec.describe ArclightHelper do
       it { is_expected.to eq 'Collections' }
     end
 
-    context 'all other non-special search behavior' do
+    context 'with any other search behavior' do
       it { is_expected.to eq 'Search' }
     end
   end
@@ -144,7 +144,7 @@ RSpec.describe ArclightHelper do
       expect(helper.document_level_icon(document)).to eq 'collection'
     end
 
-    context 'there is no level_ssm' do
+    context 'when there is no level_ssm' do
       let(:document) { SolrDocument.new }
 
       it 'gives the default icon' do

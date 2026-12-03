@@ -4,7 +4,7 @@ require 'spec_helper'
 
 RSpec.describe 'Vanity repositories routes' do
   routes { Arclight::Engine.routes }
-  context 'repositories' do
+  describe 'repositories' do
     it '#index' do
       expect(get: '/repositories').to route_to(
         controller: 'arclight/repositories',

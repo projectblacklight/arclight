@@ -9,14 +9,14 @@ RSpec.describe Arclight::NormalizedTitle do
   let(:date) { '1990-2000' }
   let(:id) { '1234' }
 
-  context 'under normal conditions' do
+  context 'with a title and date' do
     it 'joins the title and date' do
       expect(normalized_title).to eq 'My Title, 1990-2000'
     end
   end
 
   context 'with special case titles' do
-    context 'punctuated titles' do
+    context 'with a punctuated title' do
       let(:title) { 'My, Title' }
 
       it 'joins the title as-is and date' do
@@ -24,7 +24,7 @@ RSpec.describe Arclight::NormalizedTitle do
       end
     end
 
-    context 'buggy title (comma at end)' do
+    context 'with a trailing comma' do
       let(:title) { 'My Title,' }
 
       it 'cleans up the title and joins with the date' do
@@ -32,7 +32,7 @@ RSpec.describe Arclight::NormalizedTitle do
       end
     end
 
-    context 'buggy title (quoted comma at end)' do
+    context 'with a trailing comma inside quotes' do
       let(:title) { '"My Title,"' }
 
       it 'is buggy but we allow it' do
@@ -40,7 +40,7 @@ RSpec.describe Arclight::NormalizedTitle do
       end
     end
 
-    context 'spacey title' do
+    context 'with surrounding whitespace' do
       let(:title) { '   My Title   ' }
 
       it 'cleans up the title and joins with the date' do
@@ -48,7 +48,7 @@ RSpec.describe Arclight::NormalizedTitle do
       end
     end
 
-    context 'blank title' do
+    context 'with a blank title' do
       let(:title) { '  ' }
 
       it 'uses only the date' do
@@ -56,7 +56,7 @@ RSpec.describe Arclight::NormalizedTitle do
       end
     end
 
-    context 'missing title' do
+    context 'without a title' do
       let(:title) { nil }
 
       it 'uses only the date' do
@@ -66,7 +66,7 @@ RSpec.describe Arclight::NormalizedTitle do
   end
 
   context 'with special case dates' do
-    context 'spacey date' do
+    context 'with surrounding whitespace' do
       let(:date) { '  1990-2000  ' }
 
       it 'joins the title and date' do
@@ -74,7 +74,7 @@ RSpec.describe Arclight::NormalizedTitle do
       end
     end
 
-    context 'just n.d.' do
+    context 'with just n.d.' do
       let(:date) { 'n.d.' }
 
       it 'joins the title and date as-is' do
@@ -82,7 +82,7 @@ RSpec.describe Arclight::NormalizedTitle do
       end
     end
 
-    context 'extra n.d.' do
+    context 'with an extra n.d.' do
       let(:date) { '1990-2000, bulk n.d.' }
 
       it 'joins the title and date as-is' do
@@ -90,7 +90,7 @@ RSpec.describe Arclight::NormalizedTitle do
       end
     end
 
-    context 'extra year/range' do
+    context 'with an extra year/range' do
       let(:date) { '1956-1994, bulk 1968-1993' }
 
       it 'joins the title and date as-is' do
@@ -98,7 +98,7 @@ RSpec.describe Arclight::NormalizedTitle do
       end
     end
 
-    context 'blank date' do
+    context 'with a blank date' do
       let(:date) { '   ' }
 
       it 'uses only the title' do
@@ -106,7 +106,7 @@ RSpec.describe Arclight::NormalizedTitle do
       end
     end
 
-    context 'missing date' do
+    context 'without a date' do
       let(:date) { nil }
 
       it 'uses only the title' do
@@ -115,7 +115,7 @@ RSpec.describe Arclight::NormalizedTitle do
     end
   end
 
-  context 'no title or date' do
+  context 'without a title or date' do
     let(:title) { nil }
     let(:date) { nil }
 

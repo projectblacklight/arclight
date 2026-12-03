@@ -12,7 +12,7 @@ RSpec.describe 'arclight/repositories/show' do
     allow(view).to receive(:search_action_url).and_return('/')
   end
 
-  context 'renders a repository detail page' do
+  describe 'the repository detail page' do
     before { render }
 
     it 'has the repository card' do

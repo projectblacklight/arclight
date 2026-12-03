@@ -11,7 +11,7 @@ RSpec.describe 'arclight/repositories/index' do
     allow(view).to receive_messages(search_action_path: '/', on_repositories_index?: true)
   end
 
-  context 'renders the three repository examples' do
+  describe 'the three repository examples' do
     before { render }
 
     it 'has the header class' do
@@ -54,7 +54,7 @@ RSpec.describe 'arclight/repositories/index' do
       expect(rendered).to have_css('.al-repository-contact-phone', count: 2)
     end
 
-    context 'collection counts' do
+    describe 'collection counts' do
       it '0 collections' do
         within('.al-repository-extra-collection-count') do
           expect(rendered).to have_css('.al-repository-collection-count', text: 'No collections')
@@ -75,7 +75,7 @@ RSpec.describe 'arclight/repositories/index' do
     end
   end
 
-  context 'switched extra content' do
+  describe 'extra content' do
     it 'shows on repositories page' do
       render
       expect(rendered).to have_css('.al-repository-extra', count: 5)

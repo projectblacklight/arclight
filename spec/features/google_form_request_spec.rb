@@ -4,7 +4,7 @@ require 'spec_helper'
 
 xdescribe 'Google Form Request', :js do
   context 'when container is present' do
-    context 'repository is requestable' do
+    context 'when the repository is requestable' do
       it 'form is present with filled out values' do
         visit solr_document_path 'aoa271_aspace_843e8f9f22bac69872d0802d6fffbb04'
 
@@ -23,7 +23,7 @@ xdescribe 'Google Form Request', :js do
         end
       end
 
-      context 'repository is not requestable' do
+      context 'when the repository is not requestable' do
         it 'form is absent' do
           visit solr_document_path 'm0198-xml_aspace_ref14_di4'
           expect(page).to have_css 'h1'
@@ -41,14 +41,14 @@ xdescribe 'Google Form Request', :js do
     end
   end
 
-  context 'in search results' do
+  context 'when in search results' do
     it 'shows up when item is requestable' do
       visit search_catalog_path q: 'alpha', search_field: 'all_fields'
       expect(page).to have_css 'form[action*="https://docs.google.com"]', count: 4
     end
   end
 
-  context 'in collection hierarchy' do
+  context 'when in the collection hierarchy' do
     it 'shows up in hierarchy' do
       visit solr_document_path 'aoa271'
       click_on 'Contents'

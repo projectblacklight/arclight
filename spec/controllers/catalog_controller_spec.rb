@@ -4,7 +4,7 @@ require 'spec_helper'
 
 RSpec.describe CatalogController do
   describe 'index action customizations' do
-    context 'any other view' do
+    context 'with any other view' do
       it 'starts a search_session' do
         allow(controller).to receive(:search_results)
         session[:history] = []

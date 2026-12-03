@@ -159,7 +159,7 @@ RSpec.describe 'Component Page' do
       end
     end
 
-    context 'siblings and highlighted self' do
+    describe 'siblings and highlighted self' do
       it 'has all siblings' do
         within '#collection-context' do
           expect(page).to have_css(
@@ -199,7 +199,7 @@ RSpec.describe 'Component Page' do
       end
     end
 
-    context 'duplicate titles' do
+    context 'with duplicate titles' do
       let(:doc_id) { 'lc0100_aspace_c5ef89d4ae68bb77e7c641f3edb3f1c8' }
 
       it 'does not highlight duplicate titles' do
@@ -317,7 +317,7 @@ RSpec.describe 'Component Page' do
     end
   end
 
-  context 'content with file downloads', :js do
+  context 'with content that has file downloads', :js do
     let(:doc_id) { 'a0011-xml_aspace_ref6_lx4' }
 
     it 'renders links to the files for download' do

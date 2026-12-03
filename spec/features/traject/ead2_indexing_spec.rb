@@ -363,7 +363,7 @@ RSpec.describe 'EAD 2 traject indexing' do
       expect(all_components.length).to eq 38
     end
 
-    context 'nested component' do
+    context 'with a nested component' do
       describe 'accessrestrict' do
         context 'with its own accessrestrct' do
           let(:component_with_own_accessrestrict) do

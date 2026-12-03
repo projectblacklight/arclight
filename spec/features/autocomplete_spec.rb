@@ -3,7 +3,7 @@
 require 'spec_helper'
 
 RSpec.describe 'Autocomplete', :js do
-  context 'site-wide search form' do
+  describe 'site-wide search form' do
     it 'is configured properly to allow non-prefix autocomplete' do
       visit '/catalog'
       find_by_id('q').send_keys 'by-laws'
