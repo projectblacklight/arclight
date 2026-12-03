@@ -13,4 +13,4 @@ Dir.glob('./lib/tasks/*.rake').each { |f| load f }
 
 require 'engine_cart/rake_task'
 
-task default: %i[rubocop eslint ci]
+task default: %i[rubocop eslint herb ci]

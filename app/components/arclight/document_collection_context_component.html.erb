@@ -16,14 +16,13 @@
     </div>
   </td>
 
-    <%= tag.td class: 'text-muted' do %>
-      <%= document.containers.join(', ') %>
-    <% end %>
+  <%= tag.td class: 'text-muted' do %>
+    <%= document.containers.join(', ') %>
+  <% end %>
 
-    <%= tag.td class: 'text-end' do %>
+  <%= tag.td class: 'text-end' do %>
     <%= helpers.render_index_doc_actions document, wrapping_class: 'd-inline-flex justify-content-end' %>
-    <% end %>
-  </div>
+  <% end %>
 
   <%= render Arclight::IndexMetadataFieldComponent.with_collection(@presenter&.field_presenters.select { |field| field.field_config.collection_context }, classes: ['col pl-0 my-0']) %>
 <% end %>

@@ -5,6 +5,7 @@
   "main": "app/assets/javascript/arclight/arclight.js",
   "files": ["app/assets"],
   "devDependencies": {
+    "@herb-tools/linter": "^0.11.3",
     "eslint": "^8.26.0",
     "eslint-config-airbnb-base": "^15.0.0",
     "eslint-plugin-import": "^2.2.0",
@@ -15,6 +16,7 @@
     "build": "sass ./app/assets/stylesheets/arclight/build.scss:./app/assets/builds/arclight.css --no-source-map --load-path=node_modules",
     "lint": "eslint './app/assets/javascripts/**/*.{js,es6}'",
     "lint:fix": "eslint --fix './app/assets/javascripts/**/*.{js,es6}'",
+    "lint:erb": "herb-lint",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
