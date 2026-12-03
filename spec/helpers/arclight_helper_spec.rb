@@ -64,31 +64,6 @@ RSpec.describe ArclightHelper do
     end
   end
 
-  describe '#search_with_group' do
-    let(:params) do
-      { 'q' => 'hello', 'page' => '2' }
-    end
-
-    it do
-      expect(helper.search_with_group).to eq(
-        'q' => 'hello',
-        'group' => 'true'
-      )
-    end
-  end
-
-  describe '#search_without_group' do
-    let(:params) do
-      { 'q' => 'hello', 'group' => 'true', 'page' => '2' }
-    end
-
-    it do
-      expect(helper.search_without_group).to eq(
-        'q' => 'hello'
-      )
-    end
-  end
-
   describe '#on_repositories_index?' do
     before { allow(helper).to receive(:action_name).twice.and_return('index') }
 
