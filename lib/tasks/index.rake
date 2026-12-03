@@ -2,6 +2,7 @@
 
 require 'arclight'
 require 'benchmark'
+require 'open-uri'
 
 ##
 # Environment variables and information for indexing:
@@ -43,15 +44,15 @@ namespace :arclight do
   task :index_url do
     raise 'Please specify your EAD document, ex. URL=<http[s]://domain/path/to/ead.xml>' unless ENV['URL']
 
-    ead = Nokogiri::XML(open(ENV.fetch('URL', nil)))
+    ead = URI.open(ENV.fetch('URL')) { |file| Nokogiri::XML(file) }
     tmp = Tempfile.new(["#{Time.now.to_i}-", '.xml'], encoding: 'utf-8')
     begin
       tmp.write ead
+      tmp.close
       puts "Downloaded EAD to #{tmp.path}"
       ENV['FILE'] = tmp.path
       Rake::Task['arclight:index'].invoke
       Rake::Task['arclight:index'].reenable
-      tmp.close
     ensure
       tmp.delete
     end
