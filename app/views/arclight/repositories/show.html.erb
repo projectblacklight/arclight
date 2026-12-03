@@ -1,4 +1,4 @@
-<% @page_title = t(:'arclight.views.repositories.show', name: @repository.name) %>
+<% provide(:page_title, t(:'arclight.views.repositories.show', name: @repository.name)) %>
 <% breadcrumb :repository, @repository %>
 <%= render 'shared/breadcrumbs' %>
 <%= render @repository %>
