@@ -43,7 +43,11 @@ module Arclight
       gsub_file 'config/routes.rb', 'root to: "catalog#index"', 'root to: "arclight/repositories#index"'
     end
 
+    # Applications that compile their stylesheets with Sass (e.g. cssbundling-rails) get
+    # ArcLight's stylesheet from the arclight npm package; see #add_stylesheets.
     def add_frontend
+      return unless sass_stylesheet?
+
       if ENV['CI']
         run "yarn add file:#{Arclight::Engine.root}"
       elsif options[:test]
@@ -61,12 +65,17 @@ module Arclight
       end
     end
 
+    # ArcLight's stylesheet is plain CSS, so applications don't need Sass to use it.
+    #
+    # Sass moves plain CSS imports (`@import url(...)`) to the top of its output, ahead of
+    # Bootstrap, so Sass applications import the file without its extension instead, which
+    # makes Sass inline it after Bootstrap. Other applications load it from the gem through
+    # the asset pipeline.
     def add_stylesheets
-      copy_file 'arclight.scss', 'app/assets/stylesheets/arclight.scss'
-      append_to_file 'app/assets/stylesheets/application.bootstrap.scss' do
-        <<~CONTENT
-          @import "arclight";
-        CONTENT
+      if sass_stylesheet?
+        append_to_file SASS_STYLESHEET, %(@import "arclight/app/assets/stylesheets/arclight";\n)
+      else
+        append_to_file 'app/assets/stylesheets/application.css', %(@import url("arclight.css");\n)
       end
     end
 
@@ -115,6 +124,12 @@ module Arclight
     end
 
     private
+
+    SASS_STYLESHEET = 'app/assets/stylesheets/application.bootstrap.scss'
+
+    def sass_stylesheet?
+      File.exist?(SASS_STYLESHEET)
+    end
 
     def root
       @root ||= Pathname(destination_root)

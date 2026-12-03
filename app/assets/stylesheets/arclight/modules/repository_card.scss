@@ -1,9 +1,0 @@
-.al-repository {
-  border: $default-border-styling;
-}
-
-@include media-breakpoint-up(sm) {
-  .al-repository-description {
-    border-left: $default-border-styling;
-  }
-}
