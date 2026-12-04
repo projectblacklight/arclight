@@ -176,6 +176,13 @@ RSpec.describe 'Collection Page' do
       end
     end
 
+    it 'indexed name terms show their roles' do
+      within 'dd.blacklight-names_coll' do
+        expect(page).to have_link 'Alpha Omega Alpha'
+        expect(page).to have_css('.text-muted', text: 'former owner')
+      end
+    end
+
     context 'with sections that do not have metadata' do
       let(:doc_id) { 'm0198-xml' }
 

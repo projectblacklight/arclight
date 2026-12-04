@@ -113,6 +113,22 @@ module Arclight
       end
     end
 
+    # Creators with the values of their role attributes.
+    # Falls back to names without roles for documents indexed before roles were captured.
+    def creators_with_roles
+      names_with_roles_from('creators_with_roles_ssm', fallback: 'creator_ssim')
+    end
+
+    # Collection-level controlaccess names with the values of their role attributes
+    def names_coll_with_roles
+      names_with_roles_from('names_coll_with_roles_ssm', fallback: 'names_coll_ssim')
+    end
+
+    # Names with the values of their role attributes
+    def names_with_roles
+      names_with_roles_from('names_with_roles_ssm', fallback: 'names_ssim')
+    end
+
     def containers
       # NOTE: Keep uppercase characters if present, but upcase the first if not already
       containers_field = fetch('containers_ssim', []).reject(&:empty?)
@@ -145,6 +161,15 @@ module Arclight
 
     def requestable?
       repository_config&.request_types&.any?
+    end
+
+    private
+
+    def names_with_roles_from(field, fallback:)
+      values = fetch(field, [])
+      return fetch(fallback, []).map { |name| Arclight::NameWithRole.new(name: name) } if values.empty?
+
+      values.map { |json| Arclight::NameWithRole.from_json(json) }
     end
   end
 end

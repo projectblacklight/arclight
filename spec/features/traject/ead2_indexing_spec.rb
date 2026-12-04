@@ -110,9 +110,16 @@ RSpec.describe 'EAD 2 traject indexing' do
       expect(result['unitid_ssm']).to eq ['A0011']
     end
 
-    it 'creator' do
-      %w[creator_ssm creator_ssim creator_corpname_ssim creators_ssim creator_sort].each do |field|
-        expect(result[field]).to equal_array_ignoring_whitespace ['Stanford University']
+    describe 'creator' do
+      it 'indexes the creator names' do
+        %w[creator_ssm creator_ssim creator_corpname_ssim creators_ssim creator_sort].each do |field|
+          expect(result[field]).to equal_array_ignoring_whitespace ['Stanford University']
+        end
+      end
+
+      it 'indexes the creator names with their roles' do
+        expect(result['creators_with_roles_ssm'].map { |json| Arclight::NameWithRole.from_json(json) })
+          .to eq [Arclight::NameWithRole.new(name: result['creator_ssim'].first, role: 'oth')]
       end
     end
 
@@ -598,6 +605,12 @@ RSpec.describe 'EAD 2 traject indexing' do
         )
       end
 
+      it 'indexes collection-level <controlaccess> names with their roles' do
+        names = result['names_coll_with_roles_ssm'].map { |json| Arclight::NameWithRole.from_json(json) }
+        expect(names.map(&:name)).to eq result['names_coll_ssim']
+        expect(names.map(&:role)).to eq ['fmo', nil, nil]
+      end
+
       it 'indexes all names at any level in a shared names field' do
         expect(result['names_ssim']).to include_ignoring_whitespace 'Root, William Webster, 1867-1932'
         expect(result['names_ssim']).to include_ignoring_whitespace 'Robertson\'s Crab House'
@@ -614,6 +627,19 @@ RSpec.describe 'EAD 2 traject indexing' do
         component = all_components.find { |c| c['id'] == ['aoa271_aspace_843e8f9f22bac69872d0802d6fffbb04'] }
         expect(component).to include 'names_ssim'
         expect(component['names_ssim']).to include_ignoring_whitespace 'Robertson\'s Crab House'
+      end
+
+      it 'indexes each name once with its role' do
+        component = all_components.find { |c| c['id'] == ['aoa271_aspace_843e8f9f22bac69872d0802d6fffbb04'] }
+        names = component['names_with_roles_ssm'].map { |json| Arclight::NameWithRole.from_json(json) }
+        expect(names.map(&:name)).to match_array component['names_ssim'].uniq
+        expect(names).to include Arclight::NameWithRole.new(name: 'Anfinsen, Christian B.', role: 'crp')
+      end
+
+      it 'indexes creator names with their roles' do
+        component = all_components.find { |c| c['id'] == ['aoa271_aspace_843e8f9f22bac69872d0802d6fffbb04'] }
+        expect(component['creators_with_roles_ssm'].map { |json| Arclight::NameWithRole.from_json(json) })
+          .to eq [Arclight::NameWithRole.new(name: 'Anfinsen, Christian B.', role: 'crp')]
       end
 
       it 'indexes names in fields for specific name types, regardless of <controlaccess>' do

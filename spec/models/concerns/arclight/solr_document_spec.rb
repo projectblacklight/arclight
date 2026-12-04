@@ -116,6 +116,66 @@ RSpec.describe Arclight::SolrDocument do
     end
   end
 
+  describe '#creators_with_roles' do
+    context 'when the document has creators with roles' do
+      let(:document) do
+        SolrDocument.new(creators_with_roles_ssm: [{ name: 'Bingham, Sallie', role: 'col' }.to_json])
+      end
+
+      it 'deserializes the names with their roles' do
+        expect(document.creators_with_roles).to eq [Arclight::NameWithRole.new(name: 'Bingham, Sallie', role: 'col')]
+      end
+    end
+
+    context 'when the document was indexed without roles' do
+      let(:document) { SolrDocument.new(creator_ssim: ['Bingham, Sallie']) }
+
+      it 'falls back to the creator names' do
+        expect(document.creators_with_roles).to eq [Arclight::NameWithRole.new(name: 'Bingham, Sallie')]
+      end
+    end
+  end
+
+  describe '#names_coll_with_roles' do
+    context 'when the document has names with roles' do
+      let(:document) do
+        SolrDocument.new(names_coll_with_roles_ssm: [{ name: 'Alpha Omega Alpha', role: 'fmo' }.to_json])
+      end
+
+      it 'deserializes the names with their roles' do
+        expect(document.names_coll_with_roles).to eq [Arclight::NameWithRole.new(name: 'Alpha Omega Alpha', role: 'fmo')]
+      end
+    end
+
+    context 'when the document was indexed without roles' do
+      let(:document) { SolrDocument.new(names_coll_ssim: ['Alpha Omega Alpha']) }
+
+      it 'falls back to the collection names' do
+        expect(document.names_coll_with_roles).to eq [Arclight::NameWithRole.new(name: 'Alpha Omega Alpha')]
+      end
+    end
+  end
+
+  describe '#names_with_roles' do
+    context 'when the document has names with roles' do
+      let(:document) do
+        SolrDocument.new(names_with_roles_ssm: [{ name: 'Bentley, Joseph Clayton', role: 'egr' }.to_json])
+      end
+
+      it 'deserializes the names with their roles' do
+        expect(document.names_with_roles).to eq [Arclight::NameWithRole.new(name: 'Bentley, Joseph Clayton', role: 'egr')]
+      end
+    end
+
+    context 'when the document was indexed without roles' do
+      let(:document) { SolrDocument.new(names_ssim: ['Bentley, Joseph Clayton']) }
+
+      it 'falls back to the names' do
+        expect(document.names_with_roles).to eq [Arclight::NameWithRole.new(name: 'Bentley, Joseph Clayton')]
+      end
+    end
+  end
+
   describe '#normalized_title' do
     let(:document) { SolrDocument.new(normalized_title_ssm: 'My Title, 1990-2000') }
 

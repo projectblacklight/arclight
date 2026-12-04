@@ -252,7 +252,7 @@ class CatalogController < ApplicationController
     # ===========================
 
     # Collection Show Page - Summary Section
-    config.add_summary_field 'creators', field: 'creator_ssim', link_to_facet: true
+    config.add_summary_field 'creators', accessor: :creators_with_roles, link_to_facet: 'creators', component: Arclight::NamesWithRolesFieldComponent
     config.add_summary_field 'abstract', field: 'abstract_html_tesm', helper_method: :render_html_tags
     config.add_summary_field 'extent', field: 'extent_ssm'
     config.add_summary_field 'language', field: 'language_ssim'
@@ -292,11 +292,7 @@ class CatalogController < ApplicationController
       last_word_connector: '<br/>'
     }
 
-    config.add_indexed_terms_field 'names_coll', field: 'names_coll_ssim', separator_options: {
-      words_connector: '<br/>',
-      two_words_connector: '<br/>',
-      last_word_connector: '<br/>'
-    }, helper_method: :link_to_name_facet
+    config.add_indexed_terms_field 'names_coll', accessor: :names_coll_with_roles, link_to_facet: 'names', component: Arclight::NamesWithRolesFieldComponent
 
     config.add_indexed_terms_field 'places', field: 'places_ssim', link_to_facet: true, separator_options: {
       words_connector: '<br/>',
@@ -329,7 +325,7 @@ class CatalogController < ApplicationController
     }, if: lambda { |_context, _field_config, document|
       document.containers.present?
     }
-    config.add_component_field 'creators', field: 'creator_ssim', link_to_facet: true
+    config.add_component_field 'creators', accessor: :creators_with_roles, link_to_facet: 'creators', component: Arclight::NamesWithRolesFieldComponent
     config.add_component_field 'abstract', field: 'abstract_html_tesm', helper_method: :render_html_tags
     config.add_component_field 'extent', field: 'extent_ssm'
     config.add_component_field 'scopecontent', field: 'scopecontent_html_tesm', helper_method: :render_html_tags
@@ -363,11 +359,7 @@ class CatalogController < ApplicationController
       last_word_connector: '<br/>'
     }
 
-    config.add_component_indexed_terms_field 'names', field: 'names_ssim', separator_options: {
-      words_connector: '<br/>',
-      two_words_connector: '<br/>',
-      last_word_connector: '<br/>'
-    }, helper_method: :link_to_name_facet
+    config.add_component_indexed_terms_field 'names', accessor: :names_with_roles, link_to_facet: 'names', component: Arclight::NamesWithRolesFieldComponent
 
     config.add_component_indexed_terms_field 'places', field: 'places_ssim', link_to_facet: true, separator_options: {
       words_connector: '<br/>',

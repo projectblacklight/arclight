@@ -39,6 +39,15 @@ RSpec.describe 'Component Page' do
     end
   end
 
+  describe 'creators' do
+    it 'shows the creators with their roles' do
+      within 'dd.blacklight-creators' do
+        expect(page).to have_link 'Anfinsen, Christian B.'
+        expect(page).to have_css('.text-muted', text: 'correspondent')
+      end
+    end
+  end
+
   describe 'Indexed Terms names section' do
     it 'includes names dt subheading text' do
       expect(page).to have_css('dt.blacklight-names', text: 'Names:')
