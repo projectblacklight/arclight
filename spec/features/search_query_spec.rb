@@ -219,6 +219,23 @@ RSpec.describe 'Search queries' do
     end
   end
 
+  describe 'advanced search' do
+    it 'searches the chosen field' do
+      visit advanced_search_catalog_path
+      within 'form.advanced' do
+        fill_in 'Name', with: 'root'
+        click_on 'Search'
+      end
+
+      within('.document-position-1') do
+        expect(page).to have_css '.index_title', text: /Dr. Root and L. Raymond Higgins/
+      end
+      within('.document-position-2') do
+        expect(page).to have_css '.index_title', text: /Alpha Omega Alpha Archives/
+      end
+    end
+  end
+
   describe 'stemming is appropriate and not overly aggressive' do
     it 'does not stem "eugenics" to "eugen" in a search' do
       visit search_catalog_path q: 'eugenics', search_field: 'keyword'

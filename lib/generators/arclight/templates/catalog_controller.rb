@@ -221,6 +221,9 @@ class CatalogController < ApplicationController
       }
     end
 
+    # Let the advanced search form query the search fields above
+    config.copy_search_field_config_to_advanced! if config.advanced_search.enabled
+
     # These are the parameters passed through in search_state.params_for_search
     config.search_state_fields += %i[id group hierarchy_context original_document]
 
