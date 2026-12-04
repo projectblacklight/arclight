@@ -24,7 +24,19 @@ module Arclight
       )
     end
 
-    # The collection filter is rendered by the within collection dropdown,
+    # Renders the "within collection" dropdown. This is the counterpart to
+    # #params_without_collection: that method removes the collection filter
+    # from the hidden search parameters Blacklight renders by default, and this
+    # select adds it back (as f[collection][]) when a collection is chosen.
+    # Without a chosen collection the select has no name, so it isn't submitted.
+    # TODO: Support the inclusive collection facet (f_inclusive[collection][])
+    # that advanced search produces.
+    def within_collection_select
+      select_tag(('f[collection][]' if collection_name.present?), within_collection_options,
+                 id: 'within_collection', class: 'form-select search-field rounded-end')
+    end
+
+    # The collection filter is rendered by #within_collection_select,
     # so leave it out of the hidden search parameters
     def params_without_collection
       @params.merge(f: (@params[:f] || {}).except(:collection))
