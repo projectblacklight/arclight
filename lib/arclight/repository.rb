@@ -3,7 +3,6 @@
 require 'active_model'
 require 'active_support'
 require 'active_support/core_ext/hash/indifferent_access'
-require 'arclight/deprecation'
 
 module Arclight
   # Static information about a given repository identified by a unique `slug`.
