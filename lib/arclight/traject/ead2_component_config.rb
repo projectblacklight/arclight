@@ -144,12 +144,6 @@ to_field 'parent_unittitles_tesim' do |_record, accumulator, context|
   accumulator.concat context.output_hash['parent_unittitles_ssm']
 end
 
-to_field 'parent_levels_ssm' do |_record, accumulator, _context|
-  ## Top level document
-  accumulator.concat settings[:parent].output_hash['parent_levels_ssm'] || []
-  accumulator.concat settings[:parent].output_hash['level_ssm'] || []
-end
-
 to_field 'unitid_ssm', extract_xpath('./did/unitid')
 to_field 'repository_ssim' do |_record, accumulator, _context|
   accumulator << settings[:root].clipboard[:repository]

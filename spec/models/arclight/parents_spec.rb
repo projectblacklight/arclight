@@ -8,8 +8,7 @@ RSpec.describe Arclight::Parents do
       parent_ids_ssim: %w[abc123 abc123_def abc123_ghi],
       parent_unittitles_ssm: %w[ABC123 DEF GHI],
       ead_ssi: 'abc123',
-      _root_: 'abc123',
-      parent_levels_ssm: %w[collection]
+      _root_: 'abc123'
     )
   end
 
@@ -17,8 +16,7 @@ RSpec.describe Arclight::Parents do
     SolrDocument.new(
       parent_ids_ssim: %w[abc123-xml abc123-xml_def abc123-xml_ghi],
       parent_unittitles_ssm: %w[ABC123 DEF GHI],
-      ead_ssi: 'abc123.xml',
-      parent_levels_ssm: %w[collection]
+      ead_ssi: 'abc123.xml'
     )
   end
 
@@ -36,7 +34,6 @@ RSpec.describe Arclight::Parents do
         expect(good_instance.ids).to eq %w[abc123 abc123_def abc123_ghi]
         expect(good_instance.labels).to eq %w[ABC123 DEF GHI]
         expect(good_instance.eadid).to eq 'abc123'
-        expect(good_instance.levels).to eq %w[collection]
       end
 
       it 'cleans up the eadid properly by replacing dots with dashes' do
@@ -69,13 +66,16 @@ RSpec.describe Arclight::Parents do
         expect(good_instance.as_parents.first.id).to eq 'abc123'
         expect(good_instance.as_parents.first.label).to eq 'ABC123'
         expect(good_instance.as_parents.first.eadid).to eq 'abc123'
-        expect(good_instance.as_parents.first.level).to eq 'collection'
+      end
+
+      it 'marks only the first ancestor as the collection' do
+        expect(good_instance.as_parents.map(&:collection?)).to eq [true, false, false]
       end
     end
 
     context 'with no data' do
       it 'returns an empty array' do
-        expect(described_class.new(ids: [], labels: [], eadid: '', levels: '').as_parents).to eq []
+        expect(described_class.new(ids: [], labels: [], eadid: '').as_parents).to eq []
       end
     end
   end
