@@ -86,6 +86,7 @@ class CatalogController < ApplicationController
       background_field
       related_field
       indexed_terms_field
+      administrative_field
       access_field
     ]
 
@@ -305,6 +306,16 @@ class CatalogController < ApplicationController
 
     config.add_indexed_terms_field 'indexes', field: 'indexes_html_tesm',
                                               helper_method: :render_html_tags
+
+    # Collection Show Page - Administrative Information Section
+    config.add_administrative_field 'author', field: 'author_ssm'
+    config.add_administrative_field 'sponsor', field: 'sponsor_ssm'
+    config.add_administrative_field 'publication_date', field: 'publication_date_ssm'
+    config.add_administrative_field 'creation', field: 'creation_ssm'
+    config.add_administrative_field 'edition', field: 'edition_ssm'
+    config.add_administrative_field 'seriesstmt', field: 'seriesstmt_ssm'
+    config.add_administrative_field 'notestmt', field: 'notestmt_html_tesm', helper_method: :render_html_tags
+    config.add_administrative_field 'revisiondesc', field: 'revisiondesc_ssm'
 
     # ==========================
     # COMPONENT SHOW PAGE FIELDS

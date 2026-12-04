@@ -76,6 +76,7 @@ en:
         our_collections: Our Collections
         sections:
           access_field: Access and use
+          administrative_field: Administrative information
           background_field: Background
           collection_context_field: Collection context
           component_field: About this %{level}

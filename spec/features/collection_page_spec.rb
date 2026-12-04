@@ -153,6 +153,18 @@ RSpec.describe 'Collection Page' do
       end
     end
 
+    it 'administrative information has configured metadata' do
+      within '#administrative-information' do
+        expect(page).to have_css('dt', text: 'Author')
+        expect(page).to have_css('dd', text: 'History of Medicine Division')
+        expect(page).to have_css('dt', text: 'Sponsor')
+        expect(page).to have_css('dt', text: 'Publication date')
+        expect(page).to have_css('dt', text: 'Series')
+        expect(page).to have_css('dt', text: 'Creation')
+        expect(page).to have_css('dd', text: /This finding aid was produced using ArchivesSpace/)
+      end
+    end
+
     it 'indexed name terms link to the appropriate name facet' do
       name = 'Root, William Webster, 1867-1932'
       within '#indexed-terms' do
@@ -180,6 +192,7 @@ RSpec.describe 'Collection Page' do
         expect(page).to have_link 'Background', href: /#background/
         expect(page).to have_link 'Related', href: /#related/
         expect(page).to have_link 'Indexed terms', href: /#indexed-terms/
+        expect(page).to have_link 'Administrative information', href: /#administrative-information/
       end
     end
 

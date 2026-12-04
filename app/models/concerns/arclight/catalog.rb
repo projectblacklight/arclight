@@ -24,6 +24,7 @@ module Arclight
       Blacklight::Configuration.define_field_access :background_field, Blacklight::Configuration::ShowField
       Blacklight::Configuration.define_field_access :related_field, Blacklight::Configuration::ShowField
       Blacklight::Configuration.define_field_access :indexed_terms_field, Blacklight::Configuration::ShowField
+      Blacklight::Configuration.define_field_access :administrative_field, Blacklight::Configuration::ShowField
       Blacklight::Configuration.define_field_access :in_person_field, Blacklight::Configuration::ShowField
       Blacklight::Configuration.define_field_access :cite_field, Blacklight::Configuration::ShowField
       Blacklight::Configuration.define_field_access :contact_field, Blacklight::Configuration::ShowField

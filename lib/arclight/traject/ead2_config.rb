@@ -11,6 +11,8 @@ require 'arclight/normalized_date'
 require 'arclight/normalized_title'
 require 'active_model/conversion' ## Needed for Arclight::Repository
 require 'active_support/core_ext/array/wrap'
+require 'active_support/core_ext/enumerable'
+require 'active_support/core_ext/string/filters'
 require 'arclight/digital_object'
 require 'arclight/year_range'
 require 'arclight/repository'
@@ -261,6 +263,25 @@ end
 to_field 'language_ssim', extract_xpath('/ead/archdesc/did/langmaterial')
 
 to_field 'descrules_ssm', extract_xpath('/ead/eadheader/profiledesc/descrules')
+
+# Information about the finding aid itself, from the <eadheader>
+to_field 'author_ssm', extract_xpath('/ead/eadheader/filedesc/titlestmt/author')
+to_field 'sponsor_ssm', extract_xpath('/ead/eadheader/filedesc/titlestmt/sponsor')
+to_field 'publication_date_ssm', extract_xpath('/ead/eadheader/filedesc/publicationstmt/date')
+to_field 'edition_ssm', extract_xpath('/ead/eadheader/filedesc/editionstmt/*')
+to_field 'seriesstmt_ssm', extract_xpath('/ead/eadheader/filedesc/seriesstmt/*')
+to_field 'notestmt_html_tesm', extract_xpath('/ead/eadheader/filedesc/notestmt/note/*', to_text: false) do |_record, accumulator|
+  accumulator.map!(&:to_html)
+end
+to_field 'creation_ssm' do |record, accumulator|
+  accumulator.concat(record.xpath('/ead/eadheader/profiledesc/creation').map { |node| node.text.squish })
+end
+to_field 'revisiondesc_ssm' do |record, accumulator|
+  record.xpath('/ead/eadheader/revisiondesc/change').each do |change|
+    accumulator << change.xpath('date|item').map { |node| node.text.squish }.compact_blank.join(': ')
+  end
+  accumulator.concat(record.xpath('/ead/eadheader/revisiondesc/list/item').map { |item| item.text.squish })
+end
 
 # count all descendant components from the top-level
 to_field 'total_component_count_is', first_only do |record, accumulator|

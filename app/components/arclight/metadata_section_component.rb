@@ -6,6 +6,7 @@ module Arclight
     with_collection_parameter :section
 
     # Section headings are looked up dynamically via t("arclight.views.show.sections.#{section}")
+    # i18n-tasks-use t('arclight.views.show.sections.administrative_field')
     # i18n-tasks-use t('arclight.views.show.sections.background_field')
     # i18n-tasks-use t('arclight.views.show.sections.collection_context_field')
     # i18n-tasks-use t('arclight.views.show.sections.component_field')
