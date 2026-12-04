@@ -49,16 +49,30 @@ RSpec.describe 'Collection Page' do
   end
 
   describe 'custom metadata sections' do
-    it 'summary has configured metadata' do
-      within '#summary' do
-        expect(page).to have_css('dt', text: 'Creator')
-        expect(page).to have_css('dd', text: 'Alpha Omega Alpha')
-        expect(page).to have_css('dt', text: 'Abstract')
-        expect(page).to have_css('dd', text: /was founded in 1902/)
-        expect(page).to have_css('dt', text: 'Extent')
-        expect(page).to have_css('dd', text: /15.0 linear feet/)
-        expect(page).to have_css('dt', text: 'Preferred citation')
-        expect(page).to have_css('dd', text: /Medicine, Bethesda, MD/)
+    describe 'summary' do
+      it 'has configured metadata' do
+        within '#summary' do
+          expect(page).to have_css('dt', text: 'Creator')
+          expect(page).to have_css('dd', text: 'Alpha Omega Alpha')
+          expect(page).to have_css('dt', text: 'Abstract')
+          expect(page).to have_css('dd', text: /was founded in 1902/)
+          expect(page).to have_css('dt', text: 'Extent')
+          expect(page).to have_css('dd', text: /15.0 linear feet/)
+          expect(page).to have_css('dt', text: 'Preferred citation')
+          expect(page).to have_css('dd', text: /Medicine, Bethesda, MD/)
+          expect(page).to have_no_css('dt', text: 'Containers')
+        end
+      end
+
+      context 'with containers at the collection level' do
+        let(:doc_id) { 'unprocessed01' }
+
+        it 'shows the containers' do
+          within '#summary' do
+            expect(page).to have_css('dt', text: 'Containers')
+            expect(page).to have_css('dd', text: 'Box 1, Box 2')
+          end
+        end
       end
     end
 

@@ -5,6 +5,7 @@ require 'traject'
 require 'traject/nokogiri_reader'
 require 'traject_plus'
 require 'traject_plus/macros'
+require 'arclight/container_label'
 require 'arclight/level_label'
 require 'arclight/normalized_date'
 require 'arclight/normalized_title'
@@ -283,7 +284,7 @@ to_field 'acqinfo_ssim', extract_xpath('./descgrp/acqinfo/*[local-name()!="head"
 to_field 'language_ssim', extract_xpath('./did/langmaterial')
 to_field 'containers_ssim' do |record, accumulator|
   record.xpath('./did/container').each do |node|
-    accumulator << [node.attribute('type'), node.text].join(' ').strip
+    accumulator << Arclight::ContainerLabel.new(node).to_s
   end
 end
 
