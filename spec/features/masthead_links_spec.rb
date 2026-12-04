@@ -12,7 +12,7 @@ RSpec.describe 'Masthead links' do
     end
 
     it 'is active when collection search is activated' do
-      visit search_catalog_path f: { level: ['Collection'] }, search_field: 'keyword'
+      visit search_catalog_path f: { collections: ['only'] }, search_field: 'keyword'
       within '.al-masthead' do
         expect(page).to have_css 'li.nav-item.active', text: 'Collections'
       end

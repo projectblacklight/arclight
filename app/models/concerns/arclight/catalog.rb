@@ -33,6 +33,23 @@ module Arclight
       Blacklight::Configuration.define_field_access :terms_field, Blacklight::Configuration::ShowField
       Blacklight::Configuration.define_field_access :component_terms_field, Blacklight::Configuration::ShowField
       Blacklight::Configuration.define_field_access :group_header_field, Blacklight::Configuration::IndexField
+
+      configure_blacklight { |config| Arclight::Catalog.add_collections_filter(config) }
+    end
+
+    # Limits results to finding aids' top-level documents, for the Collections
+    # page and repository collection lists. This is based on position in the
+    # hierarchy, not on the Level facet: any component can have a level of
+    # "collection". Hidden from the facet sidebar, but shown (and removable) as a
+    # "Show › Collections" constraint.
+    def self.add_collections_filter(config)
+      config.add_facet_field 'collections',
+                             query: { 'only' => { label: 'Collections', fq: 'component_level_isim:0' } },
+                             item_presenter: Arclight::CollectionsFilterItemPresenter,
+                             label: 'Show',
+                             show: false,
+                             include_in_request: false,
+                             include_in_advanced_search: false
     end
 
     def hierarchy

@@ -22,7 +22,7 @@ RSpec.describe Arclight::SearchResultsHeaderComponent, type: :component do
     end
 
     context 'when searching all collections' do
-      let(:params) { { 'f' => { 'level' => ['Collection'] } } }
+      let(:params) { { 'f' => { 'collections' => ['only'] } } }
 
       it 'renders the collections heading' do
         expect(rendered).to have_css('h1.top-content-title', exact_text: 'Collections')

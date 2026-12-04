@@ -13,7 +13,7 @@ RSpec.describe 'Search Breadcrumb' do
     end
 
     it do
-      visit search_catalog_path f: { level: ['Collection'] }, search_field: 'keyword'
+      visit search_catalog_path f: { collections: ['only'] }, search_field: 'keyword'
       within '.al-search-breadcrumb' do
         expect(page).to have_link 'Home'
         expect(page).to have_text 'Collections'

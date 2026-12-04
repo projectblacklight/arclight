@@ -36,7 +36,7 @@ RSpec.describe 'Search results' do
     end
 
     it 'renders the online content label when there is online content' do
-      visit search_catalog_path f: { level: ['Collection'] }, search_field: 'keyword'
+      visit search_catalog_path f: { collections: ['only'] }, search_field: 'keyword'
 
       # "Alpha Omega Alpha Archives, 1894-1992"
       within '.document[data-document-id="aoa271"]' do
@@ -169,6 +169,17 @@ RSpec.describe 'Search results' do
         click_on 'Expansion Plan'
       end
       expect(page).to have_css 'h1', text: 'Expansion Plan'
+    end
+
+    # https://github.com/projectblacklight/arclight/issues/1533
+    context 'with a component whose level is "collection"' do
+      it "links its finding aid's top-level document" do
+        visit search_catalog_path q: 'Inner Collection Level Component', search_field: 'keyword', group: 'false'
+        within '.document[data-document-id="nested-collection-level_aspace_ncl_inner"] .breadcrumb-links' do
+          expect(page).to have_link 'Nested Collection Level Test Papers, 1950-1960',
+                                    href: solr_document_path('nested-collection-level')
+        end
+      end
     end
   end
 
