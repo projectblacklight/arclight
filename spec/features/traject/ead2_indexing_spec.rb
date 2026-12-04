@@ -211,6 +211,20 @@ RSpec.describe 'EAD 2 traject indexing' do
           expect(other_level_component['level_ssm']).to eq(['Binder'])
         end
 
+        context 'with a level that has a custom label' do
+          let(:fixture_path) do
+            Arclight::Engine.root.join('spec', 'fixtures', 'ead', 'sample', 'no-ids-recordgrp-level.xml')
+          end
+          let(:fixture_file) do
+            super().sub('<c01 level="series">', '<c01 level="recordgrp">')
+          end
+
+          it 'uses the same label for the Level facet as for display' do
+            expect(all_components.first['level_ssm']).to eq(['Record Group'])
+            expect(all_components.first['level_ssim']).to eq(['Record Group'])
+          end
+        end
+
         it 'sort' do
           expect(other_level_component['sort_isi']).to eq([3])
           expect(level_component['sort_isi']).to eq([33])

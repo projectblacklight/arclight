@@ -216,9 +216,7 @@ to_field 'level_ssm' do |record, accumulator|
 end
 
 to_field 'level_ssim' do |_record, accumulator, context|
-  next unless context.output_hash['level_ssm']
-
-  accumulator.concat context.output_hash['level_ssm']&.map(&:capitalize)
+  accumulator.concat context.output_hash.fetch('level_ssm', [])
 end
 
 to_field 'sort_isi' do |_record, accumulator, _context|
