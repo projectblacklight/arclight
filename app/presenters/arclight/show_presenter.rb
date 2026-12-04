@@ -31,7 +31,7 @@ module Arclight
     # @return [Hash<String,Configuration::Field>] all the fields for this index view
     def fields
       if field_group
-        configuration["#{field_group}s"] || []
+        configuration["#{field_group}s"] || {}
       else
         super
       end
