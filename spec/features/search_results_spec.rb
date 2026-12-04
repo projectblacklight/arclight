@@ -213,9 +213,9 @@ RSpec.describe 'Search results' do
       it 'highlights the snippets' do
         visit search_catalog_path q: 'student life', search_field: 'keyword'
         within '.document-position-1 .al-document-highlight' do
-          expect(page).to have_css 'em', text: /^student$/, count: 2
+          expect(page).to have_css 'em', text: 'student life', count: 1
+          expect(page).to have_css 'em', text: /^student$/, count: 1
           expect(page).to have_css 'em', text: 'students', count: 1
-          expect(page).to have_css 'em', text: 'life', count: 1
         end
       end
     end
