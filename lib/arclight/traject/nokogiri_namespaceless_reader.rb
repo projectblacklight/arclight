@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require 'traject/nokogiri_reader'
+
 module Arclight
   module Traject
     # Provides a Traject Reader for XML Documents which removes the namespaces
