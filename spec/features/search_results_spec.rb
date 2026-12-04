@@ -5,12 +5,12 @@ require 'spec_helper'
 RSpec.describe 'Search results' do
   describe 'search results' do
     it 'text search works' do
-      visit search_catalog_path q: 'a brief', search_field: 'all_fields'
+      visit search_catalog_path q: 'a brief', search_field: 'keyword'
       expect(page).to have_css '.index_title', text: /A brief account/
     end
 
     it 'retains the search query in the search box' do
-      visit search_catalog_path q: 'papers', search_field: 'all_fields'
+      visit search_catalog_path q: 'papers', search_field: 'keyword'
       expect(page).to have_css 'input#q[value="papers"]'
     end
 
@@ -20,7 +20,7 @@ RSpec.describe 'Search results' do
     end
 
     it 'renders the expected metadata for a collection' do
-      visit search_catalog_path q: '', search_field: 'all_fields', group: 'false'
+      visit search_catalog_path q: '', search_field: 'keyword', group: 'false'
 
       # Without a query, collections come first, in title order
       within('.document.document-position-1') do
@@ -36,7 +36,7 @@ RSpec.describe 'Search results' do
     end
 
     it 'renders the online content label when there is online content' do
-      visit search_catalog_path f: { level: ['Collection'] }, search_field: 'all_fields'
+      visit search_catalog_path f: { level: ['Collection'] }, search_field: 'keyword'
 
       # "Alpha Omega Alpha Archives, 1894-1992"
       within '.document[data-document-id="aoa271"]' do
@@ -50,20 +50,20 @@ RSpec.describe 'Search results' do
     end
 
     it 'does not include result numbers in the document header' do
-      visit search_catalog_path q: '', search_field: 'all_fields'
+      visit search_catalog_path q: '', search_field: 'keyword'
 
       expect(page).to have_css('.index_title')
       expect(page).to have_no_css('.document-counter')
     end
 
     it 'renders the bookmark option for all documents' do
-      visit search_catalog_path q: '', search_field: 'all_fields', group: 'false'
+      visit search_catalog_path q: '', search_field: 'keyword', group: 'false'
 
       expect(page).to have_css('article form.bookmark-toggle', count: 10)
     end
 
     it 'does not double escape entities in the heading' do
-      visit search_catalog_path q: 'brief account', search_field: 'all_fields'
+      visit search_catalog_path q: 'brief account', search_field: 'keyword'
       expect(page).to have_css(
         'h3.index_title',
         text: '"A brief account of the origin of the Alpha Omega Alpha Honorary Fraternity" - William W. Root, n.d.'
@@ -78,7 +78,7 @@ RSpec.describe 'Search results' do
     it 'renders metadata to meet minumum DACS requirements for a component'
 
     it 'renders facets', :js do
-      visit search_catalog_path q: '', search_field: 'all_fields'
+      visit search_catalog_path q: '', search_field: 'keyword'
 
       within('#facets') do
         within('.blacklight-collection') do
@@ -132,7 +132,7 @@ RSpec.describe 'Search results' do
     it 'renders the repository card when faceted on repository' do
       visit search_catalog_path f: {
         repository: ['National Library of Medicine. History of Medicine Division']
-      }, search_field: 'all_fields'
+      }, search_field: 'keyword'
 
       expect(page).to have_css('.al-repository-card')
       expect(page).to have_css('.al-repository')
@@ -140,7 +140,7 @@ RSpec.describe 'Search results' do
     end
 
     it 'does not include repository card if not faceted on repository' do
-      visit search_catalog_path q: '', search_field: 'all_fields'
+      visit search_catalog_path q: '', search_field: 'keyword'
 
       expect(page).to have_css('.index_title')
       expect(page).to have_no_css('.al-repository-card')
@@ -149,7 +149,7 @@ RSpec.describe 'Search results' do
     it 'does not include repository card if faceted on something that is not repository' do
       visit search_catalog_path f: {
         names: ['Owner of the reel of yellow nylon rope']
-      }, search_field: 'all_fields'
+      }, search_field: 'keyword'
 
       expect(page).to have_css('.index_title')
       expect(page).to have_no_css('.al-repository-card')
@@ -158,7 +158,7 @@ RSpec.describe 'Search results' do
 
   describe 'breadcrumbs' do
     it 'links each ancestor of a component' do
-      visit search_catalog_path q: 'expansion', search_field: 'all_fields', group: 'false'
+      visit search_catalog_path q: 'expansion', search_field: 'keyword', group: 'false'
       # "Phase II: Expansion"
       within '.document[data-document-id="aoa271_aspace_791e5985d38f40cef215124fd2e240ad"] .breadcrumb-links' do
         expect(page).to have_link 'National Library of Medicine. History of Medicine Division'
@@ -174,7 +174,7 @@ RSpec.describe 'Search results' do
 
   describe 'sorting' do
     it 'provides a dropdown with all the options' do
-      visit search_catalog_path q: '', search_field: 'all_fields'
+      visit search_catalog_path q: '', search_field: 'keyword'
       within '.sort-dropdown' do
         expect(page).to have_css '.dropdown-item', count: 7
       end
@@ -209,9 +209,9 @@ RSpec.describe 'Search results' do
   end
 
   describe 'highlighting' do
-    context 'with an all fields query' do
+    context 'with a keyword query' do
       it 'highlights the snippets' do
-        visit search_catalog_path q: 'student life', search_field: 'all_fields'
+        visit search_catalog_path q: 'student life', search_field: 'keyword'
         within '.document-position-1 .al-document-highlight' do
           expect(page).to have_css 'em', text: /^student$/, count: 2
           expect(page).to have_css 'em', text: 'students', count: 1
@@ -222,7 +222,7 @@ RSpec.describe 'Search results' do
 
     context 'with an empty query' do
       it 'does not highlight the snippets' do
-        visit search_catalog_path q: '', search_field: 'all_fields', group: 'false'
+        visit search_catalog_path q: '', search_field: 'keyword', group: 'false'
         within '.document-position-1' do
           expect(page).to have_no_css '.al-document-highlight'
         end

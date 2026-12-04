@@ -238,7 +238,7 @@ RSpec.describe 'Collection Page' do
       end
 
       it 'clicking contents does not change the session results view context' do
-        visit search_catalog_path q: '', search_field: 'all_fields'
+        visit search_catalog_path q: '', search_field: 'keyword'
 
         expect(page).to have_css('.al-document-listings.documents-list')
         expect(page).to have_no_css('.al-document-listings.documents-hierarchy')
