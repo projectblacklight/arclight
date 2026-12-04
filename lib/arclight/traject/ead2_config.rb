@@ -12,6 +12,7 @@ require 'arclight/normalized_title'
 require 'active_model/conversion' ## Needed for Arclight::Repository
 require 'active_support/core_ext/array/wrap'
 require 'arclight/digital_object'
+require 'arclight/name_with_role'
 require 'arclight/year_range'
 require 'arclight/repository'
 require 'arclight/traject/nokogiri_namespaceless_reader'
@@ -161,6 +162,10 @@ to_field 'creators_ssim' do |_record, accumulator, context|
   accumulator.concat context.output_hash['creator_famname_ssim'] if context.output_hash['creator_famname_ssim']
 end
 
+to_field 'creators_with_roles_ssm', extract_xpath('/ead/archdesc/did/origination', to_text: false) do |_record, accumulator|
+  accumulator.map! { |node| Arclight::NameWithRole.from_origination(node).to_json }
+end
+
 to_field 'places_ssim', extract_xpath('/ead/archdesc/controlaccess/geogname')
 
 to_field 'access_terms_ssm', extract_xpath('/ead/archdesc/userestrict/*[local-name()!="head"]')
@@ -254,6 +259,9 @@ end
 
 NAME_ELEMENTS.map do |selector|
   to_field 'names_coll_ssim', extract_xpath("/ead/archdesc/controlaccess/#{selector}")
+  to_field 'names_coll_with_roles_ssm', extract_xpath("/ead/archdesc/controlaccess/#{selector}", to_text: false) do |_record, accumulator|
+    accumulator.map! { |node| Arclight::NameWithRole.from_node(node).to_json }
+  end
   to_field 'names_ssim', extract_xpath("//#{selector}"), unique
   to_field "#{selector}_ssim", extract_xpath("//#{selector}"), unique
 end

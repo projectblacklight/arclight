@@ -11,6 +11,7 @@ require 'arclight/normalized_title'
 require 'active_model/conversion' ## Needed for Arclight::Repository
 require 'active_support/core_ext/array/wrap'
 require 'arclight/digital_object'
+require 'arclight/name_with_role'
 require 'arclight/year_range'
 require 'arclight/missing_id_strategy'
 require 'arclight/traject/nokogiri_namespaceless_reader'
@@ -195,6 +196,9 @@ to_field 'indexes_html_tesm', extract_xpath('./index', to_text: false)
 to_field 'indexes_tesim', extract_xpath('./index')
 
 to_field 'creator_ssim', extract_xpath('./did/origination')
+to_field 'creators_with_roles_ssm', extract_xpath('./did/origination', to_text: false) do |_record, accumulator|
+  accumulator.map! { |node| Arclight::NameWithRole.from_origination(node).to_json }
+end
 to_field 'creator_sort' do |record, accumulator|
   accumulator << record.xpath('./did/origination').map(&:text).join(', ')
 end
@@ -259,6 +263,13 @@ NAME_ELEMENTS.map do |selector|
   to_field 'names_ssim', extract_xpath("./controlaccess/#{selector}"), unique
   to_field 'names_ssim', extract_xpath(".//#{selector}"), unique
   to_field "#{selector}_ssim", extract_xpath(".//#{selector}")
+end
+
+# A name can appear more than once in a component (e.g. in both <origination> and <controlaccess>),
+# so keep only one of each name and role pair
+to_field 'names_with_roles_ssm' do |record, accumulator|
+  nodes = NAME_ELEMENTS.flat_map { |selector| record.xpath(".//#{selector}") }
+  accumulator.concat nodes.map { |node| Arclight::NameWithRole.from_node(node) }.uniq.map(&:to_json)
 end
 
 to_field 'geogname_ssim', extract_xpath('./controlaccess/geogname')

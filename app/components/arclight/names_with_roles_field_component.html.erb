@@ -1,0 +1,8 @@
+<%= render(@layout.new(field: @field)) do |component| %>
+  <% component.with_label do %>
+    <%= label %>
+  <% end %>
+  <% component.with_value(index: 0) do %>
+    <%= rendered_names %>
+  <% end %>
+<% end %>

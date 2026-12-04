@@ -99,6 +99,9 @@ ignore_missing:
 ## Consider these keys used:
 ignore_unused:
   - '{blacklight}.*'
+  # MARC relator labels are looked up dynamically by Arclight::NameWithRole#role_label
+  # Source: https://www.loc.gov/marc/relators/relacode.html (discontinued codes omitted)
+  - 'arclight.marc_relators.*'
 # - 'activerecord.attributes.*'
 # - '{devise,kaminari,will_paginate}.*'
 # - 'simple_form.{yes,no}'
