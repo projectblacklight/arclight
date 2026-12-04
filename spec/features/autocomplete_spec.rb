@@ -10,7 +10,7 @@ RSpec.describe 'Autocomplete', :js do
       expect(page).to have_text 'amendments to articles'
       send_keys(:arrow_down)
       send_keys(:tab)
-      expect(page).to have_field('search for', with: 'amendments to articles of incorporation and revised constitution and              by-laws, 1960')
+      expect(page).to have_field('search for', with: 'amendments to articles of incorporation and revised constitution and by-laws, 1960')
     end
   end
 end
