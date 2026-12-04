@@ -36,19 +36,5 @@ module Arclight
         super
       end
     end
-
-    def field_config(field)
-      return super unless field_group
-
-      fields.fetch(field) do
-        if defined?(Blacklight::Configuration::NullDisplayField)
-          # For Blacklight 8:
-          Blacklight::Configuration::NullDisplayField.new(field)
-        else
-          # Blacklight 7
-          Blacklight::Configuration::NullField.new(field)
-        end
-      end
-    end
   end
 end
