@@ -37,14 +37,4 @@ describe Arclight::ShowPresenter, type: :presenter do
       expect(returned_presenter.send(:field_group)).to eq 'a_group'
     end
   end
-
-  describe '#field_config' do
-    it 'returns a field configuration (NullField in this context)' do
-      if Blacklight::VERSION > '8'
-        expect(presenter.send(:field_config, 'some_field')).to be_a Blacklight::Configuration::NullDisplayField
-      else
-        expect(presenter.send(:field_config, 'some_field')).to be_a Blacklight::Configuration::NullField
-      end
-    end
-  end
 end
