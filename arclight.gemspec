@@ -30,6 +30,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'rails', '>= 8.1', '< 9'
   spec.add_dependency 'traject', '~> 3.0'
   spec.add_dependency 'traject_plus', '~> 2.0'
+  spec.add_dependency 'zeitwerk', '~> 2.6'
 
   spec.add_development_dependency 'axe-core-rspec'
   spec.add_development_dependency 'bundler'

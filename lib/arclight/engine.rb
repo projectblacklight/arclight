@@ -3,12 +3,6 @@
 require 'blacklight'
 require 'traject'
 require 'active_model'
-require 'arclight/exceptions'
-require 'arclight/normalized_date'
-require 'arclight/normalized_id'
-require 'arclight/normalized_title'
-require 'arclight/digital_object'
-require 'arclight/name_with_role'
 require 'gretel'
 
 module Arclight
