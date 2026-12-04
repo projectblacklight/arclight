@@ -5,6 +5,7 @@ require 'traject'
 require 'traject/nokogiri_reader'
 require 'traject_plus'
 require 'traject_plus/macros'
+require 'arclight/container_label'
 require 'arclight/level_label'
 require 'arclight/normalized_id'
 require 'arclight/normalized_date'
@@ -261,6 +262,11 @@ NAME_ELEMENTS.map do |selector|
 end
 
 to_field 'language_ssim', extract_xpath('/ead/archdesc/did/langmaterial')
+to_field 'containers_ssim' do |record, accumulator|
+  record.xpath('/ead/archdesc/did/container').each do |node|
+    accumulator << Arclight::ContainerLabel.new(node).to_s
+  end
+end
 
 to_field 'descrules_ssm', extract_xpath('/ead/eadheader/profiledesc/descrules')
 

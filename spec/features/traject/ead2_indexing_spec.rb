@@ -138,6 +138,22 @@ RSpec.describe 'EAD 2 traject indexing' do
       end
     end
 
+    describe 'containers' do
+      it 'is not indexed when the collection has no containers' do
+        expect(result['containers_ssim']).to be_nil
+      end
+
+      context 'with containers at the collection level' do
+        let(:fixture_path) do
+          Arclight::Engine.root.join('spec', 'fixtures', 'ead', 'sul-spec', 'unprocessed-collection.xml')
+        end
+
+        it 'indexes them' do
+          expect(result['containers_ssim']).to eq ['box 1', 'box 2']
+        end
+      end
+    end
+
     it 'has_online_content' do
       expect(result['has_online_content_ssim']).to eq [true]
     end
