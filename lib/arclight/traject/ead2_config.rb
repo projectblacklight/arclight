@@ -17,7 +17,7 @@ require 'arclight/digital_object'
 require 'arclight/name_with_role'
 require 'arclight/year_range'
 require 'arclight/repository'
-require 'arclight/traject/nokogiri_namespaceless_reader'
+require 'arclight/traject/ead_reader'
 
 # rubocop:disable-next Style/MixinUsage
 extend TrajectPlus::Macros
@@ -60,7 +60,8 @@ settings do
   provide 'id_normalizer', 'Arclight::NormalizedId'
   provide 'date_normalizer', 'Arclight::NormalizedDate'
   provide 'title_normalizer', 'Arclight::NormalizedTitle'
-  provide 'reader_class_name', 'Arclight::Traject::NokogiriNamespacelessReader'
+  provide 'whitespace_normalizer', 'Arclight::NormalizedWhitespace'
+  provide 'reader_class_name', 'Arclight::Traject::EadReader'
   provide 'solr_writer.commit_on_close', 'true'
   provide 'repository', ENV.fetch('REPOSITORY_ID', nil)
   provide 'logger', Logger.new($stderr)

@@ -14,7 +14,7 @@ require 'arclight/digital_object'
 require 'arclight/name_with_role'
 require 'arclight/year_range'
 require 'arclight/missing_id_strategy'
-require 'arclight/traject/nokogiri_namespaceless_reader'
+require 'arclight/traject/ead_reader'
 
 # rubocop:disable-next Style/MixinUsage
 extend TrajectPlus::Macros
@@ -27,7 +27,8 @@ settings do
   provide 'component_traject_config', __FILE__
   provide 'date_normalizer', 'Arclight::NormalizedDate'
   provide 'title_normalizer', 'Arclight::NormalizedTitle'
-  provide 'reader_class_name', 'Arclight::Traject::NokogiriNamespacelessReader'
+  provide 'whitespace_normalizer', 'Arclight::NormalizedWhitespace'
+  provide 'reader_class_name', 'Arclight::Traject::EadReader'
   provide 'logger', Logger.new($stderr)
   provide 'component_identifier_format', '%<root_id>s_%<ref_id>s'
 end
