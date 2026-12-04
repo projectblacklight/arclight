@@ -21,7 +21,7 @@ module Arclight
 
       params = search_state.params
       solr_parameters[:fq] ||= []
-      solr_parameters[:fq] << "_nest_parent_:#{params[:id]}"
+      solr_parameters[:fq] << "{!term f=_nest_parent_}#{params[:id]}"
       solr_parameters[:rows] = params[:per_page]&.to_i || params[:limit]&.to_i || 999_999_999
       solr_parameters[:start] = params[:offset] if params[:offset]
       solr_parameters[:sort] = 'sort_isi asc'

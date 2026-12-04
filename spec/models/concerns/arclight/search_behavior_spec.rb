@@ -24,6 +24,15 @@ describe Arclight::SearchBehavior do
         allow(context).to receive(:action_name).and_return('hierarchy')
       end
 
+      context 'with a parent id containing a space' do
+        let(:user_params) { { id: 'abc 123_def' } }
+
+        it 'filters to the children of the parent with the term query parser' do
+          search_builder_instance.add_hierarchy_behavior(solr_params)
+          expect(solr_params[:fq]).to eq ['{!term f=_nest_parent_}abc 123_def']
+        end
+      end
+
       it 'restricts fl to stored fields to avoid the per-component collection subquery' do
         search_builder_instance.add_hierarchy_behavior(solr_params)
         expect(solr_params[:fl]).to eq('*')
