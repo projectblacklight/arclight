@@ -597,6 +597,15 @@
               type="box">1</container>
             <container id="aspace_561ca5e6c10100629c3c1889fccbbade"
               parent="aspace_0b80509251d5cbcf6e5b4a10cdbae607" type="folder">7</container>
+            <daogrp xlink:title="Constitution with the Oath of Hippocrates" xlink:type="extended">
+              <daodesc>
+                <p>Constitution with the Oath of Hippocrates</p>
+              </daodesc>
+              <daoloc xlink:href="https://example.com/constitution" xlink:role="image-service"
+                xlink:type="locator"/>
+              <daoloc xlink:href="https://example.com/constitution/thumbnail.jpg"
+                xlink:role="thumbnail" xlink:type="locator"/>
+            </daogrp>
           </did>
         </c>
         <c id="aspace_69f38ca641523c3c2426d11b2ac839af" level="otherlevel">

@@ -188,7 +188,7 @@ to_field 'access_subjects_ssm' do |_record, accumulator, context|
   accumulator.concat Array.wrap(context.output_hash['access_subjects_ssim'])
 end
 
-to_field 'has_online_content_ssim', extract_xpath('.//dao') do |_record, accumulator|
+to_field 'has_online_content_ssim', extract_xpath('.//dao|.//daogrp') do |_record, accumulator|
   accumulator.replace([accumulator.any?])
 end
 
@@ -303,7 +303,7 @@ end
 
 # count all digital objects from the top-level
 to_field 'online_item_count_is', first_only do |record, accumulator|
-  accumulator << record.xpath('//dao').count
+  accumulator << record.xpath('//dao|//daogrp').count
 end
 
 to_field 'component_level_isim' do |_record, accumulator, _context|

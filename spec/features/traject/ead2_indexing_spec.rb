@@ -811,6 +811,18 @@ RSpec.describe 'EAD 2 traject indexing' do
           ]
         )
       end
+
+      it 'counts each <daogrp> as one online item' do
+        expect(result['online_item_count_is']).to eq [9]
+      end
+    end
+
+    context 'when a <c0x> component only has a <daogrp>' do
+      let(:component) { all_components.find { |c| c['id'] == ['aoa271_aspace_ee4d4a9531f5d98d3525fdd79ef8b425'] } }
+
+      it 'has online content' do
+        expect(component['has_online_content_ssim']).to eq [true]
+      end
     end
   end
 

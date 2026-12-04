@@ -203,7 +203,7 @@ end
 to_field 'creator_sort' do |record, accumulator|
   accumulator << record.xpath('./did/origination').map(&:text).join(', ')
 end
-to_field 'has_online_content_ssim', extract_xpath('.//dao') do |_record, accumulator|
+to_field 'has_online_content_ssim', extract_xpath('.//dao|.//daogrp') do |_record, accumulator|
   accumulator.replace([accumulator.any?])
 end
 to_field 'child_component_count_isi' do |record, accumulator|
