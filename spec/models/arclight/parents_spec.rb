@@ -62,10 +62,12 @@ RSpec.describe Arclight::Parents do
         expect(good_instance.as_parents).to all(be_an(Arclight::Parent))
       end
 
-      it 'the containing parents have the correct data' do
-        expect(good_instance.as_parents.first.id).to eq 'abc123'
-        expect(good_instance.as_parents.first.label).to eq 'ABC123'
-        expect(good_instance.as_parents.first.eadid).to eq 'abc123'
+      it 'pairs ancestor metadata in order from the top-level document to the immediate parent' do
+        expect(good_instance.as_parents).to match [
+          have_attributes(id: 'abc123', label: 'ABC123', eadid: 'abc123'),
+          have_attributes(id: 'abc123_def', label: 'DEF', eadid: 'abc123'),
+          have_attributes(id: 'abc123_ghi', label: 'GHI', eadid: 'abc123')
+        ]
       end
 
       it 'marks only the first ancestor as the collection' do

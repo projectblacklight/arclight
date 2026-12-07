@@ -5,6 +5,57 @@ require 'spec_helper'
 RSpec.describe Arclight::SolrDocument do
   let(:document) { SolrDocument.new(id: '123') }
 
+  describe '#parents' do
+    context 'with multiple ancestors' do
+      let(:document) do
+        SolrDocument.new(
+          id: 'abc123_item', ead_ssi: 'abc123',
+          parent_ids_ssim: %w[abc123 abc123_series abc123_subseries],
+          parent_unittitles_ssm: ['Finding aid', 'Series', 'Subseries'],
+          parent_levels_ssm: %w[collection series subseries]
+        )
+      end
+
+      it 'returns all ancestors from the top-level document to the immediate parent, excluding self' do
+        expect(document.parents.map(&:id)).to eq %w[abc123 abc123_series abc123_subseries]
+      end
+    end
+
+    context 'with a direct child of the top-level document' do
+      let(:document) do
+        SolrDocument.new(
+          id: 'abc123_series', ead_ssi: 'abc123', parent_ids_ssim: ['abc123'],
+          parent_unittitles_ssm: ['Finding aid'], parent_levels_ssm: ['collection']
+        )
+      end
+
+      it 'returns only the top-level document' do
+        expect(document.parents.map(&:id)).to eq ['abc123']
+      end
+    end
+
+    context 'with a top-level document' do
+      let(:document) { SolrDocument.new(id: 'abc123', ead_ssi: 'abc123', _root_: 'abc123') }
+
+      it 'returns no ancestors' do
+        expect(document.parents).to eq []
+      end
+    end
+  end
+
+  describe '#ancestors' do
+    let(:document) do
+      SolrDocument.new(
+        id: 'abc123_series', ead_ssi: 'abc123', parent_ids_ssim: ['abc123'],
+        parent_unittitles_ssm: ['Finding aid'], parent_levels_ssm: ['collection']
+      )
+    end
+
+    it 'returns the same cached array as parents' do
+      expect(document.ancestors).to be document.parents
+    end
+  end
+
   describe '#parent_ids' do
     let(:document) { SolrDocument.new(parent_ids_ssim: %w[abc123 abc123_c01]) }
 

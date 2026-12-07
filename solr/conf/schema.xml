@@ -303,6 +303,7 @@
    <field name="identifier_search" type="string_punct_stop" indexed="true" stored="false" multiValued="true"/>
 
    <field name="_root_" type="string" indexed="true" stored="true" docValues="false" />
+   <!-- Immediate structural parent's ID, unlike the full ancestry in parent_ids_ssim. -->
    <field name="_nest_parent_" type="string" indexed="true" stored="true"/>
    <field name="_nest_path_" type="_nest_path_" indexed="true" stored="true"/>
 

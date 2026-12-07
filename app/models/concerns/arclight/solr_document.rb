@@ -9,6 +9,9 @@ module Arclight
     included do
       attribute :root, :string, '_root_'
       attribute :nest_path, :string, '_nest_path_'
+      # Corresponding ancestor IDs and titles, ordered from the finding aid's
+      # top-level document to the immediate parent, excluding this document.
+      # These arrays are empty for the top-level document. See #parents / #ancestors.
       attribute :parent_ids, :array, 'parent_ids_ssim'
       attribute :parent_labels, :array, 'parent_unittitles_ssm'
       attribute :unitid, :string, 'unitid_ssm'
@@ -18,9 +21,9 @@ module Arclight
       attribute :creator, :string, 'creator_ssm'
       attribute :level, :string, 'level_ssm'
       attribute :terms, :string, 'userestrict_html_tesm'
-      # Restrictions for component sidebar
+      # Restrictions from the closest ancestor that has them, excluding self.
       attribute :parent_restrictions, :string, 'parent_access_restrict_tesm'
-      # Terms for component sidebar
+      # Terms from self or the closest ancestor that has them.
       attribute :parent_terms, :string, 'parent_access_terms_tesm'
       attribute :reference, :string, 'ref_ssm'
       attribute :normalized_title, :string, 'normalized_title_ssm'
@@ -40,9 +43,19 @@ module Arclight
       end
     end
 
+    # All ancestors, ordered from the finding aid's top-level document to this
+    # document's immediate parent. Excludes this document; the top-level document
+    # has no ancestors. Entries contain indexed metadata, not full SolrDocuments.
+    # When present, #first is the top-level ancestor and #last is the immediate parent.
+    # Unlike this chain, Solr's _nest_parent_ identifies only the immediate parent.
+    #
+    # @return [Array<Arclight::Parent>] ancestor metadata, or [] for the top-level document
     def parents
       @parents ||= Arclight::Parents.from_solr_document(self).as_parents
     end
+
+    # @see #parents
+    alias ancestors parents
 
     # Get this document's EAD ID, or fall back to the collection (especially
     # for components that may not have their own.

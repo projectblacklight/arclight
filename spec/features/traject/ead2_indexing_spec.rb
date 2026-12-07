@@ -515,19 +515,20 @@ RSpec.describe 'EAD 2 traject indexing' do
         end
       end
 
-      describe 'parents & titles' do
+      describe 'ancestor metadata' do
         let(:component_with_many_parents) { all_components.find { |c| c['ref_ssi'] == ['aspace_f934f1add34289f28bd0feb478e68275'] } }
 
-        it 'parent_unittitles should be displayable and searchable' do
-          component = all_components.find { |c| c['id'] == ['aoa271_aspace_563a320bb37d24a9e1e6f7bf95b52671'] }
+        it 'indexes displayable and searchable titles in the same order as ancestor IDs' do
           %w[parent_unittitles_ssm parent_unittitles_tesim].each do |field|
-            expect(component[field]).to contain_exactly(
-              'Alpha Omega Alpha Archives, 1894-1992'
-            )
+            expect(component_with_many_parents[field]).to eq [
+              'Alpha Omega Alpha Archives, 1894-1992',
+              'Series I: Administrative Records, 1902-1976, bulk 1975-1976',
+              'Reports'
+            ]
           end
         end
 
-        it 'parents are correctly ordered' do
+        it 'indexes all ancestor IDs from the top-level document to the immediate parent, excluding self' do
           expect(component_with_many_parents['parent_ids_ssim']).to eq %w[
             aoa271
             aoa271_aspace_563a320bb37d24a9e1e6f7bf95b52671

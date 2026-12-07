@@ -22,7 +22,7 @@ extend TrajectPlus::Macros
 
 settings do
   # provide 'root' # the root EAD collection indexing context
-  # provide 'parent' # the immediate parent component (or collection) indexing context
+  # provide 'parent' # the immediate parent's indexing context (top-level document or component), not the full ancestor chain
   # provide 'counter' # a global component counter to provide a global sort order for nested components
   # provide 'depth' # the current nesting depth of the component
   provide 'component_traject_config', __FILE__
@@ -133,6 +133,12 @@ to_field 'component_level_isim' do |_record, accumulator|
   accumulator << (settings[:depth] || 1)
 end
 
+# The following parent ID and title arrays describe all ancestors, ordered
+# from the finding aid's top-level document to the immediate parent, excluding self.
+# Copy the immediate parent's ancestor chain, then append the parent itself.
+# Corresponding positions describe the same ancestor. The top-level document has
+# no ancestor fields. Unlike these arrays, settings[:parent] is one indexing
+# context and Solr's _nest_parent_ identifies only the immediate parent.
 to_field 'parent_ids_ssim' do |_record, accumulator, _context|
   accumulator.concat(settings[:parent].output_hash['parent_ids_ssim'] || [])
   accumulator.concat settings[:parent].output_hash['id']
@@ -143,6 +149,7 @@ to_field 'parent_unittitles_ssm' do |_rec, accumulator, _context|
   accumulator.concat settings[:parent].output_hash['normalized_title_ssm'] || []
 end
 
+# Searchable copy of the ancestor titles, preserving their order.
 to_field 'parent_unittitles_tesim' do |_record, accumulator, context|
   accumulator.concat context.output_hash['parent_unittitles_ssm']
 end
