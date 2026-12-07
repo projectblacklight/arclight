@@ -14,11 +14,11 @@ module Arclight
       def each(*)
         return to_enum(:each, *) unless block_given?
 
+        normalizer = settings['whitespace_normalizer'].constantize
         super do |doc|
-          new_doc = doc.dup
-          new_doc.remove_namespaces!
-          normalizer = settings.fetch('whitespace_normalizer', 'Arclight::NormalizedWhitespace').constantize
-          yield normalizer.new(new_doc).normalize
+          doc = normalizer.new(doc).normalize
+          doc.remove_namespaces!
+          yield doc
         end
       end
     end

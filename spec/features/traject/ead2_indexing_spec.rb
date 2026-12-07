@@ -358,7 +358,7 @@ RSpec.describe 'EAD 2 traject indexing' do
         File.read(
           Arclight::Engine.root.join('spec', 'fixtures', 'ead', 'nlm', 'alphaomegaalpha.xml')
         ).to_s,
-        {}
+        indexer.settings
       ).to_a.first
     end
 

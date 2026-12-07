@@ -2,7 +2,6 @@
 
 require 'spec_helper'
 require 'arclight/normalized_whitespace'
-require 'arclight/traject/ead_reader'
 
 RSpec.describe Arclight::NormalizedWhitespace do
   describe '#normalize' do
@@ -45,6 +44,31 @@ RSpec.describe Arclight::NormalizedWhitespace do
       expect(paragraph.children.map(&:name)).to eq %w[text emph text]
       expect(paragraph.element_children.first['render']).to eq 'italic'
       expect(normalized.root.namespace.href).to eq 'urn:isbn:1-931666-22-9'
+    end
+
+    context 'with XML whitespace and surrounding spaces' do
+      let(:source_xml) { "<ead><unittitle> \t\r\nCollection \t\r\n title \t\r\n</unittitle></ead>" }
+
+      it 'collapses spaces, tabs, carriage returns, and line feeds without stripping text' do
+        expect(normalized.at_xpath('//unittitle').text).to eq ' Collection title '
+      end
+    end
+
+    context 'with Unicode whitespace' do
+      let(:text) { "Non-breaking\u00A0\u00A0space, ideographic\u3000\u3000space, paragraph\u2029\u2029separator" }
+      let(:source_xml) { "<ead><unittitle>#{text}</unittitle></ead>" }
+
+      it 'preserves Unicode whitespace without an encoding declaration' do
+        expect(normalized.at_xpath('//unittitle').text).to eq text
+      end
+
+      context 'with a UTF-8 encoding declaration' do
+        let(:source_xml) { %(<?xml version="1.0" encoding="UTF-8"?>#{super()}) }
+
+        it 'preserves Unicode whitespace' do
+          expect(normalized.at_xpath('//unittitle').text).to eq text
+        end
+      end
     end
   end
 end

@@ -234,6 +234,9 @@ RSpec.describe 'Search queries' do
         expect(page).to have_css '.index_title', text: /Dr. Root and L. Raymond Higgins/
       end
       within('.document-position-2') do
+        expect(page).to have_css '.index_title', text: /Series I: Administrative Records/
+      end
+      within('.document-position-3') do
         expect(page).to have_css '.index_title', text: /Alpha Omega Alpha Archives/
       end
     end
