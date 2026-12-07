@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ead xmlns="urn:isbn:1-931666-22-9" xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="urn:isbn:1-931666-22-9 http://www.loc.gov/ead/ead.xsd">
+  <eadheader>
+    <eadid>unprocessed01</eadid>
+    <filedesc>
+      <titlestmt>
+        <titleproper>Guide to the Unprocessed Correspondence Collection</titleproper>
+      </titlestmt>
+    </filedesc>
+  </eadheader>
+  <archdesc level="collection">
+    <did>
+      <repository>
+        <corpname>Department of Special Collections and University Archives</corpname>
+      </repository>
+      <unittitle>Unprocessed correspondence collection</unittitle>
+      <unitid>UNP 01</unitid>
+      <unitdate normal="1950/1960" type="inclusive">1950-1960</unitdate>
+      <physdesc>
+        <extent>2 linear feet</extent>
+      </physdesc>
+      <container type="box">1</container>
+      <container type="box">2</container>
+      <abstract>Correspondence that has not yet been processed and is described only at the collection level.</abstract>
+    </did>
+  </archdesc>
+</ead>
