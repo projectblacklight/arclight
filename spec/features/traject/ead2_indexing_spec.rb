@@ -483,10 +483,10 @@ RSpec.describe 'EAD 2 traject indexing' do
             all_components.find { |c| c['ref_ssi'] == ['aspace_72f14d6c32e142baa3eeafdb6e4d69be'] }
           end
 
-          it 'gets accessrestrict from collection' do
+          it 'gets every accessrestrict from collection' do
             expect(component_inheriting_accessrestrict_from_collection['accessrestrict_html_tesm']).to be_nil
             expect(component_inheriting_accessrestrict_from_collection['parent_access_restrict_tesm'])
-              .to eq ['No restrictions on access.']
+              .to eq ['No restrictions on access.', "Audiovisual materials require two weeks' advance notice."]
           end
         end
       end
@@ -507,11 +507,14 @@ RSpec.describe 'EAD 2 traject indexing' do
             .to include(a_string_matching(/Original photographs must be handled using gloves./))
         end
 
-        it 'gets userestrict from collection' do
+        it 'gets every userestrict from collection' do
           expect(component_inheriting_userestrict_from_collection['access_terms_ssm'])
             .to be_nil
           expect(component_inheriting_userestrict_from_collection['parent_access_terms_tesm'])
-            .to include(a_string_matching(/Copyright was transferred to the public domain./))
+            .to equal_array_ignoring_whitespace [
+              'Copyright was transferred to the public domain. Contact the Reference Staff for details regarding rights.',
+              'Permission to publish must be obtained from the Reference Staff.'
+            ]
         end
       end
 
