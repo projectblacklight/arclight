@@ -22,7 +22,7 @@ RSpec.describe 'EAD 2 traject indexing' do
     File.read(fixture_path)
   end
   let(:nokogiri_reader) do
-    Arclight::Traject::NokogiriNamespacelessReader.new(fixture_file.to_s, indexer.settings)
+    Arclight::Traject::EadReader.new(fixture_file.to_s, indexer.settings)
   end
   let(:records) do
     nokogiri_reader.to_a
@@ -354,11 +354,11 @@ RSpec.describe 'EAD 2 traject indexing' do
 
   describe 'alphaomegaalpha list' do
     let(:record) do
-      Arclight::Traject::NokogiriNamespacelessReader.new(
+      Arclight::Traject::EadReader.new(
         File.read(
           Arclight::Engine.root.join('spec', 'fixtures', 'ead', 'nlm', 'alphaomegaalpha.xml')
         ).to_s,
-        {}
+        indexer.settings
       ).to_a.first
     end
 
@@ -784,7 +784,7 @@ RSpec.describe 'EAD 2 traject indexing' do
       doc.to_xml
     end
     let(:nokogiri_reader) do
-      Arclight::Traject::NokogiriNamespacelessReader.new(fixture_without_namespaces, indexer.settings)
+      Arclight::Traject::EadReader.new(fixture_without_namespaces, indexer.settings)
     end
 
     it 'builds the document' do
