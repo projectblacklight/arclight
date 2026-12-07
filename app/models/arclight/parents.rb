@@ -2,16 +2,15 @@
 
 module Arclight
   ##
-  # The ancestors of a document, built from the parent ids, labels and levels
-  # indexed with it, from the collection down to the immediate parent
+  # A document's ancestors within its finding aid, starting with the finding
+  # aid's top-level document
   class Parents
-    attr_reader :ids, :labels, :levels
+    attr_reader :ids, :labels
 
-    def initialize(ids:, labels:, eadid:, levels:)
+    def initialize(ids:, labels:, eadid:)
       @ids = ids
       @labels = labels
       @eadid = eadid
-      @levels = levels
     end
 
     def eadid
@@ -21,17 +20,15 @@ module Arclight
     ##
     # @return [Array[Arclight::Parent]]
     def as_parents
-      ids.map.with_index { |id, idx| Arclight::Parent.new(id: id, label: labels[idx], eadid: eadid, level: levels[idx]) }
+      ids.map.with_index do |id, idx|
+        Arclight::Parent.new(id: id, label: labels[idx], eadid: eadid, root: idx.zero?)
+      end
     end
 
     ##
     # @param [SolrDocument] document
     def self.from_solr_document(document)
-      ids = document.parent_ids
-      labels = document.parent_labels
-      eadid = document.eadid
-      levels = document.parent_levels
-      new(ids: ids, labels: labels, eadid: eadid, levels: levels)
+      new(ids: document.parent_ids, labels: document.parent_labels, eadid: document.eadid)
     end
   end
 end
