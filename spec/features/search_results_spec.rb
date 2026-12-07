@@ -35,6 +35,15 @@ RSpec.describe 'Search results' do
       end
     end
 
+    it 'toggles a truncated abstract', :js do
+      visit search_catalog_path q: '', search_field: 'keyword', group: 'false'
+
+      within('.document[data-document-id="ehllhemingwayernest-sample"] .al-document-abstract-or-scope') do
+        click_on 'view more'
+        expect(page).to have_css 'button[aria-expanded="true"]', text: 'view less'
+      end
+    end
+
     it 'renders the online content label when there is online content' do
       visit search_catalog_path f: { level: ['Collection'] }, search_field: 'keyword'
 
