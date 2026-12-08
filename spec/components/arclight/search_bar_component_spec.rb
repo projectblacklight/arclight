@@ -54,4 +54,12 @@ RSpec.describe Arclight::SearchBarComponent, type: :component do
       end
     end
   end
+
+  describe 'advanced search link' do
+    let(:component) { described_class.new(url: '/', params: params, advanced_search_url: '/some-path') }
+
+    it 'links to the advanced search form regardless of the URL Blacklight passes' do
+      expect(rendered).to have_link 'Advanced search', href: '/catalog/advanced'
+    end
+  end
 end

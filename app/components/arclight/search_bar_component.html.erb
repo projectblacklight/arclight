@@ -1,5 +1,7 @@
+<%# Blacklight's search_action_url does not preserve the action outside the catalog. %>
 <%= render(Blacklight::SearchBarComponent.new(
       **@kwargs,
+      advanced_search_url: advanced_search_catalog_path,
       params: params_without_collection,
                             q: @q,
                             search_field: @search_field)) do |c| %>
