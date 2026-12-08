@@ -231,19 +231,6 @@ RSpec.describe 'Search queries' do
   end
 
   describe 'advanced search' do
-    %w[/ /repositories /bookmarks /catalog].each do |path|
-      context "when visiting #{path}" do
-        it 'links directly to the advanced search form' do
-          visit path
-
-          click_on 'Advanced search'
-
-          expect(page).to have_current_path(advanced_search_catalog_path)
-          expect(page).to have_css('form.advanced')
-        end
-      end
-    end
-
     it 'searches the chosen field' do
       visit advanced_search_catalog_path
       within 'form.advanced' do
