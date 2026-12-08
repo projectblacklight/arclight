@@ -5,6 +5,22 @@ require 'spec_helper'
 RSpec.describe Arclight::SolrDocument do
   let(:document) { SolrDocument.new(id: '123') }
 
+  describe '#parents' do
+    let(:ancestor_metadata) { [instance_double(Arclight::Parent)] }
+    let(:builder) do
+      instance_double(Arclight::Parents, as_parents: ancestor_metadata)
+    end
+
+    before do
+      allow(Arclight::Parents).to receive(:from_solr_document).with(document).and_return(builder)
+    end
+
+    it 'returns the ancestor metadata supplied by Arclight::Parents' do
+      expect(document.parents).to be ancestor_metadata
+      expect(Arclight::Parents).to have_received(:from_solr_document).with(document)
+    end
+  end
+
   describe '#parent_ids' do
     let(:document) { SolrDocument.new(parent_ids_ssim: %w[abc123 abc123_c01]) }
 

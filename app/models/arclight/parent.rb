@@ -2,7 +2,9 @@
 
 module Arclight
   ##
-  # One ancestor of a document within its finding aid
+  # Indexed metadata for one ancestor of a document, as shown in breadcrumbs.
+  # May represent the finding aid's top-level document or an intervening component;
+  # it is not necessarily the immediate parent, nor is it a full SolrDocument.
   class Parent
     attr_reader :id, :label, :eadid
 
