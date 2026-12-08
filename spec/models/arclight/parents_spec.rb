@@ -75,6 +75,18 @@ RSpec.describe Arclight::Parents do
       end
     end
 
+    context 'with a single ancestor' do
+      let(:instance) do
+        described_class.new(ids: ['abc123'], labels: ['ABC123'], eadid: 'abc123')
+      end
+
+      it 'returns only that ancestor with its metadata' do
+        expect(instance.as_parents).to match [
+          have_attributes(id: 'abc123', label: 'ABC123', eadid: 'abc123')
+        ]
+      end
+    end
+
     context 'with no data' do
       it 'returns an empty array' do
         expect(described_class.new(ids: [], labels: [], eadid: '').as_parents).to eq []

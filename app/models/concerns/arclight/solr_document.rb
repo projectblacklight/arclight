@@ -9,9 +9,9 @@ module Arclight
     included do
       attribute :root, :string, '_root_'
       attribute :nest_path, :string, '_nest_path_'
-      # Corresponding ancestor IDs and titles, ordered from the finding aid's
+      # Parallel arrays of ancestor IDs and titles, ordered from the finding aid's
       # top-level document to the immediate parent, excluding this document.
-      # These arrays are empty for the top-level document. See #parents / #ancestors.
+      # These arrays are empty for the top-level document. See #parents.
       attribute :parent_ids, :array, 'parent_ids_ssim'
       attribute :parent_labels, :array, 'parent_unittitles_ssm'
       attribute :unitid, :string, 'unitid_ssm'
@@ -53,9 +53,6 @@ module Arclight
     def parents
       @parents ||= Arclight::Parents.from_solr_document(self).as_parents
     end
-
-    # @see #parents
-    alias ancestors parents
 
     # Get this document's EAD ID, or fall back to the collection (especially
     # for components that may not have their own.
