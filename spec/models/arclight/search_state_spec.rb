@@ -42,6 +42,24 @@ RSpec.describe Arclight::SearchState do
       it { is_expected.not_to be_grouped }
     end
 
+    context 'when the search is limited to collection-level records' do
+      let(:params) { { f: { level: ['Collection'] } } }
+
+      it { is_expected.not_to be_grouped }
+
+      context 'when the user chose grouped results' do
+        let(:params) { super().merge(group: 'true') }
+
+        it { is_expected.to be_grouped }
+      end
+    end
+
+    context 'when the search is limited to file-level records' do
+      let(:params) { { f: { level: ['File'] } } }
+
+      it { is_expected.to be_grouped }
+    end
+
     context 'when grouping by default is turned off' do
       around do |example|
         original = Arclight::Engine.config.default_grouped_results
