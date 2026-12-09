@@ -223,14 +223,14 @@ to_field 'sort_isi' do |_record, accumulator, _context|
   accumulator.replace([settings[:counter].increment])
 end
 
-# Get the <accessrestrict> from the closest ancestor that has one (includes top-level)
+# Get all <accessrestrict> notes from the nearest ancestor with any, including the collection.
 to_field 'parent_access_restrict_tesm' do |record, accumulator|
   accumulator.concat Array
     .wrap(record.xpath('(./ancestor::*[accessrestrict])[last()]/accessrestrict/*[local-name()!="head"]')
     .map(&:text))
 end
 
-# Get the <userestrict> from self OR the closest ancestor that has one (includes top-level)
+# Get all <userestrict> notes from this component or the nearest ancestor with any, including the collection.
 to_field 'parent_access_terms_tesm' do |record, accumulator|
   accumulator.concat Array
     .wrap(record.xpath('(./ancestor-or-self::*[userestrict])[last()]/userestrict/*[local-name()!="head"]')
