@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'logger'
+require 'erb'
 require 'traject'
 require 'traject/nokogiri_reader'
 require 'traject_plus'
@@ -101,6 +102,9 @@ end
 
 to_field 'title_filing_ssi', extract_xpath('./did/unittitle'), first_only
 to_field 'title_ssm', extract_xpath('./did/unittitle')
+to_field 'title_html_ssm', extract_xpath('./did/unittitle', to_text: false) do |_record, accumulator|
+  accumulator.map!(&:to_html)
+end
 to_field 'title_tesim', extract_xpath('./did/unittitle')
 
 to_field 'unitdate_bulk_ssim', extract_xpath('./did/unitdate[@type="bulk"]')
@@ -118,6 +122,13 @@ end
 to_field 'normalized_title_ssm' do |_record, accumulator, context|
   title = context.output_hash['title_ssm']&.first
   date = context.output_hash['normalized_date_ssm']&.first
+  accumulator << settings['title_normalizer'].constantize.new(title, date).to_s
+end
+
+to_field 'normalized_title_html_ssm' do |_record, accumulator, context|
+  title = context.output_hash['title_html_ssm']&.first
+  date = context.output_hash['normalized_date_ssm']&.first
+  date = ERB::Util.html_escape(date)
   accumulator << settings['title_normalizer'].constantize.new(title, date).to_s
 end
 
@@ -139,6 +150,12 @@ end
 to_field 'parent_unittitles_ssm' do |_rec, accumulator, _context|
   accumulator.concat(settings[:parent].output_hash['parent_unittitles_ssm'] || [])
   accumulator.concat settings[:parent].output_hash['normalized_title_ssm'] || []
+end
+
+# Formatted copy of the ancestor titles, preserving their order.
+to_field 'parent_unittitles_html_ssm' do |_record, accumulator, _context|
+  accumulator.concat(settings[:parent].output_hash['parent_unittitles_html_ssm'] || [])
+  accumulator.concat settings[:parent].output_hash['normalized_title_html_ssm'] || []
 end
 
 # Searchable copy of the ancestor titles, preserving their order.

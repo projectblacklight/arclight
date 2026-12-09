@@ -59,6 +59,17 @@ RSpec.describe Arclight::BreadcrumbComponent, type: :component do
     end
   end
 
+  context 'with formatted parent titles' do
+    let(:document) do
+      SolrDocument.new(super().to_h.merge('parent_unittitles_html_ssm' => ['<emph render="italic">ABC123</emph>', '<title render="bold">DEF</title>', 'GHI']))
+    end
+
+    it 'renders formatting in breadcrumb links' do
+      expect(rendered).to have_css 'li a em', text: 'ABC123'
+      expect(rendered).to have_css 'li a strong', text: 'DEF'
+    end
+  end
+
   it 'renders breadcrumb links' do
     expect(rendered).to have_css 'li', text: 'my repository'
     expect(rendered).to have_link 'DEF', href: '/catalog/abc123_def'

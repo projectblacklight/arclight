@@ -48,6 +48,14 @@ RSpec.describe Arclight::NormalizedTitle do
       end
     end
 
+    context 'with title text separated by commas and spaces' do
+      let(:title) { 'Geometries: The Song and Dance in Example Magazine , Bolded Media Files , American University' }
+
+      it 'removes spaces before commas' do
+        expect(normalized_title).to eq 'Geometries: The Song and Dance in Example Magazine, Bolded Media Files, American University, 1990-2000'
+      end
+    end
+
     context 'with a blank title' do
       let(:title) { '  ' }
 
@@ -61,6 +69,31 @@ RSpec.describe Arclight::NormalizedTitle do
 
       it 'uses only the date' do
         expect(normalized_title).to eq date
+      end
+    end
+  end
+
+  context 'with literal angle brackets and ampersands' do
+    let(:title) { '2 < 3 & 4 > 1,' }
+
+    it 'preserves plain text characters' do
+      expect(normalized_title).to eq '2 < 3 & 4 > 1, 1990-2000'
+    end
+  end
+
+  context 'with XML formatting' do
+    let(:title) { '<unittitle>Ambassadorship--<emph render="italic">Correspondence,</emph> </unittitle>' }
+    let(:date) { '1999-2013' }
+
+    it 'removes the trailing comma inside formatting without removing the tags' do
+      expect(normalized_title).to eq '<unittitle>Ambassadorship--<emph render="italic">Correspondence</emph> </unittitle>, 1999-2013'
+    end
+
+    context 'with punctuation outside the formatting' do
+      let(:title) { '<unittitle><title render="italic">My Title, Certainly</title>,</unittitle>' }
+
+      it 'removes only the final comma' do
+        expect(normalized_title).to eq '<unittitle><title render="italic">My Title, Certainly</title></unittitle>, 1999-2013'
       end
     end
   end

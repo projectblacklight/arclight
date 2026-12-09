@@ -10,8 +10,8 @@ RSpec.describe Arclight::Requests::GoogleForm do
                     request_config_for_type: { request_url: 'https://docs.google.com/abc123',
                                                request_mappings: 'collection_name=abc&eadid=123' }.with_indifferent_access
   end
-  let(:document) { instance_double SolrDocument, repository_config: config }
-  let(:presenter) { instance_double Arclight::ShowPresenter, heading: 'Indiana Jones and the Last Crusade' }
+  let(:document) { instance_double SolrDocument, repository_config: config, plain_normalized_title: 'Indiana Jones and the Last Crusade' }
+  let(:presenter) { instance_double Arclight::ShowPresenter, heading: 'Indiana Jones and the <em>Last Crusade</em>' }
 
   describe 'API' do
     it 'responds to needed methods for mapping' do
@@ -40,7 +40,7 @@ RSpec.describe Arclight::Requests::GoogleForm do
   end
 
   describe '#title' do
-    it 'gets the heading from the presenter' do
+    it 'uses the plain document title' do
       expect(valid_object.title).to eq 'Indiana Jones and the Last Crusade'
     end
   end
