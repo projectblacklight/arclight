@@ -2,48 +2,29 @@
 
 module Arclight
   ##
-  # A utility class to normalize dates, typically by joining inclusive and bulk dates
-  # e.g., "1990-2000, bulk 1990-1999"
+  # A utility class to normalize dates by joining every `unitdate` exactly as entered,
+  # in document order, labeling bulk dates. e.g., "1990-2000, bulk 1990-1999"
   # @see http://www2.archivists.org/standards/DACS/part_I/chapter_2/4_date
   class NormalizedDate
-    # @param [String | Array<String>] `inclusive` from the `unitdate`
-    # @param [Array<String>] `bulk` from the `unitdate`
-    # @param [Array<String>] `other` from the `unitdate` when type is not specified
-    def initialize(inclusive, bulk = [], other = [])
-      @inclusive = (inclusive || []).map do |inclusive_text|
-        if inclusive_text.is_a? Array # of YYYY-YYYY for ranges
-          # NOTE: This code is not routable AFAICT in actual indexing.
-          # We pass arrays of strings (or xml nodes) here, and never a multidimensional array
-          year_range(inclusive_text)
-        elsif inclusive_text.present?
-          inclusive_text.strip
-        end
-      end&.join(', ')
-
-      @bulk = Array.wrap(bulk).compact.map(&:strip).join(', ')
-      @other = Array.wrap(other).compact.map(&:strip).join(', ')
+    # @param [Enumerable<Nokogiri::XML::Element>] unitdates the `unitdate` elements, in document order
+    def initialize(unitdates)
+      @unitdates = unitdates
     end
 
-    # @return [String] the normalized title/date
+    # @return [String] the normalized date
     def to_s
-      normalize
+      unitdates.filter_map { |unitdate| label(unitdate) }.join(', ').presence
     end
 
     private
 
-    attr_reader :inclusive, :bulk, :other
+    attr_reader :unitdates
 
-    def year_range(date_array)
-      YearRange.new(date_array.include?('/') ? date_array : date_array.map { |v| v.tr('-', '/') }).to_s
-    end
+    def label(unitdate)
+      text = unitdate.text.strip
+      return if text.empty?
 
-    # @see http://www2.archivists.org/standards/DACS/part_I/chapter_2/4_date for rules
-    def normalize
-      result = []
-      result << inclusive if inclusive.present?
-      result << other if other.present?
-      result << "bulk #{bulk}" if bulk.present?
-      result.compact.map(&:strip).join(', ').presence
+      unitdate['type'] == 'bulk' ? "bulk #{text}" : text
     end
   end
 end

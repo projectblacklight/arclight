@@ -75,7 +75,7 @@ RSpec.describe 'Search results' do
       visit search_catalog_path q: 'brief account', search_field: 'keyword'
       expect(page).to have_css(
         'h3.index_title',
-        text: '"A brief account of the origin of the Alpha Omega Alpha Honorary Fraternity" - William W. Root, n.d.'
+        text: '"A brief account of the origin of the Alpha Omega Alpha Honorary Fraternity" - William W. Root, ca. 1967, n.d.'
       )
       expect(page).to have_no_css(
         'h3.index_title',
@@ -210,7 +210,7 @@ RSpec.describe 'Search results' do
         expect(titles.first(4)).to eq [
           'Alpha Omega Alpha Archives, 1894-1992',
           'Series I: Administrative Records, 1902-1976, bulk 1975-1976',
-          '"A brief account of the origin of the Alpha Omega Alpha Honorary Fraternity" - William W. Root, n.d., ca. 1967',
+          '"A brief account of the origin of the Alpha Omega Alpha Honorary Fraternity" - William W. Root, ca. 1967, n.d.',
           'Statements of purpose, c.1902'
         ]
       end
@@ -221,7 +221,7 @@ RSpec.describe 'Search results' do
         titles = all('.grouped-documents article .document-title-heading a').map(&:text)
         expect(titles).to eq [
           'Series I: Administrative Records, 1902-1976, bulk 1975-1976',
-          '"A brief account of the origin of the Alpha Omega Alpha Honorary Fraternity" - William W. Root, n.d., ca. 1967',
+          '"A brief account of the origin of the Alpha Omega Alpha Honorary Fraternity" - William W. Root, ca. 1967, n.d.',
           'Statements of purpose, c.1902'
         ]
       end
