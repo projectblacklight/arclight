@@ -117,12 +117,8 @@ end
 to_field 'unitid_ssm', extract_xpath('/ead/archdesc/did/unitid')
 to_field 'unitid_tesim', extract_xpath('/ead/archdesc/did/unitid')
 
-to_field 'normalized_date_ssm' do |_record, accumulator, context|
-  accumulator << settings['date_normalizer'].constantize.new(
-    context.output_hash['unitdate_inclusive_ssm'],
-    context.output_hash['unitdate_bulk_ssim'],
-    context.output_hash['unitdate_other_ssim']
-  ).to_s
+to_field 'normalized_date_ssm' do |record, accumulator|
+  accumulator << settings['date_normalizer'].constantize.new(record.xpath('/ead/archdesc/did/unitdate')).to_s
 end
 
 to_field 'normalized_title_ssm' do |_record, accumulator, context|

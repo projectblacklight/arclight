@@ -115,12 +115,8 @@ to_field 'unitdate_bulk_ssim', extract_xpath('./did/unitdate[@type="bulk"]')
 to_field 'unitdate_inclusive_ssm', extract_xpath('./did/unitdate[@type="inclusive"]')
 to_field 'unitdate_other_ssim', extract_xpath('./did/unitdate[not(@type)]')
 
-to_field 'normalized_date_ssm' do |_record, accumulator, context|
-  accumulator << settings['date_normalizer'].constantize.new(
-    context.output_hash['unitdate_inclusive_ssm'],
-    context.output_hash['unitdate_bulk_ssim'],
-    context.output_hash['unitdate_other_ssim']
-  ).to_s
+to_field 'normalized_date_ssm' do |record, accumulator|
+  accumulator << settings['date_normalizer'].constantize.new(record.xpath('./did/unitdate')).to_s
 end
 
 to_field 'normalized_title_ssm' do |_record, accumulator, context|
