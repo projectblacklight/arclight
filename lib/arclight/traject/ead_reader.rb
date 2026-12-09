@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require 'active_support/core_ext/string/inflections'
-require 'arclight/normalized_whitespace'
+require 'traject/nokogiri_reader'
 
 module Arclight
   module Traject

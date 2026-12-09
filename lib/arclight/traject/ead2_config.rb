@@ -5,20 +5,11 @@ require 'traject'
 require 'traject/nokogiri_reader'
 require 'traject_plus'
 require 'traject_plus/macros'
-require 'arclight/container_label'
-require 'arclight/level_label'
-require 'arclight/normalized_id'
-require 'arclight/normalized_date'
-require 'arclight/normalized_title'
+require 'arclight/loader'
 require 'active_model/conversion' ## Needed for Arclight::Repository
 require 'active_support/core_ext/array/wrap'
 require 'active_support/core_ext/enumerable'
 require 'active_support/core_ext/string/filters'
-require 'arclight/digital_object'
-require 'arclight/name_with_role'
-require 'arclight/year_range'
-require 'arclight/repository'
-require 'arclight/traject/ead_reader'
 
 # rubocop:disable-next Style/MixinUsage
 extend TrajectPlus::Macros

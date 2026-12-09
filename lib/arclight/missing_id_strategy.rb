@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require 'arclight/hash_absolute_xpath'
-
 module Arclight
   ##
   # A class to configure a selected MissingIdStrategy.
