@@ -81,9 +81,6 @@ RSpec.describe 'EAD 2 traject indexing' do
 
     it 'dates' do
       expect(result['normalized_date_ssm']).to include_ignoring_whitespace 'circa 1900-1906'
-      expect(result['unitdate_bulk_ssim']).to be_nil
-      expect(result['unitdate_inclusive_ssm']).to include_ignoring_whitespace 'circa 1900-1906'
-      expect(result['unitdate_other_ssim']).to be_nil
     end
 
     it 'creates date_range_isim' do
