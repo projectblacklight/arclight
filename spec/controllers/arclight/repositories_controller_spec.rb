@@ -34,6 +34,19 @@ RSpec.describe Arclight::RepositoriesController do
       expect(collections.find { |c| c.id == 'aoa271' }.unitid).to eq 'MS C 271'
     end
 
+    context 'when the repository name contains Solr query syntax' do
+      let(:repository) { Arclight::Repository.new(slug: 'injected', name: 'My Repository" level_ssim:"Collection') }
+
+      before do
+        allow(Arclight::Repository).to receive(:find_by!).with(slug: 'injected').and_return(repository)
+      end
+
+      it 'matches the name literally' do
+        get :show, params: { id: 'injected' }
+        expect(controller.instance_variable_get(:@collections)).to be_empty
+      end
+    end
+
     it 'raises RecordNotFound if non-registered slug' do
       expect { get :show, params: { id: 'not-registered' } }.to raise_error(
         ActiveRecord::RecordNotFound
