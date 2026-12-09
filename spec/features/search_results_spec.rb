@@ -200,6 +200,36 @@ RSpec.describe 'Search results' do
       end
     end
 
+    context 'when sorting by date' do
+      # These records have no @normal; they tie, so they sort by title.
+      let(:undated) do
+        [
+          'Ernest Hemingway Collection, 1901, 2014, and undated',
+          'Inner Collection Level Component, 1950-1955',
+          'REPO TEST National Commission on Acquired Immune Deficiency Syndrome Records 1983-1994'
+        ]
+      end
+      # Both begin in 1950, so they sort by title.
+      let(:same_year) { ['Nested Collection Level Test Papers, 1950-1960', 'Unprocessed correspondence collection, 1950-1960'] }
+
+      it 'sorts oldest first by earliest year, then by title, with records lacking @normal last' do
+        visit search_catalog_path(f: { level: ['Collection'] }, sort: 'date_asc', per_page: 20)
+
+        titles = all('#documents article .document-title-heading a').map(&:text)
+        expect(titles.first(2)).to eq ['Large collection sample, 1843-1872', 'Alpha Omega Alpha Archives, 1894-1992']
+        expect(titles[5..6]).to eq same_year
+        expect(titles.last(3)).to eq undated
+      end
+
+      it 'sorts newest first by earliest year, then by title, with records lacking @normal last' do
+        visit search_catalog_path(f: { level: ['Collection'] }, sort: 'date_desc', per_page: 20)
+
+        titles = all('#documents article .document-title-heading a').map(&:text)
+        expect(titles.first(3)).to eq ['Robby Beyers photographs of the Leland Stanford Junior University Marching Band, 1970-2014', *same_year]
+        expect(titles.last(3)).to eq undated
+      end
+    end
+
     context 'when sorting by relevance without a query' do
       let(:collection) { 'Alpha Omega Alpha Archives, 1894-1992' }
 
