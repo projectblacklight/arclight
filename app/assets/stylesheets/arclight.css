@@ -27,6 +27,7 @@
   --al-result-item-body-padding: 12px;
   --al-border: var(--bs-border-width) solid var(--bs-border-color);
   --al-masthead-title-size: 2rem;
+  --al-advanced-search-facet-max-height: 20rem;
 }
 
 /*
@@ -34,6 +35,7 @@
  * data-bs-theme). Where a Bootstrap property already has the right value in both themes
  * (e.g. --bs-secondary-bg), the rules below use it directly instead.
  */
+
 :root,
 [data-bs-theme="light"] {
   --al-muted-color: var(--bs-gray-600);
@@ -1004,4 +1006,13 @@ article.document {
  */
 .input-group > .search-autocomplete-wrapper ul li {
   white-space: normal;
+}
+
+/* ==========================================================================
+   Advanced Search form
+   ========================================================================== */
+
+#advanced_search_facets .facet-limit .accordion-body {
+  max-height: var(--al-advanced-search-facet-max-height);
+  overflow-y: scroll;
 }
