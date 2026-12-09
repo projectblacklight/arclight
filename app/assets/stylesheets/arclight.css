@@ -946,7 +946,7 @@ article.document {
   }
 
   &.expanded .content {
-    display: initial;
+    display: block;
   }
 
   /* safari truncation fix */
