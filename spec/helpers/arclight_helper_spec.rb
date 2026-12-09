@@ -40,7 +40,7 @@ RSpec.describe ArclightHelper do
   end
 
   describe '#document_or_parent_icon' do
-    let(:document) { SolrDocument.new(level_ssm: ['collection']) }
+    let(:document) { SolrDocument.new(level_ssm: ['collection'], component_level_isim: [0]) }
 
     before { allow(Arclight.deprecation).to receive(:deprecation_warning) }
 

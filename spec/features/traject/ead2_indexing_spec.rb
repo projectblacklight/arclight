@@ -63,7 +63,7 @@ RSpec.describe 'EAD 2 traject indexing' do
     end
 
     it 'level' do
-      expect(result['level_ssm']).to eq ['collection']
+      expect(result['level_ssm']).to eq ['Collection']
       expect(result['level_ssim']).to eq ['Collection']
     end
 
@@ -816,8 +816,8 @@ RSpec.describe 'EAD 2 traject indexing' do
     end
 
     it 'builds the level fields' do
-      expect(result['level_ssm']).to eq ['collection']
-      expect(result['level_ssim']).to eq ['Record Group', 'Collection']
+      expect(result['level_ssm']).to eq ['Record Group']
+      expect(result['level_ssim']).to eq ['Record Group']
     end
   end
 end

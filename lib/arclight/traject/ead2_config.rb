@@ -91,18 +91,17 @@ to_field 'unitdate_bulk_ssim', extract_xpath('/ead/archdesc/did/unitdate[@type="
 to_field 'unitdate_inclusive_ssm', extract_xpath('/ead/archdesc/did/unitdate[@type="inclusive"]')
 to_field 'unitdate_other_ssim', extract_xpath('/ead/archdesc/did/unitdate[not(@type)]')
 
-# All top-level docs treated as 'collection' for routing / display purposes
-to_field 'level_ssm' do |_record, accumulator|
-  accumulator << 'collection'
+# The top-level document's level of description, as given in the EAD (e.g. "Record Group").
+# Whether a document is a finding aid's top level comes from component_level_isim, not this.
+to_field 'level_ssm' do |record, accumulator|
+  archdesc = record.at_xpath('/ead/archdesc')
+  level = archdesc.attribute('level')&.value
+  other_level = archdesc.attribute('otherlevel')&.value
+  accumulator << Arclight::LevelLabel.new(level, other_level).to_s
 end
 
-# Keep the original top-level archdesc/@level for Level facet in addition to 'Collection'
-to_field 'level_ssim' do |record, accumulator|
-  level = record.at_xpath('/ead/archdesc').attribute('level')&.value
-  other_level = record.at_xpath('/ead/archdesc').attribute('otherlevel')&.value
-
-  accumulator << Arclight::LevelLabel.new(level, other_level).to_s
-  accumulator << 'Collection' unless level == 'collection'
+to_field 'level_ssim' do |_record, accumulator, context|
+  accumulator.concat context.output_hash.fetch('level_ssm', [])
 end
 
 to_field 'unitid_ssm', extract_xpath('/ead/archdesc/did/unitid')

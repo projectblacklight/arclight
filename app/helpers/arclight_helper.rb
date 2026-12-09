@@ -51,12 +51,12 @@ module ArclightHelper
   # based on the document's level
   # @deprecated Use Arclight::SearchResultComponent#icon_name instead
   def document_or_parent_icon(document)
+    return 'collection' if document.collection?
+
     case document.level&.downcase
-    when 'collection'
-      'collection'
     when 'file'
       'file'
-    when 'series', 'subseries'
+    when 'collection', 'series', 'subseries'
       'folder'
     else
       'container'
