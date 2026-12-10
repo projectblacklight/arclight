@@ -79,7 +79,7 @@
         <p>History slideshow</p>
       </daodesc>
     </dao>
-    <daogrp xlink:title="Collection file versions" xlink:type="extended">
+    <daogrp xlink:role="representative" xlink:title="Collection file versions" xlink:type="extended">
       <daodesc>
         <p>Collection file versions</p>
       </daodesc>
