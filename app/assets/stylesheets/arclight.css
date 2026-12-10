@@ -559,7 +559,7 @@ dl.deflist dt {
     font-size: var(--al-masthead-title-size);
   }
 
-  .navbar-nav .active a {
+  .navbar-nav .nav-link.active {
     color: var(--al-masthead-active-link-color);
   }
 }

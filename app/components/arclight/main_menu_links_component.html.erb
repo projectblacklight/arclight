@@ -1,6 +1,6 @@
-<li class="nav-item <%= repositories_active_class %>">
-  <%= link_to t('arclight.routes.repositories'), arclight_engine.repositories_path, class: 'nav-link' %>
+<li class="nav-item">
+  <%= link_to t('arclight.routes.repositories'), arclight_engine.repositories_path, class: ['nav-link', repositories_active_class] %>
 </li>
-<li class="nav-item ms-3 <%= collection_active_class %>">
-  <%= link_to t('arclight.routes.collections'), arclight_engine.collections_path, class: 'nav-link' %>
+<li class="nav-item ms-3">
+  <%= link_to t('arclight.routes.collections'), arclight_engine.collections_path, class: ['nav-link', collection_active_class] %>
 </li>

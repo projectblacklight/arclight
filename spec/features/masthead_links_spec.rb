@@ -21,14 +21,14 @@ RSpec.describe 'Masthead links' do
     it 'is not active when collection search is not activated' do
       visit search_catalog_path q: 'a brief', search_field: 'keyword'
       within '.al-masthead' do
-        expect(page).to have_no_css 'li.nav-item.active', text: 'Collections'
+        expect(page).to have_no_css 'a.nav-link.active', text: 'Collections'
       end
     end
 
     it 'is active when collection search is activated' do
       visit search_catalog_path f: { collections: ['only'] }, search_field: 'keyword'
       within '.al-masthead' do
-        expect(page).to have_css 'li.nav-item.active', text: 'Collections'
+        expect(page).to have_css 'a.nav-link.active', text: 'Collections'
       end
     end
   end

@@ -17,8 +17,8 @@ RSpec.describe Arclight::MainMenuLinksComponent, type: :component do
     let(:on_repositories_index) { true }
 
     it 'marks only the Repositories link active' do
-      expect(page).to have_css 'li.nav-item.active', count: 1
-      expect(page).to have_css 'li.nav-item.active', text: 'Repositories'
+      expect(page).to have_css 'a.nav-link.active', count: 1
+      expect(page).to have_css 'a.nav-link.active', text: 'Repositories'
       expect(page).to have_link 'Collections', href: '/collections'
     end
   end
@@ -28,8 +28,8 @@ RSpec.describe Arclight::MainMenuLinksComponent, type: :component do
     let(:on_repositories_index) { false }
 
     it 'marks only the Collections link active' do
-      expect(page).to have_css 'li.nav-item.active', count: 1
-      expect(page).to have_css 'li.nav-item.active', text: 'Collections'
+      expect(page).to have_css 'a.nav-link.active', count: 1
+      expect(page).to have_css 'a.nav-link.active', text: 'Collections'
       expect(page).to have_link 'Repositories', href: '/repositories'
     end
   end
@@ -40,7 +40,7 @@ RSpec.describe Arclight::MainMenuLinksComponent, type: :component do
     let(:on_repositories_index) { false }
 
     it 'does not mark the Collections link active' do
-      expect(page).to have_no_css 'li.nav-item.active'
+      expect(page).to have_no_css 'a.nav-link.active'
     end
   end
 end
