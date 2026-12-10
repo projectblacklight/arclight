@@ -388,6 +388,13 @@
         home we've ever known, realm of the galaxies and billions upon billions upon billions upon
         billions upon billions upon billions upon billions.</p>
     </processinfo>
+    <bibliography id="aspace_5f2b8c1d9e4a7b3c6d0e1f2a3b4c5d6e">
+      <head>Bibliography</head>
+      <p>Publications consulted during processing.</p>
+      <bibref><title render="italic">Honor Societies in America</title>. New York : Baird, 1920.</bibref>
+      <bibref>Hargrove, Edith. <title render="italic">Honor and Scholarship</title>. Boston :
+        Merrill, 1931.</bibref>
+    </bibliography>
     <controlaccess>
       <subject source="mesh">Societies</subject>
       <function source="local">Fraternizing</function>
@@ -532,6 +539,10 @@
             Office in the records storage facility until they were transferred, at his
             family's request in 1988.</p>
           </custodhist>
+          <bibliography>
+            <head>Bibliography</head>
+            <bibref><title render="italic">Honor Societies in America</title>. New York : Baird, 1920.</bibref>
+          </bibliography>
           <scopecontent id="aspace_63fb9d2df5fb62ff01de34b0dd002155">
             <p>Here is a table in a paragraph.</p>
             <p>

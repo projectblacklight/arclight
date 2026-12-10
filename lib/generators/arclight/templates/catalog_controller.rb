@@ -288,6 +288,7 @@ class CatalogController < ApplicationController
     config.add_background_field 'dimensions', field: 'dimensions_tesim', helper_method: :render_html_tags
     config.add_background_field 'materialspec', field: 'materialspec_html_tesm', helper_method: :render_html_tags
     config.add_background_field 'fileplan', field: 'fileplan_html_tesm', helper_method: :render_html_tags
+    config.add_background_field 'bibliography', field: 'bibliography_html_tesm', helper_method: :render_html_tags
     config.add_background_field 'descrules', field: 'descrules_ssm', helper_method: :render_html_tags
     config.add_background_field 'note', field: 'note_html_tesm', helper_method: :render_html_tags
 
@@ -358,6 +359,7 @@ class CatalogController < ApplicationController
     config.add_component_field 'physfacet', field: 'physfacet_tesim', helper_method: :render_html_tags
     config.add_component_field 'dimensions', field: 'dimensions_tesim', helper_method: :render_html_tags
     config.add_component_field 'fileplan', field: 'fileplan_html_tesm', helper_method: :render_html_tags
+    config.add_component_field 'bibliography', field: 'bibliography_html_tesm', helper_method: :render_html_tags
     config.add_component_field 'altformavail', field: 'altformavail_html_tesm', helper_method: :render_html_tags
     config.add_component_field 'otherfindaid', field: 'otherfindaid_html_tesm', helper_method: :render_html_tags
     config.add_component_field 'odd', field: 'odd_html_tesm', helper_method: :render_html_tags
