@@ -17,7 +17,7 @@ module Arclight
 
     private
 
-    # rubocop:disable-next Metrics/AbcSize
+    # rubocop:disable-next Metrics/AbcSize, Metrics/CyclomaticComplexity
     def ead_to_html_scrubber
       Loofah::Scrubber.new do |node|
         format_render_attributes(node) if node.attr('render').present?
@@ -27,6 +27,7 @@ module Arclight
         format_lists(node) if %w[list chronlist].include? node.name
         format_indexes(node) if node.name == 'index'
         format_tables(node) if node.name == 'table'
+        format_bibrefs(node) if node.name == 'bibref'
         node
       end
     end
@@ -44,6 +45,10 @@ module Arclight
 
     def convert_to_br(node)
       node.name = 'br'
+    end
+
+    def format_bibrefs(node)
+      node.name = 'p' if node.parent.fragment?
     end
 
     def condense_whitespace(str)
