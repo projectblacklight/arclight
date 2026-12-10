@@ -42,6 +42,12 @@ RSpec.describe Arclight::SearchState do
       it { is_expected.not_to be_grouped }
     end
 
+    context 'with an empty collection filter (the "All collections" option)' do
+      let(:params) { { q: 'alpha', f: { collection: [''] } } }
+
+      it { is_expected.to be_grouped }
+    end
+
     context 'when the search is limited to top-level documents (the Collections page)' do
       let(:params) { { f: { collections: ['only'] } } }
 

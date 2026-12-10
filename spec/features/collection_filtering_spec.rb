@@ -21,8 +21,10 @@ RSpec.describe 'Collection filtering' do
 
       click_on 'Search'
 
-      expect(page).to have_css('.al-document-listings .document', count: 10) # has results
       expect(page).to have_no_css('.constraint-value .filter-value', text: 'Alpha Omega Alpha Archives, 1894-1992')
+      within '.al-grouped-results' do
+        expect(page).to have_css('.al-grouped-title-bar', minimum: 2) # results from more than one collection
+      end
     end
   end
 
@@ -63,7 +65,9 @@ RSpec.describe 'Collection filtering' do
       click_on 'Search'
 
       expect(page).to have_no_css('.constraint-value .filter-value', text: 'Alpha Omega Alpha Archives, 1894-1992')
-      expect(page).to have_css('.al-document-listings .document', count: 10) # has results
+      within '.al-grouped-results' do
+        expect(page).to have_css('.al-grouped-title-bar', minimum: 2) # results from more than one collection
+      end
     end
   end
 end

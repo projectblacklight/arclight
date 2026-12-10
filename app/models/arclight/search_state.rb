@@ -41,7 +41,7 @@ module Arclight
         controller.controller_name != 'bookmarks' &&
         html_request? &&
         !collection_active? &&
-        filter('collection').values.blank?
+        filter('collection').values.all?(&:blank?)
     end
 
     # Requests that accept any format (e.g. Accept: */*) are rendered as HTML
