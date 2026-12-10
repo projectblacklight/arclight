@@ -20,6 +20,7 @@ settings do
   # provide 'depth' # the current nesting depth of the component
   provide 'component_traject_config', __FILE__
   provide 'date_normalizer', 'Arclight::NormalizedDate'
+  provide 'year_range', 'Arclight::YearRange'
   provide 'title_normalizer', 'Arclight::NormalizedTitle'
   provide 'whitespace_normalizer', 'Arclight::NormalizedWhitespace'
   provide 'reader_class_name', 'Arclight::Traject::EadReader'
@@ -106,10 +107,6 @@ to_field 'title_html_ssm', extract_xpath('./did/unittitle', to_text: false) do |
   accumulator.map!(&:to_html)
 end
 to_field 'title_tesim', extract_xpath('./did/unittitle')
-
-to_field 'unitdate_bulk_ssim', extract_xpath('./did/unitdate[@type="bulk"]')
-to_field 'unitdate_inclusive_ssm', extract_xpath('./did/unitdate[@type="inclusive"]')
-to_field 'unitdate_other_ssim', extract_xpath('./did/unitdate[not(@type)]')
 
 to_field 'normalized_date_ssm' do |record, accumulator|
   accumulator << settings['date_normalizer'].constantize.new(record.xpath('./did/unitdate')).to_s
@@ -259,12 +256,7 @@ to_field 'digital_objects_ssm', extract_xpath('./dao|./did/dao', to_text: false)
 end
 
 to_field 'date_range_isim', extract_xpath('./did/unitdate/@normal', to_text: false) do |_record, accumulator|
-  range = Arclight::YearRange.new
-  next range.years if accumulator.blank?
-
-  ranges = accumulator.map(&:to_s)
-  range << range.parse_ranges(ranges)
-  accumulator.replace range.years
+  accumulator.replace settings['year_range'].constantize.new(accumulator.map(&:to_s)).years
 end
 
 NAME_ELEMENTS.map do |selector|

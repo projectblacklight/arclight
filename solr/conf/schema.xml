@@ -407,7 +407,6 @@
 
    <!-- sort fields -->
    <copyField source="normalized_title_ssm" dest="title_sort"/> <!-- TODO: assumes single values -->
-   <copyField source="normalized_date_ssm" dest="date_sort"/> <!-- TODO: assumes single values -->
 
    <!-- spellcheck fields -->
    <!-- default spell check;  should match fields for default request handler -->

@@ -236,8 +236,10 @@ class CatalogController < ApplicationController
     # When there's no relevance score (e.g. no query), fall back to the order components
     # appear in their finding aid (sort_isi), then title.
     config.add_sort_field 'relevance', sort: 'score desc, sort_isi asc, title_sort asc', label: 'relevance'
-    config.add_sort_field 'date_sort asc', label: 'date (ascending)'
-    config.add_sort_field 'date_sort desc', label: 'date (descending)'
+    # Date sorts use the earliest year a record covers (from `unitdate/@normal`),
+    # with undated records last in both directions, then by title.
+    config.add_sort_field 'date_asc', sort: 'def(field(date_range_isim,min),99999) asc, title_sort asc', label: 'date (ascending)'
+    config.add_sort_field 'date_desc', sort: 'field(date_range_isim,min) desc, title_sort asc', label: 'date (descending)'
     config.add_sort_field 'creator_sort asc', label: 'creator (A-Z)'
     config.add_sort_field 'creator_sort desc', label: 'creator (Z-A)'
     config.add_sort_field 'title_sort asc', label: 'title (A-Z)'
