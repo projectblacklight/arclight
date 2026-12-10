@@ -193,8 +193,8 @@ to_field 'has_online_content_ssim', extract_xpath('.//dao|.//daogrp') do |_recor
 end
 
 to_field 'digital_objects_ssm',
-  extract_xpath('/ead/archdesc/did/dao|/ead/archdesc/dao|/ead/archdesc/did/daogrp/daoloc|/ead/archdesc/daogrp/daoloc',
-  to_text: false) do |_record, accumulator|
+         extract_xpath('/ead/archdesc/did/dao|/ead/archdesc/dao|/ead/archdesc/did/daogrp/daoloc|/ead/archdesc/daogrp/daoloc',
+                       to_text: false) do |_record, accumulator|
   accumulator.map! do |element|
     label = element.attributes['title']&.value.presence ||
             element.xpath('parent::daogrp/@title').text.presence ||
