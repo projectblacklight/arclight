@@ -489,29 +489,36 @@ RSpec.describe 'EAD 2 traject indexing' do
       end
 
       describe 'userestrict' do
-        let(:component_with_own_userestrict) do
-          all_components.find { |c| c['ref_ssi'] == ['aspace_72f14d6c32e142baa3eeafdb6e4d69be'] }
+        context 'with its own userestrict' do
+          let(:component_with_own_userestrict) do
+            all_components.find { |c| c['ref_ssi'] == ['aspace_72f14d6c32e142baa3eeafdb6e4d69be'] }
+          end
+
+          it 'does not index its own userestrict as a parent term' do
+            expect(component_with_own_userestrict['userestrict_html_tesm'])
+              .to include(a_string_matching(/Original photographs must be handled using gloves./))
+            expect(component_with_own_userestrict['parent_access_terms_tesm'])
+              .to equal_array_ignoring_whitespace [
+                'Copyright was transferred to the public domain. Contact the Reference Staff for details regarding rights.',
+                'Permission to publish must be obtained from the Reference Staff.'
+              ]
+          end
         end
 
-        let(:component_inheriting_userestrict_from_collection) do
-          all_components.find { |c| c['ref_ssi'] == ['aspace_dba76dab6f750f31aa5fc73e5402e71d'] }
-        end
+        context 'without its own userestrict' do
+          let(:component_inheriting_userestrict_from_collection) do
+            all_components.find { |c| c['ref_ssi'] == ['aspace_dba76dab6f750f31aa5fc73e5402e71d'] }
+          end
 
-        it 'has own userestrict' do
-          expect(component_with_own_userestrict['userestrict_html_tesm'])
-            .to include(a_string_matching(/Original photographs must be handled using gloves/))
-          expect(component_with_own_userestrict['parent_access_terms_tesm'])
-            .to include(a_string_matching(/Original photographs must be handled using gloves./))
-        end
-
-        it 'gets every userestrict from collection' do
-          expect(component_inheriting_userestrict_from_collection['access_terms_ssm'])
-            .to be_nil
-          expect(component_inheriting_userestrict_from_collection['parent_access_terms_tesm'])
-            .to equal_array_ignoring_whitespace [
-              'Copyright was transferred to the public domain. Contact the Reference Staff for details regarding rights.',
-              'Permission to publish must be obtained from the Reference Staff.'
-            ]
+          it 'gets every userestrict from collection' do
+            expect(component_inheriting_userestrict_from_collection['access_terms_ssm'])
+              .to be_nil
+            expect(component_inheriting_userestrict_from_collection['parent_access_terms_tesm'])
+              .to equal_array_ignoring_whitespace [
+                'Copyright was transferred to the public domain. Contact the Reference Staff for details regarding rights.',
+                'Permission to publish must be obtained from the Reference Staff.'
+              ]
+          end
         end
       end
 
