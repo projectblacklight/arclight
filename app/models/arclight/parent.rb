@@ -6,14 +6,13 @@ module Arclight
   # May represent the finding aid's top-level document or an intervening component;
   # it is not necessarily the immediate parent, nor is it a full SolrDocument.
   class Parent
-    attr_reader :id, :label, :eadid
+    attr_reader :id, :label
 
     # @param root [Boolean] whether this ancestor is the finding aid's
     #   top-level document
-    def initialize(id:, label:, eadid:, root:)
+    def initialize(id:, label:, root:)
       @id = id
       @label = label
-      @eadid = eadid
       @root = root
     end
 

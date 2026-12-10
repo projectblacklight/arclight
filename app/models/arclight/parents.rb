@@ -9,14 +9,9 @@ module Arclight
   class Parents
     attr_reader :ids, :labels
 
-    def initialize(ids:, labels:, eadid:)
+    def initialize(ids:, labels:)
       @ids = ids
       @labels = labels
-      @eadid = eadid
-    end
-
-    def eadid
-      Arclight::NormalizedId.new(@eadid).to_s
     end
 
     ##
@@ -25,14 +20,14 @@ module Arclight
     # @return [Array<Arclight::Parent>] empty when there are no ancestors
     def as_parents
       ids.map.with_index do |id, idx|
-        Arclight::Parent.new(id: id, label: labels[idx], eadid: eadid, root: idx.zero?)
+        Arclight::Parent.new(id: id, label: labels[idx], root: idx.zero?)
       end
     end
 
     ##
     # @param [SolrDocument] document
     def self.from_solr_document(document)
-      new(ids: document.parent_ids, labels: document.parent_labels, eadid: document.eadid)
+      new(ids: document.parent_ids, labels: document.parent_labels)
     end
   end
 end
