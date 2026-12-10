@@ -348,6 +348,37 @@ RSpec.describe 'Component Page' do
         end
       end
     end
+
+    # https://github.com/projectblacklight/arclight/issues/1533
+    context 'with an ancestor whose level is "collection"' do
+      let(:doc_id) { 'nested-collection-level_aspace_ncl_inner_file' }
+
+      it "links the finding aid's top-level document and that ancestor separately" do
+        within '.al-show-breadcrumb' do
+          expect(page).to have_link 'Nested Collection Level Test Papers, 1950-1960',
+                                    href: solr_document_path('nested-collection-level')
+          expect(page).to have_link 'Inner Collection Level Component',
+                                    href: solr_document_path('nested-collection-level_aspace_ncl_inner')
+        end
+      end
+    end
+  end
+
+  # A component whose level of description is "collection" is still a component,
+  # not its finding aid's top-level document. See https://github.com/projectblacklight/arclight/issues/1533
+  context 'with a level of "collection"' do
+    let(:doc_id) { 'nested-collection-level_aspace_ncl_inner' }
+
+    it 'renders as a component within its finding aid' do
+      expect(page).to have_css 'h1', text: 'Inner Collection Level Component'
+      expect(page).to have_css '#contents h2', text: 'Contents'
+      expect(page).to have_no_css '#metadata'
+
+      within '.al-show-breadcrumb' do
+        expect(page).to have_link 'Nested Collection Level Test Papers, 1950-1960',
+                                  href: solr_document_path('nested-collection-level')
+      end
+    end
   end
 
   context 'with content that has file downloads', :js do

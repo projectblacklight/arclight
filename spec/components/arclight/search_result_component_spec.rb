@@ -9,10 +9,16 @@ RSpec.describe Arclight::SearchResultComponent, type: :component do
   describe '#icon_name' do
     subject { component.icon_name }
 
-    context 'with a collection' do
-      let(:document) { SolrDocument.new(level_ssm: ['collection']) }
+    context "with a finding aid's top-level document" do
+      let(:document) { SolrDocument.new(level_ssm: ['Record Group'], component_level_isim: [0]) }
 
       it { is_expected.to eq 'collection' }
+    end
+
+    context 'with a component whose level is collection' do
+      let(:document) { SolrDocument.new(level_ssm: ['collection'], component_level_isim: [1]) }
+
+      it { is_expected.to eq 'folder' }
     end
 
     context 'with a subseries' do

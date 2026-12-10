@@ -63,7 +63,7 @@ RSpec.describe 'EAD 2 traject indexing' do
     end
 
     it 'level' do
-      expect(result['level_ssm']).to eq ['collection']
+      expect(result['level_ssm']).to eq ['Collection']
       expect(result['level_ssim']).to eq ['Collection']
     end
 
@@ -81,9 +81,6 @@ RSpec.describe 'EAD 2 traject indexing' do
 
     it 'dates' do
       expect(result['normalized_date_ssm']).to include_ignoring_whitespace 'circa 1900-1906'
-      expect(result['unitdate_bulk_ssim']).to be_nil
-      expect(result['unitdate_inclusive_ssm']).to include_ignoring_whitespace 'circa 1900-1906'
-      expect(result['unitdate_other_ssim']).to be_nil
     end
 
     it 'creates date_range_isim' do
@@ -142,6 +139,22 @@ RSpec.describe 'EAD 2 traject indexing' do
 
       it 'dimensions' do
         expect(result['dimensions_tesim']).to equal_array_ignoring_whitespace ['20 x 20 in.', '7.5 x 5.5 in.']
+      end
+    end
+
+    describe 'containers' do
+      it 'is not indexed when the collection has no containers' do
+        expect(result['containers_ssim']).to be_nil
+      end
+
+      context 'with containers at the collection level' do
+        let(:fixture_path) do
+          Arclight::Engine.root.join('spec', 'fixtures', 'ead', 'sul-spec', 'unprocessed-collection.xml')
+        end
+
+        it 'indexes them' do
+          expect(result['containers_ssim']).to eq ['box 1', 'box 2']
+        end
       end
     end
 
@@ -469,63 +482,66 @@ RSpec.describe 'EAD 2 traject indexing' do
             all_components.find { |c| c['ref_ssi'] == ['aspace_72f14d6c32e142baa3eeafdb6e4d69be'] }
           end
 
-          it 'gets accessrestrict from collection' do
+          it 'gets every accessrestrict from collection' do
             expect(component_inheriting_accessrestrict_from_collection['accessrestrict_html_tesm']).to be_nil
             expect(component_inheriting_accessrestrict_from_collection['parent_access_restrict_tesm'])
-              .to eq ['No restrictions on access.']
+              .to eq ['No restrictions on access.', "Audiovisual materials require two weeks' advance notice."]
           end
         end
       end
 
       describe 'userestrict' do
-        let(:component_with_own_userestrict) do
-          all_components.find { |c| c['ref_ssi'] == ['aspace_72f14d6c32e142baa3eeafdb6e4d69be'] }
-        end
+        context 'with its own userestrict' do
+          let(:component_with_own_userestrict) do
+            all_components.find { |c| c['ref_ssi'] == ['aspace_72f14d6c32e142baa3eeafdb6e4d69be'] }
+          end
 
-        let(:component_inheriting_userestrict_from_collection) do
-          all_components.find { |c| c['ref_ssi'] == ['aspace_dba76dab6f750f31aa5fc73e5402e71d'] }
-        end
-
-        it 'has own userestrict' do
-          expect(component_with_own_userestrict['userestrict_html_tesm'])
-            .to include(a_string_matching(/Original photographs must be handled using gloves/))
-          expect(component_with_own_userestrict['parent_access_terms_tesm'])
-            .to include(a_string_matching(/Original photographs must be handled using gloves./))
-        end
-
-        it 'gets userestrict from collection' do
-          expect(component_inheriting_userestrict_from_collection['access_terms_ssm'])
-            .to be_nil
-          expect(component_inheriting_userestrict_from_collection['parent_access_terms_tesm'])
-            .to include(a_string_matching(/Copyright was transferred to the public domain./))
-        end
-      end
-
-      describe 'parents & titles' do
-        let(:component_with_many_parents) { all_components.find { |c| c['ref_ssi'] == ['aspace_f934f1add34289f28bd0feb478e68275'] } }
-
-        it 'parent_unittitles should be displayable and searchable' do
-          component = all_components.find { |c| c['id'] == ['aoa271_aspace_563a320bb37d24a9e1e6f7bf95b52671'] }
-          %w[parent_unittitles_ssm parent_unittitles_tesim].each do |field|
-            expect(component[field]).to contain_exactly(
-              'Alpha Omega Alpha Archives, 1894-1992'
-            )
+          it 'does not index its own userestrict as a parent term' do
+            expect(component_with_own_userestrict['userestrict_html_tesm'])
+              .to include(a_string_matching(/Original photographs must be handled using gloves./))
+            expect(component_with_own_userestrict['parent_access_terms_tesm'])
+              .to equal_array_ignoring_whitespace [
+                'Copyright was transferred to the public domain. Contact the Reference Staff for details regarding rights.',
+                'Permission to publish must be obtained from the Reference Staff.'
+              ]
           end
         end
 
-        it 'parents are correctly ordered' do
+        context 'without its own userestrict' do
+          let(:component_inheriting_userestrict_from_collection) do
+            all_components.find { |c| c['ref_ssi'] == ['aspace_dba76dab6f750f31aa5fc73e5402e71d'] }
+          end
+
+          it 'gets every userestrict from collection' do
+            expect(component_inheriting_userestrict_from_collection['access_terms_ssm'])
+              .to be_nil
+            expect(component_inheriting_userestrict_from_collection['parent_access_terms_tesm'])
+              .to equal_array_ignoring_whitespace [
+                'Copyright was transferred to the public domain. Contact the Reference Staff for details regarding rights.',
+                'Permission to publish must be obtained from the Reference Staff.'
+              ]
+          end
+        end
+      end
+
+      describe 'ancestor metadata' do
+        let(:component_with_many_parents) { all_components.find { |c| c['ref_ssi'] == ['aspace_f934f1add34289f28bd0feb478e68275'] } }
+
+        it 'indexes displayable and searchable titles in the same order as ancestor IDs' do
+          %w[parent_unittitles_ssm parent_unittitles_tesim].each do |field|
+            expect(component_with_many_parents[field]).to eq [
+              'Alpha Omega Alpha Archives, 1894-1992',
+              'Series I: Administrative Records, 1902-1976, bulk 1975-1976',
+              'Reports'
+            ]
+          end
+        end
+
+        it 'indexes all ancestor IDs from the top-level document to the immediate parent, excluding self' do
           expect(component_with_many_parents['parent_ids_ssim']).to eq %w[
             aoa271
             aoa271_aspace_563a320bb37d24a9e1e6f7bf95b52671
             aoa271_aspace_238a0567431f36f49acea49ef576d408
-          ]
-        end
-
-        it 'parents and levels' do
-          expect(component_with_many_parents['parent_levels_ssm']).to eq %w[
-            collection
-            Series
-            Subseries
           ]
         end
       end
@@ -876,8 +892,8 @@ RSpec.describe 'EAD 2 traject indexing' do
     end
 
     it 'builds the level fields' do
-      expect(result['level_ssm']).to eq ['collection']
-      expect(result['level_ssim']).to eq ['Record Group', 'Collection']
+      expect(result['level_ssm']).to eq ['Record Group']
+      expect(result['level_ssim']).to eq ['Record Group']
     end
   end
 end

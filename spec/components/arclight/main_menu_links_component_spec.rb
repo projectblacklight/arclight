@@ -17,30 +17,30 @@ RSpec.describe Arclight::MainMenuLinksComponent, type: :component do
     let(:on_repositories_index) { true }
 
     it 'marks only the Repositories link active' do
-      expect(page).to have_css 'li.nav-item.active', count: 1
-      expect(page).to have_css 'li.nav-item.active', text: 'Repositories'
+      expect(page).to have_css 'a.nav-link.active', count: 1
+      expect(page).to have_css 'a.nav-link.active', text: 'Repositories'
       expect(page).to have_link 'Collections', href: '/collections'
     end
   end
 
   context 'when the collection filter is active' do
-    let(:params) { { 'f' => { 'level' => ['Collection'] } } }
+    let(:params) { { 'f' => { 'collections' => ['only'] } } }
     let(:on_repositories_index) { false }
 
     it 'marks only the Collections link active' do
-      expect(page).to have_css 'li.nav-item.active', count: 1
-      expect(page).to have_css 'li.nav-item.active', text: 'Collections'
+      expect(page).to have_css 'a.nav-link.active', count: 1
+      expect(page).to have_css 'a.nav-link.active', text: 'Collections'
       expect(page).to have_link 'Repositories', href: '/repositories'
     end
   end
 
   context 'with a Blacklight::SearchState' do
     let(:search_state) { Blacklight::SearchState.new(params, CatalogController.blacklight_config) }
-    let(:params) { { 'f' => { 'level' => ['Collection'] } } }
+    let(:params) { { 'f' => { 'collections' => ['only'] } } }
     let(:on_repositories_index) { false }
 
     it 'does not mark the Collections link active' do
-      expect(page).to have_no_css 'li.nav-item.active'
+      expect(page).to have_no_css 'a.nav-link.active'
     end
   end
 end

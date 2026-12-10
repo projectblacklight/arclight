@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  A finding aid containing a component whose level of description is
+  "collection". ArcLight must treat only the archdesc as the finding aid's
+  top-level document (see https://github.com/projectblacklight/arclight/issues/1533).
+-->
+<ead xmlns="urn:isbn:1-931666-22-9" xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="urn:isbn:1-931666-22-9 http://www.loc.gov/ead/ead.xsd">
+  <eadheader>
+    <eadid>nested-collection-level</eadid>
+    <filedesc>
+      <titlestmt>
+        <titleproper>Guide to the Nested Collection Level Test Papers</titleproper>
+      </titlestmt>
+    </filedesc>
+  </eadheader>
+  <archdesc level="collection">
+    <did>
+      <unittitle>Nested Collection Level Test Papers</unittitle>
+      <unitdate type="inclusive" normal="1950/1960">1950-1960</unitdate>
+      <unitid>NCL-001</unitid>
+      <physdesc>
+        <extent>1 linear foot</extent>
+      </physdesc>
+      <repository>
+        <corpname>Test Repository</corpname>
+      </repository>
+      <abstract>A test finding aid with a component described at the collection level.</abstract>
+    </did>
+    <dsc>
+      <c01 id="aspace_ncl_inner" level="collection">
+        <did>
+          <unittitle>Inner Collection Level Component</unittitle>
+          <unitdate>1950-1955</unitdate>
+        </did>
+        <c02 id="aspace_ncl_inner_file" level="file">
+          <did>
+            <unittitle>File Within Inner Collection</unittitle>
+            <unitdate>1951</unitdate>
+          </did>
+        </c02>
+      </c01>
+      <c01 id="aspace_ncl_series" level="series">
+        <did>
+          <unittitle>Ordinary Series</unittitle>
+          <unitdate>1956-1960</unitdate>
+        </did>
+      </c01>
+    </dsc>
+  </archdesc>
+</ead>

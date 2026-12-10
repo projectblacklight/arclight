@@ -122,10 +122,18 @@
       <head>Access Restrictions</head>
       <p>No restrictions on access.</p>
     </accessrestrict>
+    <accessrestrict id="aspace_ffbbf5b12722f10cd68011b1474ba199">
+      <head>Access Restrictions</head>
+      <p>Audiovisual materials require two weeks' advance notice.</p>
+    </accessrestrict>
     <userestrict id="aspace_d24bd36228fd6cbe95cc2c8ff9b148ed">
       <head>Copyright Information</head>
       <p>Copyright was transferred to the public domain. Contact the Reference Staff for details
         regarding rights.</p>
+    </userestrict>
+    <userestrict id="aspace_af20a0316af3d58c13869b2b9c219f71">
+      <head>Copyright Information</head>
+      <p>Permission to publish must be obtained from the Reference Staff.</p>
     </userestrict>
     <prefercite id="aspace_2daf7c36b72f93355658d54ce0a066c0">
       <head>Preferred Citation</head>

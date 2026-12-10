@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require 'spec_helper'
-require 'arclight/hash_absolute_xpath'
 
 RSpec.describe Arclight::HashAbsoluteXpath do
   let(:components) { xml.xpath('//xmlns:c') }

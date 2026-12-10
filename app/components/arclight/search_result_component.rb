@@ -15,14 +15,15 @@ module Arclight
       helpers.blacklight_icon icon_name
     end
 
-    # Determine which icon to show based on the document's level
+    # Determine which icon to show based on the document's position (a finding
+    # aid's top level) or, for components, its level
     def icon_name
+      return 'collection' if @document.collection?
+
       case @document.level&.downcase
-      when 'collection'
-        'collection'
       when 'file'
         'file'
-      when 'series', 'subseries'
+      when 'collection', 'series', 'subseries'
         'folder'
       else
         'container'

@@ -95,6 +95,9 @@ en:
       grouped:
         _root_: collections
     search:
+      fields:
+        facet:
+          collections: Show
       pagination_info:
         pages:
           one: "<strong>%{start_num}</strong> - <strong>%{end_num}</strong> of <strong>%{total_num} %{entry_name}</strong>"

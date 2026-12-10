@@ -2,20 +2,24 @@
 
 module Arclight
   ##
-  # A single ancestor of a document (the collection or a component),
-  # as shown in breadcrumbs
+  # Indexed metadata for one ancestor of a document, as shown in breadcrumbs.
+  # May represent the finding aid's top-level document or an intervening component;
+  # it is not necessarily the immediate parent, nor is it a full SolrDocument.
   class Parent
-    attr_reader :id, :label, :eadid, :level
+    attr_reader :id, :label
 
-    def initialize(id:, label:, eadid:, level:)
+    # @param root [Boolean] whether this ancestor is the finding aid's
+    #   top-level document
+    def initialize(id:, label:, root:)
       @id = id
       @label = label
-      @eadid = eadid
-      @level = level
+      @root = root
     end
 
+    # Whether this ancestor is the finding aid's top-level document. This is
+    # based on its position, not its level of description.
     def collection?
-      level == 'collection'
+      @root
     end
   end
 end

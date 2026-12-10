@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require 'spec_helper'
-require 'arclight/level_label'
 
 RSpec.describe Arclight::LevelLabel do
   subject(:level_label) { described_class.new(level, other_level).to_s }

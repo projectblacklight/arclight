@@ -3,12 +3,6 @@
 require 'blacklight'
 require 'traject'
 require 'active_model'
-require 'arclight/exceptions'
-require 'arclight/normalized_date'
-require 'arclight/normalized_id'
-require 'arclight/normalized_title'
-require 'arclight/digital_object'
-require 'arclight/name_with_role'
 require 'gretel'
 
 module Arclight
@@ -18,7 +12,8 @@ module Arclight
     config.oembed_resource_exclude_patterns = [/\.pdf$/, /\.ppt$/]
 
     # Group search results by collection unless the user chooses otherwise or
-    # the search is limited to a collection. Set to false to show ungrouped results by default.
+    # the search is limited to a collection or collection-level records.
+    # Set to false to show ungrouped results by default.
     config.default_grouped_results = true
 
     Arclight::Engine.config.catalog_controller_group_query_params = {

@@ -42,6 +42,30 @@ RSpec.describe Arclight::SearchState do
       it { is_expected.not_to be_grouped }
     end
 
+    context 'when the search is limited to top-level documents (the Collections page)' do
+      let(:params) { { f: { collections: ['only'] } } }
+
+      it { is_expected.not_to be_grouped }
+
+      context 'when the user chose grouped results' do
+        let(:params) { super().merge(group: 'true') }
+
+        it { is_expected.to be_grouped }
+      end
+    end
+
+    context 'when filtering the Level facet on "Collection"' do
+      let(:params) { { f: { level: ['Collection'] } } }
+
+      it { is_expected.to be_grouped }
+    end
+
+    context 'when the search is limited to file-level records' do
+      let(:params) { { f: { level: ['File'] } } }
+
+      it { is_expected.to be_grouped }
+    end
+
     context 'when grouping by default is turned off' do
       around do |example|
         original = Arclight::Engine.config.default_grouped_results
@@ -81,9 +105,15 @@ RSpec.describe Arclight::SearchState do
 
   describe '#collection_active?' do
     context 'with active collection search' do
-      let(:params) { { 'f' => { 'level' => ['Collection'] } } }
+      let(:params) { { 'f' => { 'collections' => ['only'] } } }
 
       it { is_expected.to be_collection_active }
+    end
+
+    context 'when filtering the Level facet on "Collection"' do
+      let(:params) { { 'f' => { 'level' => ['Collection'] } } }
+
+      it { is_expected.not_to be_collection_active }
     end
 
     context 'without active collection search' do

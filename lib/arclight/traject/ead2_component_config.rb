@@ -1,31 +1,26 @@
 # frozen_string_literal: true
 
 require 'logger'
+require 'erb'
 require 'traject'
 require 'traject/nokogiri_reader'
 require 'traject_plus'
 require 'traject_plus/macros'
-require 'arclight/level_label'
-require 'arclight/normalized_date'
-require 'arclight/normalized_title'
+require 'arclight/loader'
 require 'active_model/conversion' ## Needed for Arclight::Repository
 require 'active_support/core_ext/array/wrap'
-require 'arclight/digital_object'
-require 'arclight/name_with_role'
-require 'arclight/year_range'
-require 'arclight/missing_id_strategy'
-require 'arclight/traject/ead_reader'
 
 # rubocop:disable-next Style/MixinUsage
 extend TrajectPlus::Macros
 
 settings do
   # provide 'root' # the root EAD collection indexing context
-  # provide 'parent' # the immediate parent component (or collection) indexing context
+  # provide 'parent' # the immediate parent's indexing context (top-level document or component), not the full ancestor chain
   # provide 'counter' # a global component counter to provide a global sort order for nested components
   # provide 'depth' # the current nesting depth of the component
   provide 'component_traject_config', __FILE__
   provide 'date_normalizer', 'Arclight::NormalizedDate'
+  provide 'year_range', 'Arclight::YearRange'
   provide 'title_normalizer', 'Arclight::NormalizedTitle'
   provide 'whitespace_normalizer', 'Arclight::NormalizedWhitespace'
   provide 'reader_class_name', 'Arclight::Traject::EadReader'
@@ -108,18 +103,13 @@ end
 
 to_field 'title_filing_ssi', extract_xpath('./did/unittitle'), first_only
 to_field 'title_ssm', extract_xpath('./did/unittitle')
+to_field 'title_html_ssm', extract_xpath('./did/unittitle', to_text: false) do |_record, accumulator|
+  accumulator.map!(&:to_html)
+end
 to_field 'title_tesim', extract_xpath('./did/unittitle')
 
-to_field 'unitdate_bulk_ssim', extract_xpath('./did/unitdate[@type="bulk"]')
-to_field 'unitdate_inclusive_ssm', extract_xpath('./did/unitdate[@type="inclusive"]')
-to_field 'unitdate_other_ssim', extract_xpath('./did/unitdate[not(@type)]')
-
-to_field 'normalized_date_ssm' do |_record, accumulator, context|
-  accumulator << settings['date_normalizer'].constantize.new(
-    context.output_hash['unitdate_inclusive_ssm'],
-    context.output_hash['unitdate_bulk_ssim'],
-    context.output_hash['unitdate_other_ssim']
-  ).to_s
+to_field 'normalized_date_ssm' do |record, accumulator|
+  accumulator << settings['date_normalizer'].constantize.new(record.xpath('./did/unitdate')).to_s
 end
 
 to_field 'normalized_title_ssm' do |_record, accumulator, context|
@@ -128,10 +118,23 @@ to_field 'normalized_title_ssm' do |_record, accumulator, context|
   accumulator << settings['title_normalizer'].constantize.new(title, date).to_s
 end
 
+to_field 'normalized_title_html_ssm' do |_record, accumulator, context|
+  title = context.output_hash['title_html_ssm']&.first
+  date = context.output_hash['normalized_date_ssm']&.first
+  date = ERB::Util.html_escape(date)
+  accumulator << settings['title_normalizer'].constantize.new(title, date).to_s
+end
+
 to_field 'component_level_isim' do |_record, accumulator|
   accumulator << (settings[:depth] || 1)
 end
 
+# The following parent ID and title arrays describe all ancestors, ordered
+# from the finding aid's top-level document to the immediate parent, excluding self.
+# Copy the immediate parent's ancestor chain, then append the parent itself.
+# Corresponding positions describe the same ancestor. The top-level document has
+# no ancestor fields. Unlike these arrays, settings[:parent] is one indexing
+# context and Solr's _nest_parent_ identifies only the immediate parent.
 to_field 'parent_ids_ssim' do |_record, accumulator, _context|
   accumulator.concat(settings[:parent].output_hash['parent_ids_ssim'] || [])
   accumulator.concat settings[:parent].output_hash['id']
@@ -142,14 +145,15 @@ to_field 'parent_unittitles_ssm' do |_rec, accumulator, _context|
   accumulator.concat settings[:parent].output_hash['normalized_title_ssm'] || []
 end
 
-to_field 'parent_unittitles_tesim' do |_record, accumulator, context|
-  accumulator.concat context.output_hash['parent_unittitles_ssm']
+# Formatted copy of the ancestor titles, preserving their order.
+to_field 'parent_unittitles_html_ssm' do |_record, accumulator, _context|
+  accumulator.concat(settings[:parent].output_hash['parent_unittitles_html_ssm'] || [])
+  accumulator.concat settings[:parent].output_hash['normalized_title_html_ssm'] || []
 end
 
-to_field 'parent_levels_ssm' do |_record, accumulator, _context|
-  ## Top level document
-  accumulator.concat settings[:parent].output_hash['parent_levels_ssm'] || []
-  accumulator.concat settings[:parent].output_hash['level_ssm'] || []
+# Searchable copy of the ancestor titles, preserving their order.
+to_field 'parent_unittitles_tesim' do |_record, accumulator, context|
+  accumulator.concat context.output_hash['parent_unittitles_ssm']
 end
 
 to_field 'unitid_ssm', extract_xpath('./did/unitid')
@@ -228,17 +232,17 @@ to_field 'sort_isi' do |_record, accumulator, _context|
   accumulator.replace([settings[:counter].increment])
 end
 
-# Get the <accessrestrict> from the closest ancestor that has one (includes top-level)
+# Get all <accessrestrict> notes from the nearest ancestor with any, including the collection.
 to_field 'parent_access_restrict_tesm' do |record, accumulator|
   accumulator.concat Array
-    .wrap(record.xpath('(./ancestor::*/accessrestrict)[last()]/*[local-name()!="head"]')
+    .wrap(record.xpath('(./ancestor::*[accessrestrict])[last()]/accessrestrict/*[local-name()!="head"]')
     .map(&:text))
 end
 
-# Get the <userestrict> from self OR the closest ancestor that has one (includes top-level)
+# Get all <userestrict> notes from the nearest ancestor with any, including the collection.
 to_field 'parent_access_terms_tesm' do |record, accumulator|
   accumulator.concat Array
-    .wrap(record.xpath('(./ancestor-or-self::*/userestrict)[last()]/*[local-name()!="head"]')
+    .wrap(record.xpath('(./ancestor::*[userestrict])[last()]/userestrict/*[local-name()!="head"]')
     .map(&:text))
 end
 
@@ -257,12 +261,7 @@ to_field 'digital_objects_ssm', extract_xpath('./dao|./did/dao|./daogrp/daoloc|.
 end
 
 to_field 'date_range_isim', extract_xpath('./did/unitdate/@normal', to_text: false) do |_record, accumulator|
-  range = Arclight::YearRange.new
-  next range.years if accumulator.blank?
-
-  ranges = accumulator.map(&:to_s)
-  range << range.parse_ranges(ranges)
-  accumulator.replace range.years
+  accumulator.replace settings['year_range'].constantize.new(accumulator.map(&:to_s)).years
 end
 
 NAME_ELEMENTS.map do |selector|
@@ -300,7 +299,7 @@ to_field 'acqinfo_ssim', extract_xpath('./descgrp/acqinfo/*[local-name()!="head"
 to_field 'language_ssim', extract_xpath('./did/langmaterial')
 to_field 'containers_ssim' do |record, accumulator|
   record.xpath('./did/container').each do |node|
-    accumulator << [node.attribute('type'), node.text].join(' ').strip
+    accumulator << Arclight::ContainerLabel.new(node).to_s
   end
 end
 

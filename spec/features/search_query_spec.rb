@@ -78,7 +78,7 @@ RSpec.describe 'Search queries' do
 
     context 'when matching collection fields' do
       it 'matches the title' do
-        visit search_catalog_path q: 'student life', search_field: 'keyword', f: { level: ['Collection'] }
+        visit search_catalog_path q: 'student life', search_field: 'keyword', f: { collections: ['only'] }
         within('.document-position-1') do
           expect(page).to have_css '.index_title', text: /Stanford University student life photograph album/
         end
@@ -208,6 +208,14 @@ RSpec.describe 'Search queries' do
         visit search_catalog_path q: '"folder 12"', search_field: 'container'
         within('.document-position-1') do
           expect(page).to have_css '.index_title', text: /Amendments to articles of incorporation/
+        end
+      end
+
+      it 'matches containers at the collection level' do
+        visit search_catalog_path q: '"box 2"', search_field: 'container', f: { level: ['Collection'] }
+        within('.document-position-1') do
+          expect(page).to have_css '.index_title', text: /Unprocessed correspondence collection/
+          expect(page).to have_css '.al-document-container', text: 'Box 1, Box 2'
         end
       end
     end

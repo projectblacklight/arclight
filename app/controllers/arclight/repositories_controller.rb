@@ -11,8 +11,10 @@ module Arclight
     def show
       @repository = Arclight::Repository.find_by!(slug: params.expect(:id))
       search_service = Blacklight.repository_class.new(blacklight_config)
+      # Finding aids' top-level documents only (see Arclight::Catalog.add_collections_filter)
       @response = search_service.search(
-        q: "level_ssim:Collection repository_ssim:\"#{@repository.name}\"",
+        q: 'component_level_isim:0',
+        fq: "{!term f=repository_ssim}#{@repository.name}",
         rows: 100
       )
       @collections = @response.documents
@@ -29,8 +31,9 @@ module Arclight
 
     def fetch_collection_counts
       search_service = Blacklight.repository_class.new(blacklight_config)
+      # Finding aids' top-level documents only (see Arclight::Catalog.add_collections_filter)
       results = search_service.search(
-        q: 'level_ssim:Collection',
+        q: 'component_level_isim:0',
         'facet.field': 'repository_ssim',
         rows: 0
       )

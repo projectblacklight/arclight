@@ -9,9 +9,11 @@ module Arclight
     included do
       attribute :root, :string, '_root_'
       attribute :nest_path, :string, '_nest_path_'
+      # Parallel arrays of ancestor IDs and titles, ordered from the finding aid's
+      # top-level document to the immediate parent, excluding this document.
+      # These arrays are empty for the top-level document. See #parents.
       attribute :parent_ids, :array, 'parent_ids_ssim'
-      attribute :parent_labels, :array, 'parent_unittitles_ssm'
-      attribute :parent_levels, :array, 'parent_levels_ssm'
+      attribute :plain_parent_labels, :array, 'parent_unittitles_ssm'
       attribute :unitid, :string, 'unitid_ssm'
       attribute :extent, :array, 'extent_ssm'
       attribute :abstract, :string, 'abstract_html_tesm'
@@ -19,16 +21,31 @@ module Arclight
       attribute :creator, :string, 'creator_ssm'
       attribute :level, :string, 'level_ssm'
       attribute :terms, :string, 'userestrict_html_tesm'
-      # Restrictions for component sidebar
+      # Restrictions from the closest ancestor that has them, excluding self.
       attribute :parent_restrictions, :string, 'parent_access_restrict_tesm'
-      # Terms for component sidebar
+      # Terms from self or the closest ancestor that has them.
       attribute :parent_terms, :string, 'parent_access_terms_tesm'
       attribute :reference, :string, 'ref_ssm'
-      attribute :normalized_title, :string, 'normalized_title_ssm'
+      attribute :plain_normalized_title, :string, 'normalized_title_ssm'
       attribute :normalized_date, :string, 'normalized_date_ssm'
       attribute :total_component_count, :string, 'total_component_count_is'
       attribute :online_item_count, :string, 'online_item_count_is'
       attribute :last_indexed, :date, 'timestamp'
+    end
+
+    # Formatted titles are for HTML display; keep the plain accessor for exports,
+    # facets, form values, and other contexts that cannot contain markup.
+    def normalized_title
+      return ERB::Util.html_escape(plain_normalized_title) if first('normalized_title_html_ssm').blank?
+
+      ApplicationController.helpers.render_html_tags(value: first('normalized_title_html_ssm'))
+    end
+
+    def parent_labels
+      html_labels = self['parent_unittitles_html_ssm']
+      return plain_parent_labels.map { |label| ERB::Util.html_escape(label) } if html_labels.blank?
+
+      html_labels.map { |label| ApplicationController.helpers.render_html_tags(value: label) }
     end
 
     def repository_config
@@ -41,6 +58,13 @@ module Arclight
       end
     end
 
+    # All ancestors, ordered from the finding aid's top-level document to this
+    # document's immediate parent. Excludes this document; the top-level document
+    # has no ancestors. Entries contain indexed metadata, not full SolrDocuments.
+    # When present, #first is the top-level ancestor and #last is the immediate parent.
+    # Unlike this chain, Solr's _nest_parent_ identifies only the immediate parent.
+    #
+    # @return [Array<Arclight::Parent>] ancestor metadata, or [] for the top-level document
     def parents
       @parents ||= Arclight::Parents.from_solr_document(self).as_parents
     end
@@ -69,7 +93,7 @@ module Arclight
     end
 
     def collection_name
-      collection&.normalized_title
+      collection&.plain_normalized_title
     end
 
     def collection_unitid
@@ -100,8 +124,12 @@ module Arclight
       first('component_level_isim')
     end
 
+    # Whether this is the top-level document of a finding aid (the EAD's
+    # archdesc), identified by its position in the hierarchy. This is not the
+    # same as having a level of description of "collection": any component can
+    # carry that level.
     def collection?
-      level&.parameterize == 'collection'
+      component_level&.zero? || false
     end
 
     def digital_objects

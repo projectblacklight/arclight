@@ -61,6 +61,7 @@ class CatalogController < ApplicationController
     # solr field configuration for search results/index views
     config.index.partials = %i[arclight_index_default]
     config.index.title_field = 'normalized_title_ssm'
+    config.index.html_title_field = 'normalized_title_ssm'
     config.index.display_type_field = 'level_ssm'
     config.index.document_component = Arclight::SearchResultComponent
     config.index.group_component = Arclight::GroupComponent
@@ -70,7 +71,8 @@ class CatalogController < ApplicationController
     # config.index.thumbnail_field = 'thumbnail_path_ss'
 
     # solr field configuration for document/show views
-    # config.show.title_field = 'title_display'
+    config.show.title_field = 'normalized_title_ssm'
+    config.show.html_title_field = 'normalized_title_ssm'
     config.show.document_component = Arclight::DocumentComponent
     config.show.sidebar_component = Arclight::SidebarComponent
     config.show.breadcrumb_component = Arclight::BreadcrumbsHierarchyComponent
@@ -141,7 +143,7 @@ class CatalogController < ApplicationController
 
     config.add_facet_field 'collection', field: 'collection_ssim', limit: 10
     config.add_facet_field 'creators', field: 'creator_ssim', limit: 10
-    config.add_facet_field 'date_range', field: 'date_range_isim', range: true
+    config.add_facet_field 'date_range', field: 'date_range_isim', limit: 10
     config.add_facet_field 'level', field: 'level_ssim', limit: 10
     config.add_facet_field 'names', field: 'names_ssim', limit: 10
     config.add_facet_field 'repository', field: 'repository_ssim', limit: 10
@@ -234,8 +236,10 @@ class CatalogController < ApplicationController
     # When there's no relevance score (e.g. no query), fall back to the order components
     # appear in their finding aid (sort_isi), then title.
     config.add_sort_field 'relevance', sort: 'score desc, sort_isi asc, title_sort asc', label: 'relevance'
-    config.add_sort_field 'date_sort asc', label: 'date (ascending)'
-    config.add_sort_field 'date_sort desc', label: 'date (descending)'
+    # Date sorts use the earliest year a record covers (from `unitdate/@normal`),
+    # with undated records last in both directions, then by title.
+    config.add_sort_field 'date_asc', sort: 'def(field(date_range_isim,min),99999) asc, title_sort asc', label: 'date (ascending)'
+    config.add_sort_field 'date_desc', sort: 'field(date_range_isim,min) desc, title_sort asc', label: 'date (descending)'
     config.add_sort_field 'creator_sort asc', label: 'creator (A-Z)'
     config.add_sort_field 'creator_sort desc', label: 'creator (Z-A)'
     config.add_sort_field 'title_sort asc', label: 'title (A-Z)'
@@ -258,6 +262,13 @@ class CatalogController < ApplicationController
     config.add_summary_field 'creators', accessor: :creators_with_roles, link_to_facet: 'creators', component: Arclight::NamesWithRolesFieldComponent
     config.add_summary_field 'abstract', field: 'abstract_html_tesm', helper_method: :render_html_tags
     config.add_summary_field 'extent', field: 'extent_ssm'
+    config.add_summary_field 'containers', accessor: 'containers', separator_options: {
+      words_connector: ', ',
+      two_words_connector: ', ',
+      last_word_connector: ', '
+    }, if: lambda { |_context, _field_config, document|
+      document.containers.present?
+    }
     config.add_summary_field 'language', field: 'language_ssim'
     config.add_summary_field 'prefercite', field: 'prefercite_html_tesm', helper_method: :render_html_tags
 

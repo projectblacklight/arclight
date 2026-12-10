@@ -1,23 +1,16 @@
 # frozen_string_literal: true
 
 require 'logger'
+require 'erb'
 require 'traject'
 require 'traject/nokogiri_reader'
 require 'traject_plus'
 require 'traject_plus/macros'
-require 'arclight/level_label'
-require 'arclight/normalized_id'
-require 'arclight/normalized_date'
-require 'arclight/normalized_title'
+require 'arclight/loader'
 require 'active_model/conversion' ## Needed for Arclight::Repository
 require 'active_support/core_ext/array/wrap'
 require 'active_support/core_ext/enumerable'
 require 'active_support/core_ext/string/filters'
-require 'arclight/digital_object'
-require 'arclight/name_with_role'
-require 'arclight/year_range'
-require 'arclight/repository'
-require 'arclight/traject/ead_reader'
 
 # rubocop:disable-next Style/MixinUsage
 extend TrajectPlus::Macros
@@ -59,6 +52,7 @@ settings do
   provide 'component_traject_config', File.join(__dir__, 'ead2_component_config.rb')
   provide 'id_normalizer', 'Arclight::NormalizedId'
   provide 'date_normalizer', 'Arclight::NormalizedDate'
+  provide 'year_range', 'Arclight::YearRange'
   provide 'title_normalizer', 'Arclight::NormalizedTitle'
   provide 'whitespace_normalizer', 'Arclight::NormalizedWhitespace'
   provide 'reader_class_name', 'Arclight::Traject::EadReader'
@@ -91,42 +85,42 @@ end
 
 to_field 'title_filing_ssi', extract_xpath('/ead/eadheader/filedesc/titlestmt/titleproper[@type="filing"]')
 to_field 'title_ssm', extract_xpath('/ead/archdesc/did/unittitle')
+to_field 'title_html_ssm', extract_xpath('/ead/archdesc/did/unittitle', to_text: false) do |_record, accumulator|
+  accumulator.map!(&:to_html)
+end
 to_field 'title_tesim', extract_xpath('/ead/archdesc/did/unittitle')
 to_field 'ead_ssi', extract_xpath('/ead/eadheader/eadid')
 
-to_field 'unitdate_ssm', extract_xpath('/ead/archdesc/did/unitdate')
-to_field 'unitdate_bulk_ssim', extract_xpath('/ead/archdesc/did/unitdate[@type="bulk"]')
-to_field 'unitdate_inclusive_ssm', extract_xpath('/ead/archdesc/did/unitdate[@type="inclusive"]')
-to_field 'unitdate_other_ssim', extract_xpath('/ead/archdesc/did/unitdate[not(@type)]')
-
-# All top-level docs treated as 'collection' for routing / display purposes
-to_field 'level_ssm' do |_record, accumulator|
-  accumulator << 'collection'
+# The top-level document's level of description, as given in the EAD (e.g. "Record Group").
+# Whether a document is a finding aid's top level comes from component_level_isim, not this.
+to_field 'level_ssm' do |record, accumulator|
+  archdesc = record.at_xpath('/ead/archdesc')
+  level = archdesc.attribute('level')&.value
+  other_level = archdesc.attribute('otherlevel')&.value
+  accumulator << Arclight::LevelLabel.new(level, other_level).to_s
 end
 
-# Keep the original top-level archdesc/@level for Level facet in addition to 'Collection'
-to_field 'level_ssim' do |record, accumulator|
-  level = record.at_xpath('/ead/archdesc').attribute('level')&.value
-  other_level = record.at_xpath('/ead/archdesc').attribute('otherlevel')&.value
-
-  accumulator << Arclight::LevelLabel.new(level, other_level).to_s
-  accumulator << 'Collection' unless level == 'collection'
+to_field 'level_ssim' do |_record, accumulator, context|
+  accumulator.concat context.output_hash.fetch('level_ssm', [])
 end
 
 to_field 'unitid_ssm', extract_xpath('/ead/archdesc/did/unitid')
 to_field 'unitid_tesim', extract_xpath('/ead/archdesc/did/unitid')
 
-to_field 'normalized_date_ssm' do |_record, accumulator, context|
-  accumulator << settings['date_normalizer'].constantize.new(
-    context.output_hash['unitdate_inclusive_ssm'],
-    context.output_hash['unitdate_bulk_ssim'],
-    context.output_hash['unitdate_other_ssim']
-  ).to_s
+to_field 'normalized_date_ssm' do |record, accumulator|
+  accumulator << settings['date_normalizer'].constantize.new(record.xpath('/ead/archdesc/did/unitdate')).to_s
 end
 
 to_field 'normalized_title_ssm' do |_record, accumulator, context|
   title = context.output_hash['title_ssm']&.first
   date = context.output_hash['normalized_date_ssm']&.first
+  accumulator << settings['title_normalizer'].constantize.new(title, date).to_s
+end
+
+to_field 'normalized_title_html_ssm' do |_record, accumulator, context|
+  title = context.output_hash['title_html_ssm']&.first
+  date = context.output_hash['normalized_date_ssm']&.first
+  date = ERB::Util.html_escape(date)
   accumulator << settings['title_normalizer'].constantize.new(title, date).to_s
 end
 
@@ -243,12 +237,7 @@ to_field 'dimensions_tesim', extract_xpath('/ead/archdesc/did/physdesc/dimension
 to_field 'genreform_ssim', extract_xpath('/ead/archdesc/controlaccess/genreform')
 
 to_field 'date_range_isim', extract_xpath('/ead/archdesc/did/unitdate/@normal', to_text: false) do |_record, accumulator|
-  range = Arclight::YearRange.new
-  next range.years if accumulator.blank?
-
-  ranges = accumulator.map(&:to_s)
-  range << range.parse_ranges(ranges)
-  accumulator.replace range.years
+  accumulator.replace settings['year_range'].constantize.new(accumulator.map(&:to_s)).years
 end
 
 to_field 'indexes_html_tesm', extract_xpath('/ead/archdesc/index', to_text: false)
@@ -277,6 +266,11 @@ NAME_ELEMENTS.map do |selector|
 end
 
 to_field 'language_ssim', extract_xpath('/ead/archdesc/did/langmaterial')
+to_field 'containers_ssim' do |record, accumulator|
+  record.xpath('/ead/archdesc/did/container').each do |node|
+    accumulator << Arclight::ContainerLabel.new(node).to_s
+  end
+end
 
 to_field 'descrules_ssm', extract_xpath('/ead/eadheader/profiledesc/descrules')
 

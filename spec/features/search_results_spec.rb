@@ -35,8 +35,17 @@ RSpec.describe 'Search results' do
       end
     end
 
+    it 'toggles a truncated abstract', :js do
+      visit search_catalog_path q: '', search_field: 'keyword', group: 'false'
+
+      within('.document[data-document-id="ehllhemingwayernest-sample"] .al-document-abstract-or-scope') do
+        click_on 'view more'
+        expect(page).to have_css 'button[aria-expanded="true"]', text: 'view less'
+      end
+    end
+
     it 'renders the online content label when there is online content' do
-      visit search_catalog_path f: { level: ['Collection'] }, search_field: 'keyword'
+      visit search_catalog_path f: { collections: ['only'] }, search_field: 'keyword'
 
       # "Alpha Omega Alpha Archives, 1894-1992"
       within '.document[data-document-id="aoa271"]' do
@@ -66,7 +75,7 @@ RSpec.describe 'Search results' do
       visit search_catalog_path q: 'brief account', search_field: 'keyword'
       expect(page).to have_css(
         'h3.index_title',
-        text: '"A brief account of the origin of the Alpha Omega Alpha Honorary Fraternity" - William W. Root, n.d.'
+        text: '"A brief account of the origin of the Alpha Omega Alpha Honorary Fraternity" - William W. Root, ca. 1967, n.d.'
       )
       expect(page).to have_no_css(
         'h3.index_title',
@@ -170,6 +179,17 @@ RSpec.describe 'Search results' do
       end
       expect(page).to have_css 'h1', text: 'Expansion Plan'
     end
+
+    # https://github.com/projectblacklight/arclight/issues/1533
+    context 'with a component whose level is "collection"' do
+      it "links its finding aid's top-level document" do
+        visit search_catalog_path q: 'Inner Collection Level Component', search_field: 'keyword', group: 'false'
+        within '.document[data-document-id="nested-collection-level_aspace_ncl_inner"] .breadcrumb-links' do
+          expect(page).to have_link 'Nested Collection Level Test Papers, 1950-1960',
+                                    href: solr_document_path('nested-collection-level')
+        end
+      end
+    end
   end
 
   describe 'sorting' do
@@ -177,6 +197,35 @@ RSpec.describe 'Search results' do
       visit search_catalog_path q: '', search_field: 'keyword'
       within '.sort-dropdown' do
         expect(page).to have_css '.dropdown-item', count: 7
+      end
+    end
+
+    context 'when sorting by date' do
+      # These records have no @normal; they tie, so they sort by title.
+      let(:undated) do
+        [
+          'Ernest Hemingway Collection, 1901, 2014, and undated',
+          'REPO TEST National Commission on Acquired Immune Deficiency Syndrome Records 1983-1994'
+        ]
+      end
+      # Both begin in 1950, so they sort by title.
+      let(:same_year) { ['Nested Collection Level Test Papers, 1950-1960', 'Unprocessed correspondence collection, 1950-1960'] }
+
+      it 'sorts oldest first by earliest year, then by title, with records lacking @normal last' do
+        visit search_catalog_path(f: { collections: ['only'] }, sort: 'date_asc', per_page: 20)
+
+        titles = all('#documents article .document-title-heading a').map(&:text)
+        expect(titles.first(2)).to eq ['Large collection sample, 1843-1872', 'Alpha Omega Alpha Archives, 1894-1992']
+        expect(titles[5..6]).to eq same_year
+        expect(titles.last(2)).to eq undated
+      end
+
+      it 'sorts newest first by earliest year, then by title, with records lacking @normal last' do
+        visit search_catalog_path(f: { collections: ['only'] }, sort: 'date_desc', per_page: 20)
+
+        titles = all('#documents article .document-title-heading a').map(&:text)
+        expect(titles.first(3)).to eq ['Robby Beyers photographs of the Leland Stanford Junior University Marching Band, 1970-2014', *same_year]
+        expect(titles.last(2)).to eq undated
       end
     end
 
@@ -190,7 +239,7 @@ RSpec.describe 'Search results' do
         expect(titles.first(4)).to eq [
           'Alpha Omega Alpha Archives, 1894-1992',
           'Series I: Administrative Records, 1902-1976, bulk 1975-1976',
-          '"A brief account of the origin of the Alpha Omega Alpha Honorary Fraternity" - William W. Root, n.d., ca. 1967',
+          '"A brief account of the origin of the Alpha Omega Alpha Honorary Fraternity" - William W. Root, ca. 1967, n.d.',
           'Statements of purpose, c.1902'
         ]
       end
@@ -201,7 +250,7 @@ RSpec.describe 'Search results' do
         titles = all('.grouped-documents article .document-title-heading a').map(&:text)
         expect(titles).to eq [
           'Series I: Administrative Records, 1902-1976, bulk 1975-1976',
-          '"A brief account of the origin of the Alpha Omega Alpha Honorary Fraternity" - William W. Root, n.d., ca. 1967',
+          '"A brief account of the origin of the Alpha Omega Alpha Honorary Fraternity" - William W. Root, ca. 1967, n.d.',
           'Statements of purpose, c.1902'
         ]
       end

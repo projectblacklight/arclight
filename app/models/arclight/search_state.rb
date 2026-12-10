@@ -5,8 +5,8 @@ module Arclight
   class SearchState < Blacklight::SearchState
     # An explicit `group` param ('true' or 'false') always wins. Otherwise, HTML search
     # results are grouped when Arclight::Engine.config.default_grouped_results is enabled,
-    # unless the search is limited to a collection (e.g. a "This Collection" search) or
-    # the page lists bookmarks (BookmarksController inherits CatalogController#index).
+    # unless the search is limited to a collection (e.g. a "This Collection" search),
+    # only includes collection-level records, or lists bookmarks.
     #
     # @return [Boolean] whether the search results are grouped by collection
     def grouped?
@@ -17,9 +17,10 @@ module Arclight
       end
     end
 
-    # @return [Boolean] whether the search is limited to collection-level records
+    # @return [Boolean] whether the search is limited to finding aids' top-level
+    #   documents (see Arclight::Catalog.add_collections_filter)
     def collection_active?
-      filter('level').values == ['Collection']
+      filter('collections').values == ['only']
     end
 
     # If the search is limited to a single repository, return the Repository object for it
@@ -39,6 +40,7 @@ module Arclight
         controller.action_name == 'index' &&
         controller.controller_name != 'bookmarks' &&
         html_request? &&
+        !collection_active? &&
         filter('collection').values.blank?
     end
 
