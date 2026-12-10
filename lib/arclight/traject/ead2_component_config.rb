@@ -246,6 +246,9 @@ to_field 'parent_access_terms_tesm' do |record, accumulator|
     .map(&:text))
 end
 
+# Each <dao>, and each <daoloc> in a <daogrp>, is indexed as a separate digital object,
+# so which files belong to the same <daogrp> isn't kept.
+# TODO: index the files in a <daogrp> as a group instead of a flat list
 to_field 'digital_objects_ssm', extract_xpath('./dao|./did/dao|./daogrp/daoloc|./did/daogrp/daoloc', to_text: false) do |_record, accumulator|
   accumulator.map! do |element|
     label = element.attributes['title']&.value.presence ||

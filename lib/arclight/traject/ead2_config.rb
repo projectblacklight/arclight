@@ -186,6 +186,9 @@ to_field 'has_online_content_ssim', extract_xpath('.//dao|.//daogrp') do |_recor
   accumulator.replace([accumulator.any?])
 end
 
+# Each <dao>, and each <daoloc> in a <daogrp>, is indexed as a separate digital object,
+# so which files belong to the same <daogrp> isn't kept.
+# TODO: index the files in a <daogrp> as a group instead of a flat list
 to_field 'digital_objects_ssm',
          extract_xpath('/ead/archdesc/did/dao|/ead/archdesc/dao|/ead/archdesc/did/daogrp/daoloc|/ead/archdesc/daogrp/daoloc',
                        to_text: false) do |_record, accumulator|
