@@ -85,6 +85,11 @@ RSpec.describe 'Collection Page' do
       within 'dd.blacklight-abstract' do
         expect(page).to have_css('p', count: 2)
       end
+      within 'dd.blacklight-bibliography' do
+        expect(page).to have_css('p', count: 3)
+        expect(page).to have_css('p em', text: 'Honor Societies in America')
+        expect(page).to have_css('p em', text: 'Honor and Scholarship')
+      end
     end
 
     it 'background has configured metadata' do # rubocop:disable RSpec/MultipleExpectations
@@ -121,6 +126,9 @@ RSpec.describe 'Collection Page' do
 
         expect(page).to have_css('dt', text: 'Dimensions')
         expect(page).to have_css('dd', text: /^7\.5 x 5\.5 in\./)
+
+        expect(page).to have_css('dt', text: 'Bibliography')
+        expect(page).to have_css('dd', text: /^Publications consulted during processing\./)
 
         expect(page).to have_css('dt', text: 'Rules or conventions')
         expect(page).to have_css('dd', text: /^Finding aid prepared using Rules for Archival Description/)

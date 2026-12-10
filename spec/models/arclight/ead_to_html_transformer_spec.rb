@@ -13,8 +13,20 @@ RSpec.describe Arclight::EadToHtmlTransformer do
       end
 
       it 'strips out non-html tags but keeps the content' do
-        content = transformer.transform('<bibref>Affiches americaines. San Domingo: Imprimerie royale du Cap, 1782. Nos. 30, 35.</bibref>')
+        content = transformer.transform('<archref>Affiches americaines. San Domingo: Imprimerie royale du Cap, 1782. Nos. 30, 35.</archref>')
         expect(content).to eq_ignoring_whitespace 'Affiches americaines. San Domingo: Imprimerie royale du Cap, 1782. Nos. 30, 35.'
+      end
+    end
+
+    context 'with bibliographic references' do
+      it 'converts a <bibref> to a <p> when it is not inside another element' do
+        content = transformer.transform('<bibref><title render="italic">My Enemy, My Brother</title>. New York : Viking Press, 1977.</bibref>')
+        expect(content).to eq_ignoring_whitespace '<p><em>My Enemy, My Brother</em>. New York : Viking Press, 1977.</p>'
+      end
+
+      it 'keeps a <bibref> within a <p> inline' do
+        content = transformer.transform('<p>Described in <bibref><title render="italic">Library of Congress Acquisitions</title>, p. 29.</bibref></p>')
+        expect(content).to eq_ignoring_whitespace '<p>Described in <em>Library of Congress Acquisitions</em>, p. 29.</p>'
       end
     end
 
