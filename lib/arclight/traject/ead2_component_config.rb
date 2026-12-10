@@ -242,10 +242,10 @@ to_field 'parent_access_restrict_tesm' do |record, accumulator|
     .map(&:text))
 end
 
-# Get all <userestrict> notes from this component or the nearest ancestor with any, including the collection.
+# Get all <userestrict> notes from the nearest ancestor with any, including the collection.
 to_field 'parent_access_terms_tesm' do |record, accumulator|
   accumulator.concat Array
-    .wrap(record.xpath('(./ancestor-or-self::*[userestrict])[last()]/userestrict/*[local-name()!="head"]')
+    .wrap(record.xpath('(./ancestor::*[userestrict])[last()]/userestrict/*[local-name()!="head"]')
     .map(&:text))
 end
 
