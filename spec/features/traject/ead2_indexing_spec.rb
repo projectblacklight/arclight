@@ -190,7 +190,8 @@ RSpec.describe 'EAD 2 traject indexing' do
           [
             JSON.generate(
               label: 'Photograph Album',
-              href: 'http://purl.stanford.edu/kc844kt2526'
+              href: 'http://purl.stanford.edu/kc844kt2526',
+              role: nil
             )
           ]
         )
@@ -271,7 +272,8 @@ RSpec.describe 'EAD 2 traject indexing' do
         [
           JSON.generate(
             label: '1st Street Arcade San Francisco',
-            href: 'https://purl.stanford.edu/yy901zw2656'
+            href: 'https://purl.stanford.edu/yy901zw2656',
+            role: nil
           )
         ]
       )
@@ -743,7 +745,8 @@ RSpec.describe 'EAD 2 traject indexing' do
           [
             JSON.generate(
               label: 'Example diary',
-              href: 'https://idn.duke.edu/ark:/87924/r3d39z'
+              href: 'https://idn.duke.edu/ark:/87924/r3d39z',
+              role: 'image-service'
             )
           ]
         )
@@ -758,14 +761,83 @@ RSpec.describe 'EAD 2 traject indexing' do
           [
             JSON.generate(
               label: 'Folder of digitized stuff',
-              href: 'https://collections.nlm.nih.gov/bookviewer?PID=nlm:nlmuid-100957835-bk'
+              href: 'https://collections.nlm.nih.gov/bookviewer?PID=nlm:nlmuid-100957835-bk',
+              role: nil
             ),
             JSON.generate(
               label: 'Letter from Christian B. Anfinsen (to the owner of the reel of yellow nylon rope [behind the bar])',
-              href: 'https://profiles.nlm.nih.gov/ps/access/KKBBFL.pdf'
+              href: 'https://profiles.nlm.nih.gov/ps/access/KKBBFL.pdf',
+              role: nil
             )
           ]
         )
+      end
+    end
+
+    context 'when <daogrp> is child of the <did> in a <c0x> component' do
+      let(:component) { all_components.find { |c| c['id'] == ['aoa271_aspace_4e7f6dfada4b6e243f6f29f92d765073'] } }
+
+      it 'gets the digital objects' do
+        expect(component['digital_objects_ssm']).to eq(
+          [
+            JSON.generate(
+              label: 'This is a caption',
+              href: 'example.com',
+              role: 'image-master'
+            ),
+            JSON.generate(
+              label: 'File Version EAD Export Test',
+              href: 'example.com/2',
+              role: nil
+            ),
+            JSON.generate(
+              label: 'Untitled file version group',
+              href: 'https://example.com/3',
+              role: nil
+            ),
+            JSON.generate(
+              label: 'Single file after daogrp',
+              href: 'https://example.com/single',
+              role: nil
+            )
+          ]
+        )
+      end
+    end
+
+    context 'when <dao> and <daogrp> are children of <archdesc>' do
+      it 'gets the digital objects' do
+        expect(result['digital_objects_ssm']).to eq(
+          [
+            JSON.generate(
+              label: 'History slideshow',
+              href: 'http://alphaomegaalpha.org/pdfs/AOAHistorySlideshow.ppt',
+              role: 'application'
+            ),
+            JSON.generate(
+              label: 'Collection file versions',
+              href: 'https://example.com/collection/manifest.json',
+              role: 'iiif-manifest'
+            ),
+            JSON.generate(
+              label: 'Collection file versions',
+              href: 'https://example.com/collection',
+              role: nil
+            )
+          ]
+        )
+      end
+
+      it 'counts each <daogrp> as one online item' do
+        expect(result['online_item_count_is']).to eq [9]
+      end
+    end
+
+    context 'when a <c0x> component only has a <daogrp>' do
+      let(:component) { all_components.find { |c| c['id'] == ['aoa271_aspace_ee4d4a9531f5d98d3525fdd79ef8b425'] } }
+
+      it 'has online content' do
+        expect(component['has_online_content_ssim']).to eq [true]
       end
     end
   end
