@@ -194,8 +194,8 @@ to_field 'digital_objects_ssm',
                        to_text: false) do |_record, accumulator|
   accumulator.map! do |element|
     label = element.attributes['title']&.value.presence ||
-            element.xpath('parent::daogrp/@title').text.presence ||
             element.xpath('daodesc/p').map(&:text).join(' ').presence ||
+            element.xpath('parent::daogrp/@title').text.presence ||
             element.xpath('parent::daogrp/daodesc/p').map(&:text).join(' ')
 
     href = (element.attributes['href'] || element.attributes['xlink:href'])&.value
