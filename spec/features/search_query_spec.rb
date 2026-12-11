@@ -248,6 +248,34 @@ RSpec.describe 'Search queries' do
         expect(page).to have_css '.index_title', text: /Alpha Omega Alpha Archives/
       end
     end
+
+    it 'limits the values displayed for many-valued facets' do
+      visit advanced_search_catalog_path
+
+      within '#advanced_search_facets .blacklight-names' do
+        # Blacklight reserves one of the 50 returned values for facet pagination.
+        expect(page).to have_field type: 'checkbox', count: 49
+      end
+    end
+
+    it 'finds results matching any selected value in a facet' do
+      visit advanced_search_catalog_path
+      within 'form.advanced' do
+        within '#advanced_search_facets .blacklight-names' do
+          check 'Root, William Webster, 1867-1932'
+          check 'Beyers, Robby'
+        end
+        click_on 'Search'
+      end
+
+      expect(page).to have_css '.constraint-value .filter-value',
+                               exact_text: 'Root, William Webster, 1867-1932 OR Beyers, Robby',
+                               count: 1
+      within '#documents' do
+        expect(page).to have_css '.index_title', text: /Alpha Omega Alpha Archives/
+        expect(page).to have_css '.index_title', text: /Robby Beyers photographs of the Leland Stanford Junior University Marching Band/
+      end
+    end
   end
 
   describe 'stemming is appropriate and not overly aggressive' do

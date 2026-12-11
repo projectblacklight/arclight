@@ -150,6 +150,21 @@ class CatalogController < ApplicationController
     config.add_facet_field 'places', field: 'geogname_ssim', limit: 10
     config.add_facet_field 'access_subjects', field: 'access_subjects_ssim', limit: 10
 
+    # Optional fine-tuning for advanced search, e.g., set different limits for
+    # different facets.
+    # TODO: revisit when this issue is addressed in Blacklight:
+    # https://github.com/projectblacklight/blacklight/issues/3236
+    config.advanced_search.form_solr_parameters = {
+      'f.collection_ssim.facet.limit' => 50,
+      'f.creator_ssim.facet.limit' => 50,
+      'f.date_range_isim.facet.limit' => 50,
+      'f.level_ssim.facet.limit' => 50,
+      'f.names_ssim.facet.limit' => 50,
+      'f.repository_ssim.facet.limit' => 50,
+      'f.geogname_ssim.facet.limit' => 50,
+      'f.access_subjects_ssim.facet.limit' => 50
+    }
+
     # Have BL send all facet field names to Solr, which has been the default
     # previously. Simply remove these lines if you'd rather use Solr request
     # handler defaults, or have no facets.
@@ -223,8 +238,12 @@ class CatalogController < ApplicationController
       }
     end
 
-    # Let the advanced search form query the search fields above
-    config.copy_search_field_config_to_advanced! if config.advanced_search.enabled
+    # Let the advanced search form query the search fields and facet fields
+    # added above
+    if config.advanced_search.enabled
+      config.copy_search_field_config_to_advanced!
+      config.copy_facet_field_config_to_advanced!
+    end
 
     # These are the parameters passed through in search_state.params_for_search
     config.search_state_fields += %i[id group hierarchy_context original_document]
