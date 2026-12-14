@@ -182,16 +182,26 @@ to_field 'access_subjects_ssm' do |_record, accumulator, context|
   accumulator.concat Array.wrap(context.output_hash['access_subjects_ssim'])
 end
 
-to_field 'has_online_content_ssim', extract_xpath('.//dao') do |_record, accumulator|
+to_field 'has_online_content_ssim', extract_xpath('.//dao|.//daogrp') do |_record, accumulator|
   accumulator.replace([accumulator.any?])
 end
 
-to_field 'digital_objects_ssm', extract_xpath('/ead/archdesc/did/dao|/ead/archdesc/dao', to_text: false) do |_record, accumulator|
-  accumulator.map! do |dao|
-    label = dao.attributes['title']&.value ||
-            dao.xpath('daodesc/p')&.text
-    href = (dao.attributes['href'] || dao.attributes['xlink:href'])&.value
-    Arclight::DigitalObject.new(label: label, href: href).to_json
+# Each <dao>, and each <daoloc> in a <daogrp>, is indexed as a separate digital object,
+# so which files belong to the same <daogrp> isn't kept.
+# TODO: index the files in a <daogrp> as a group instead of a flat list
+to_field 'digital_objects_ssm',
+         extract_xpath('/ead/archdesc/did/dao|/ead/archdesc/dao|/ead/archdesc/did/daogrp/daoloc|/ead/archdesc/daogrp/daoloc',
+                       to_text: false) do |_record, accumulator|
+  accumulator.map! do |element|
+    label = element.attributes['title']&.value.presence ||
+            element.xpath('daodesc/p').map(&:text).join(' ').presence ||
+            element.xpath('parent::daogrp/@title').text.presence ||
+            element.xpath('parent::daogrp/daodesc/p').map(&:text).join(' ')
+
+    href = (element.attributes['href'] || element.attributes['xlink:href'])&.value
+    role = element.attributes['role']&.value
+
+    Arclight::DigitalObject.new(label: label, href: href, role: role).to_json
   end
 end
 
@@ -293,7 +303,7 @@ end
 
 # count all digital objects from the top-level
 to_field 'online_item_count_is', first_only do |record, accumulator|
-  accumulator << record.xpath('//dao').count
+  accumulator << record.xpath('//dao|//daogrp').count
 end
 
 to_field 'component_level_isim' do |_record, accumulator, _context|

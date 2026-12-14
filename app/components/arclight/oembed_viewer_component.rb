@@ -5,12 +5,13 @@ module Arclight
   class OembedViewerComponent < ViewComponent::Base
     with_collection_parameter :resource
 
-    def initialize(resource:, document:, depth: 0)
+    def initialize(resource:, document:, depth: 0, label: nil)
       super()
 
       @resource = resource
       @document = document
       @depth = depth
+      @label = label || resource.label
     end
   end
 end

@@ -79,6 +79,14 @@
         <p>History slideshow</p>
       </daodesc>
     </dao>
+    <daogrp xlink:role="representative" xlink:title="Collection file versions" xlink:type="extended">
+      <daodesc>
+        <p>Collection file versions</p>
+      </daodesc>
+      <daoloc xlink:href="https://example.com/collection/manifest.json"
+        xlink:role="iiif-manifest" xlink:type="locator"/>
+      <daoloc xlink:href="https://example.com/collection" xlink:type="locator"/>
+    </daogrp>
     <odd id="aspace_3be3b2c4bb6ad119fb3027aa9f75fb91">
       <head>General</head>
       <list type="ordered">
@@ -504,6 +512,22 @@
               type="box">1</container>
             <container id="aspace_9157e54a2d498fbe1ba22e664bfaf859"
               parent="aspace_81e350623cc9e23c3f8dad75863c298a" type="folder">3</container>
+            <daogrp xlink:title="File Version EAD Export Test" xlink:type="extended">
+              <daodesc>
+                <p>File Version EAD Export Test</p>
+              </daodesc>
+              <daoloc xlink:href="example.com" xlink:role="image-master"
+                xlink:title="This is a caption" xlink:type="locator"/>
+              <daoloc xlink:href="example.com/2" xlink:type="locator"/>
+            </daogrp>
+            <daogrp xlink:type="extended">
+              <daodesc>
+                <p>Untitled file version group</p>
+              </daodesc>
+              <daoloc xlink:href="https://example.com/3" xlink:type="locator"/>
+            </daogrp>
+            <dao xlink:actuate="onRequest" xlink:href="https://example.com/single"
+              xlink:show="new" xlink:title="Single file after daogrp"/>
           </did>
         </c>
         <c id="aspace_dc2aaf83625280ae2e193beb3f4aea78" level="otherlevel">
@@ -592,6 +616,15 @@
               type="box">1</container>
             <container id="aspace_561ca5e6c10100629c3c1889fccbbade"
               parent="aspace_0b80509251d5cbcf6e5b4a10cdbae607" type="folder">7</container>
+            <daogrp xlink:title="Constitution with the Oath of Hippocrates" xlink:type="extended">
+              <daodesc>
+                <p>Constitution with the Oath of Hippocrates</p>
+              </daodesc>
+              <daoloc xlink:href="https://example.com/constitution" xlink:role="image-service"
+                xlink:type="locator"/>
+              <daoloc xlink:href="https://example.com/constitution/thumbnail.jpg"
+                xlink:role="thumbnail" xlink:type="locator"/>
+            </daogrp>
           </did>
         </c>
         <c id="aspace_69f38ca641523c3c2426d11b2ac839af" level="otherlevel">

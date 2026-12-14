@@ -58,6 +58,8 @@ en:
         context: Collection context
         context_nav:
           title: Collection overview
+        digital_object_with_number: "%{label} (%{number})"
+        digital_object_with_role: "%{label} (%{role})"
         download:
           default: Download
           multiple:
